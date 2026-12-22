@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+/* The two sides of a debating chamber: red benches opposite, green benches yours. */
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-ink: #14201b;
+  --color-muted: #56635d;
+  --color-line: #d5dbd7;
+  --color-floor: #f2f4f2;
+  --color-you: #0d5c3d;
+  --color-them: #9b1c31;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-floor text-ink antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@utility wide {
+  font-stretch: 118%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
