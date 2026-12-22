@@ -4,6 +4,7 @@
     "category": "Social issues",
     "subject": "Abortion",
     "question": "Should abortion be legal?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -27,6 +28,7 @@
     "category": "Culture",
     "subject": "Religion",
     "question": "Does God exist?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -50,6 +52,7 @@
     "category": "Culture",
     "subject": "Religion's effect on the world",
     "question": "Is the world better off without religion?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -73,6 +76,7 @@
     "category": "Social issues",
     "subject": "Men and women",
     "question": "Who has it easier: men or women?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -96,6 +100,7 @@
     "category": "National pride",
     "subject": "Fighting for your country",
     "question": "Would you fight for your country?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -119,6 +124,7 @@
     "category": "Politics",
     "subject": "Compulsory military service",
     "question": "Should everyone do military service?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -142,6 +148,7 @@
     "category": "Social issues",
     "subject": "Prison",
     "question": "Is prison for punishment or rehabilitation?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -165,6 +172,7 @@
     "category": "Social issues",
     "subject": "Smacking children",
     "question": "Is it ever OK to smack a child?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -188,6 +196,7 @@
     "category": "Social issues",
     "subject": "Staying together for the kids",
     "question": "Should unhappy parents stay together for the kids?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -211,6 +220,7 @@
     "category": "Lifestyle",
     "subject": "Cheating on a partner",
     "question": "Would you forgive a cheater?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -234,6 +244,7 @@
     "category": "Lifestyle",
     "subject": "Men and women as friends",
     "question": "Can men and women be just friends?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -257,6 +268,7 @@
     "category": "Lifestyle",
     "subject": "Paying on a first date",
     "question": "Should the man pay on a first date?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -280,6 +292,7 @@
     "category": "Lifestyle",
     "subject": "Privacy in relationships",
     "question": "Is it OK to check your partner's phone?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -303,6 +316,7 @@
     "category": "Lifestyle",
     "subject": "Looks versus personality",
     "question": "Do looks matter more than personality?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -326,6 +340,7 @@
     "category": "Politics",
     "subject": "Dating across politics",
     "question": "Could you date someone with opposite politics?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -349,6 +364,7 @@
     "category": "Economics",
     "subject": "Money and happiness",
     "question": "Does money buy happiness?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -372,6 +388,7 @@
     "category": "Economics",
     "subject": "Giving to beggars",
     "question": "Should you give money to beggars?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -395,6 +412,7 @@
     "category": "Economics",
     "subject": "Luck versus hard work",
     "question": "Is success mostly luck or hard work?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -418,6 +436,7 @@
     "category": "Culture",
     "subject": "Zoos",
     "question": "Are zoos cruel?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -441,6 +460,7 @@
     "category": "Social issues",
     "subject": "Cancel culture",
     "question": "Has cancel culture gone too far?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -464,6 +484,7 @@
     "category": "Social issues",
     "subject": "Revenge",
     "question": "Is revenge ever justified?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -487,6 +508,7 @@
     "category": "Technology",
     "subject": "AI art",
     "question": "Is AI art real art?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -510,6 +532,7 @@
     "category": "Sport",
     "subject": "Messi or Ronaldo",
     "question": "Messi or Ronaldo?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -533,6 +556,7 @@
     "category": "Sport",
     "subject": "What counts as a sport",
     "question": "Is golf a sport?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -556,6 +580,7 @@
     "category": "Lifestyle",
     "subject": "Cats or dogs",
     "question": "Cats or dogs?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -579,6 +604,7 @@
     "category": "Culture",
     "subject": "The meaning of life",
     "question": "What is the meaning of life?",
+    "level": "society",
     "tests": {
       "instant": false,
       "familiar": true,
@@ -595,6 +621,7 @@
     "category": "Social issues",
     "subject": "Moral dilemmas",
     "question": "Would you kill one stranger to save five?",
+    "level": "society",
     "tests": {
       "instant": false,
       "familiar": true,
@@ -611,6 +638,7 @@
     "category": "Politics",
     "subject": "Immigration",
     "question": "Does your country let in too many people?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -627,6 +655,7 @@
     "category": "Social issues",
     "subject": "The death penalty",
     "question": "Should murderers be executed?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -650,6 +679,7 @@
     "category": "Social issues",
     "subject": "Not having children",
     "question": "Is it selfish not to have kids?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -673,6 +703,7 @@
     "category": "Economics",
     "subject": "Billionaires",
     "question": "Should billionaires exist?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -696,6 +727,7 @@
     "category": "Lifestyle",
     "subject": "Living with your parents",
     "question": "Is it embarrassing to live with your parents at 30?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -719,6 +751,7 @@
     "category": "Culture",
     "subject": "Tipping",
     "question": "Is tipping a scam?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -742,6 +775,7 @@
     "category": "Food",
     "subject": "Eating meat",
     "question": "Is eating meat wrong?",
+    "level": "deep",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -765,6 +799,7 @@
     "category": "Economics",
     "subject": "Healthcare",
     "question": "Should healthcare be free for everyone?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -788,6 +823,7 @@
     "category": "Economics",
     "subject": "Taxing the rich",
     "question": "Should the rich pay more tax?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -811,6 +847,7 @@
     "category": "Economics",
     "subject": "Paying for university",
     "question": "Should university be free?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -834,6 +871,7 @@
     "category": "Economics",
     "subject": "The four-day week",
     "question": "Are people who want a four-day week just lazy?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -857,6 +895,7 @@
     "category": "Politics",
     "subject": "Compulsory voting",
     "question": "Should people be forced to vote?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -880,6 +919,7 @@
     "category": "Politics",
     "subject": "Free speech",
     "question": "Should offensive speech be illegal?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -903,6 +943,7 @@
     "category": "Politics",
     "subject": "The voting age",
     "question": "Should 16-year-olds be allowed to vote?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -926,6 +967,7 @@
     "category": "Politics",
     "subject": "Guns",
     "question": "Should ordinary people be allowed guns?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -949,6 +991,7 @@
     "category": "Politics",
     "subject": "Borders",
     "question": "Should borders be open to everyone?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -972,6 +1015,7 @@
     "category": "History",
     "subject": "Paying for the past",
     "question": "Should countries pay for slavery and empire?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -995,6 +1039,7 @@
     "category": "History",
     "subject": "Statues",
     "question": "Should statues of slave owners come down?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1018,6 +1063,7 @@
     "category": "History",
     "subject": "The good old days",
     "question": "Was life better 50 years ago?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1041,6 +1087,7 @@
     "category": "Technology",
     "subject": "Children and social media",
     "question": "Should under-16s be banned from social media?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1064,6 +1111,7 @@
     "category": "Technology",
     "subject": "AI and jobs",
     "question": "Should AI be allowed to take people's jobs?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1087,6 +1135,7 @@
     "category": "Social issues",
     "subject": "Cannabis",
     "question": "Should cannabis be legal?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1110,6 +1159,7 @@
     "category": "Social issues",
     "subject": "Marriage",
     "question": "Is marriage pointless?",
+    "level": "personal",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1133,6 +1183,7 @@
     "category": "Social issues",
     "subject": "Old versus young",
     "question": "Did older generations ruin it for the young?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1156,6 +1207,7 @@
     "category": "National pride",
     "subject": "Patriotism",
     "question": "Is patriotism stupid?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1179,6 +1231,7 @@
     "category": "Politics",
     "subject": "Royal families",
     "question": "Should royal families be abolished?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,
@@ -1202,6 +1255,7 @@
     "category": "Sport",
     "subject": "Footballers' pay",
     "question": "Are footballers paid too much?",
+    "level": "society",
     "tests": {
       "instant": true,
       "familiar": true,

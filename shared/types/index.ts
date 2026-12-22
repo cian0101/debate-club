@@ -82,6 +82,8 @@ export interface DebateStatus {
   round: number;
   question: Question;
   topicRequest: 'you' | 'opponent' | null;
+  /** Nobody has said anything for a while, so a new question might help. */
+  goneQuiet: boolean;
   /** How you both voted, while the topic is the daily question you were matched on. */
   votes: { you: Choice; opponent: Choice } | null;
 }

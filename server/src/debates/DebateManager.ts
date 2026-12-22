@@ -10,6 +10,8 @@ import type {
 } from '@shared';
 import { nextTopic, questionFor, type Topic } from '../questions/QuestionEngine.ts';
 import { publicIdentity, type Session } from '../sessions/SessionStore.ts';
+import { nextKind, type Pace } from './pacing.ts';
+import type { QuestionStats } from './QuestionStats.ts';
 import type { ReportSink } from './reports.ts';
 
 const REPORTED_MESSAGES = 30;
@@ -39,6 +41,13 @@ interface Debate {
   /** The daily question they were matched on, and how each session voted. */
   daily: { topicId: string; votes: Map<string, Choice> } | null;
   usedTopics: Set<string>;
+  pace: Pace;
+  /** On the current topic: how often the speaker has changed, and who spoke last. */
+  turns: number;
+  lastSpeaker: string | null;
+  /** Set when the conversation has gone quiet, and a new question might help. */
+  quiet: boolean;
+  quietTimer?: NodeJS.Timeout;
   round: number;
   /** Session id of whoever is waiting for an answer. */
   topicRequestBy: string | null;
@@ -60,6 +69,8 @@ export type Emit = <E extends keyof ServerToClientEvents>(
 export interface DebateManagerOptions {
   emit: Emit;
   report: ReportSink;
+  stats: QuestionStats;
+  quietAfterMs: number;
   reconnectGraceMs: number;
   messageHistoryLimit: number;
   reportWindowMs: number;
@@ -96,11 +107,15 @@ export class DebateManager {
         { session: a, connected: true, topicRequestsFrom: 0 },
         { session: b, connected: true, topicRequestsFrom: 0 },
       ],
-      topic: opposed ? today : nextTopic(usedTopics, null, a.country.code, b.country.code),
+      topic: opposed ? today : nextTopic(usedTopics, null, a.country.code, b.country.code, 'country'),
       daily: opposed
         ? { topicId: today.id, votes: new Map([[a.id, a.vote!.choice], [b.id, b.vote!.choice]]) }
         : null,
       usedTopics,
+      pace: { hadCountry: !opposed, good: 0 },
+      turns: 0,
+      lastSpeaker: null,
+      quiet: false,
       round: 1,
       topicRequestBy: null,
       messages: [],
@@ -109,6 +124,7 @@ export class DebateManager {
       reportedBy: new Set(),
     };
     this.debates.set(debate.id, debate);
+    this.awaitQuiet(debate);
     for (const [session, opponent] of [[a, b], [b, a]] as const) {
       session.debateId = session.lastDebateId = debate.id;
       session.lastOpponentId = opponent.id;
@@ -142,6 +158,9 @@ export class DebateManager {
     if (!session.messageLimit.take()) return fail('Slow down a little, then try again.');
 
     const message = this.append(debate, session.id, text, clientId);
+    if (debate.lastSpeaker !== session.id) debate.turns += 1;
+    debate.lastSpeaker = session.id;
+    this.awaitQuiet(debate);
     const opponent = this.opponentOf(debate, session).session;
     this.options.emit(opponent, 'debate:message', {
       debateId,
@@ -153,6 +172,7 @@ export class DebateManager {
   setTyping(session: Session, debateId: string, typing: boolean): void {
     const debate = this.active(session, debateId);
     if (!debate) return;
+    if (typing) this.awaitQuiet(debate);
     this.options.emit(this.opponentOf(debate, session).session, 'debate:typing', { debateId, typing });
   }
 
@@ -171,6 +191,7 @@ export class DebateManager {
       return fail('Your opponent just said no. Give it a few seconds.');
     }
     debate.topicRequestBy = session.id;
+    debate.quiet = false;
     this.broadcastStatus(debate);
     return { ok: true };
   }
@@ -185,6 +206,7 @@ export class DebateManager {
 
     debate.topicRequestBy = null;
     this.opponentOf(debate, session).topicRequestsFrom = Date.now() + TOPIC_REQUEST_COOLDOWN_MS;
+    this.awaitQuiet(debate);
     this.broadcastStatus(debate);
     this.announce(debate, 'Topic change declined. Carry on.');
     return { ok: true };
@@ -192,12 +214,19 @@ export class DebateManager {
 
   private changeTopic(debate: Debate): Result {
     const [a, b] = debate.participants;
+    const { pace, wanted } = nextKind(debate.pace, debate.turns);
+    this.options.stats.record(debate.topic.id, debate.turns);
+    debate.pace = pace;
+    debate.turns = 0;
+    debate.lastSpeaker = null;
     debate.topic = nextTopic(
       debate.usedTopics,
       debate.topic,
       a.session.country.code,
       b.session.country.code,
+      wanted,
     );
+    this.awaitQuiet(debate);
     debate.round += 1;
     debate.topicRequestBy = null;
     a.topicRequestsFrom = b.topicRequestsFrom = 0;
@@ -289,6 +318,8 @@ export class DebateManager {
   private end(debate: Debate, actor: Session, forActor: EndReason, forOpponent: EndReason): void {
     if (debate.ended) return;
     debate.ended = true;
+    clearTimeout(debate.quietTimer);
+    this.options.stats.record(debate.topic.id, debate.turns);
     debate.topicRequestBy = null;
     for (const { session, graceTimer } of debate.participants) {
       clearTimeout(graceTimer);
@@ -323,6 +354,21 @@ export class DebateManager {
   private opponentOf(debate: Debate, session: Session): Participant {
     const [a, b] = debate.participants;
     return a.session === session ? b : a;
+  }
+
+  /** Starts the wait for a silence again, and withdraws any suggestion already showing. */
+  private awaitQuiet(debate: Debate): void {
+    clearTimeout(debate.quietTimer);
+    if (debate.quiet) {
+      debate.quiet = false;
+      this.broadcastStatus(debate);
+    }
+    debate.quietTimer = setTimeout(() => {
+      const bothHere = debate.participants.every((p) => p.connected);
+      if (debate.ended || debate.topicRequestBy || !bothHere) return;
+      debate.quiet = true;
+      this.broadcastStatus(debate);
+    }, this.options.quietAfterMs);
   }
 
   private append(debate: Debate, from: string | null, text: string, clientId?: string): StoredMessage {
@@ -369,6 +415,7 @@ export class DebateManager {
       round: debate.round,
       question: questionFor(debate.topic, reader.country, opponent.session.country),
       topicRequest: by === null ? null : by === reader.id ? 'you' : 'opponent',
+      goneQuiet: debate.quiet,
       votes: votes && { you: votes.get(reader.id)!, opponent: votes.get(opponent.session.id)! },
     };
   }

@@ -19,6 +19,8 @@ export interface Config {
   messageHistoryLimit: number;
   reportWindowMs: number;
   reportsFile: string;
+  statsFile: string;
+  quietAfterMs: number;
 }
 
 function int(name: string, fallback: number, min = 0): number {
@@ -53,5 +55,7 @@ export function loadConfig(): Config {
     messageHistoryLimit: int('MESSAGE_HISTORY_LIMIT', 200, 1),
     reportWindowMs: int('REPORT_WINDOW_MS', 120_000),
     reportsFile: path.resolve(PROJECT_ROOT, process.env.REPORTS_FILE || 'data/reports.jsonl'),
+    statsFile: path.resolve(PROJECT_ROOT, process.env.STATS_FILE || 'data/question-stats.json'),
+    quietAfterMs: int('QUIET_AFTER_MS', 60_000, 1),
   };
 }

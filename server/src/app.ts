@@ -6,6 +6,7 @@ import { Server } from 'socket.io';
 import { PROJECT_ROOT, type Config } from './config.ts';
 import { DailyPoll } from './daily/DailyPoll.ts';
 import { DebateManager, type Emit } from './debates/DebateManager.ts';
+import { QuestionStats } from './debates/QuestionStats.ts';
 import { fileReportSink, type ReportSink } from './debates/reports.ts';
 import { Matchmaker } from './matchmaking/Matchmaker.ts';
 import { SessionStore } from './sessions/SessionStore.ts';
@@ -56,7 +57,8 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
   const emit: Emit = (session, event, ...args) => {
     if (session.socketId) io.sockets.sockets.get(session.socketId)?.emit(event, ...args);
   };
-  const debates = new DebateManager({ ...config, emit, report });
+  const stats = new QuestionStats(config.statsFile || null);
+  const debates = new DebateManager({ ...config, emit, report, stats });
   const poll = new DailyPoll();
   const matchmaker = new Matchmaker({
     ...config,
@@ -68,6 +70,7 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
   const timers = [
     setInterval(() => matchmaker.run(), 500),
     setInterval(() => sessions.sweep(), 30_000),
+    setInterval(() => stats.save(), 60_000),
     setInterval(() => {
       // Once a second at most, however quickly people come and go.
       const online = sessions.onlineCount;
@@ -89,10 +92,12 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
     httpServer,
     sessions,
     poll,
+    stats,
     debates,
     matchmaker,
     async close() {
       timers.forEach(clearInterval);
+      stats.save();
       await io.close();
     },
   };
