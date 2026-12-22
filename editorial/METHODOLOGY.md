@@ -1,6 +1,6 @@
 # Editorial methodology
 
-**Version 0.2. Draft, awaiting review.**
+**Version 0.3**
 
 ## What a question is for
 
@@ -37,7 +37,7 @@ Every question must pass all five. One "no" and it is out.
 - Yes or no, this or that, or who is right. Something you can pick a side on.
 - Everyday words. No set-up, no statistics, no "why doesn't..." build-up.
 - Blunt is good. Insulting is not: the question is about the issue, never about what a kind of person is like.
-- Mix heavy and light. "Should abortion be legal?" and "Is golf a sport?" both work.
+- Something has to be at stake: morals, relationships, money, identity or pride. Trivia is boring, even when people disagree about it.
 - Country questions use the name each reader uses: Falklands for the UK, Malvinas for Argentina.
 
 **Off limits:** whether a group of people deserves equal rights or safety, wars being fought right now, and anything that invites people to discuss harming themselves.
@@ -76,7 +76,10 @@ Record each decision with its reason. When the same reason comes up three times,
 
 - **0.1 to 0.2:** The first pilot wrote clever questions built on researched facts. The feedback: they have to be instant, like a personality quiz. The question should not be the star. General topics are welcome.
 
+- **0.2 to 0.3:** 21 heavy, relationship and money questions approved. All the light ones (Messi or Ronaldo, golf, cats or dogs, AI art) rejected as boring. Nothing was at stake in them.
+
 ### History
 
+- **0.3** (2026-12-22): First review recorded. Something must be at stake.
 - **0.2** (2026-12-22): Rebuilt around instant answers. Added general questions. Scores replaced by five yes-or-no tests.
 - **0.1** (2026-12-22): First draft, tested on Argentina and the United Kingdom.

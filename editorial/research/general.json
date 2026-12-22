@@ -12,8 +12,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "god",
@@ -28,8 +35,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "religion-world",
@@ -44,8 +58,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "men-women-easier",
@@ -60,8 +81,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "fight-for-country",
@@ -76,8 +104,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "military-service",
@@ -92,8 +127,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "prison",
@@ -108,8 +150,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "smacking",
@@ -124,8 +173,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "stay-for-kids",
@@ -140,8 +196,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "cheating",
@@ -156,8 +219,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "friends",
@@ -172,8 +242,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "first-date",
@@ -188,8 +265,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "partner-phone",
@@ -204,8 +288,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "looks",
@@ -220,8 +311,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "opposite-politics",
@@ -236,8 +334,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "money-happiness",
@@ -252,8 +357,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "beggars",
@@ -268,8 +380,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "luck-work",
@@ -284,8 +403,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "zoos",
@@ -300,8 +426,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "cancel-culture",
@@ -316,8 +449,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "revenge",
@@ -332,8 +472,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
   },
   {
     "id": "ai-art",
@@ -348,8 +495,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "The light questions are boring."
+      }
+    ]
   },
   {
     "id": "messi-ronaldo",
@@ -364,8 +518,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "The light questions are boring."
+      }
+    ]
   },
   {
     "id": "golf",
@@ -380,8 +541,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "The light questions are boring."
+      }
+    ]
   },
   {
     "id": "cats-dogs",
@@ -396,8 +564,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "The light questions are boring."
+      }
+    ]
   },
   {
     "id": "meaning-of-life",
