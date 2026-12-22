@@ -1,12 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { Choice, Identity } from '@shared';
 import type { LocalMessage } from '../hooks/state';
 import { Flag } from './Flag';
+import { IdentityCard } from './IdentityCard';
 
 interface Props {
   messages: LocalMessage[];
   opponentName: string;
   youCode: string;
-  opponentCode: string;
+  opponent: Identity;
+  /** Set when you were matched for disagreeing about the daily question. */
+  votes: { you: Choice; opponent: Choice } | null;
   opponentTyping: boolean;
   canRetry: boolean;
   onRetry: (key: string, text: string) => void;
@@ -18,7 +22,8 @@ export function Messages({
   messages,
   opponentName,
   youCode,
-  opponentCode,
+  opponent,
+  votes,
   opponentTyping,
   canRetry,
   onRetry,
@@ -68,10 +73,20 @@ export function Messages({
         className="relative h-full overflow-y-auto overscroll-contain"
       >
         <div className="flex min-h-full flex-col justify-end gap-2 px-3 pt-4 pb-1 lg:px-6 short:pt-2">
-          <div role="log" aria-label="Conversation" className="flex flex-col gap-1.5">
-            {messages.length === 0 && (
-              <p className="py-6 text-center text-muted">The floor is open. Make your case.</p>
+          <div className="mb-3 flex flex-col gap-3 bg-white p-4 short:hidden">
+            <IdentityCard identity={opponent} />
+            {opponent.location && (
+              <p className="text-sm text-muted">
+                Detected location is where their connection appears to be. It isn't their nationality.
+              </p>
             )}
+            <p className="font-bold">
+              {votes
+                ? `You said ${votes.you === 'yes' ? 'Yes' : 'No'}. They said ${votes.opponent === 'yes' ? 'Yes' : 'No'}. Go.`
+                : 'The floor is open. Make your case.'}
+            </p>
+          </div>
+          <div role="log" aria-label="Conversation" className="flex flex-col gap-1.5">
             {messages.map((m, i) => (
               <Message
                 key={m.key}
@@ -82,7 +97,7 @@ export function Messages({
                     ? null
                     : m.author === 'you'
                       ? youCode
-                      : opponentCode
+                      : opponent.country.code
                 }
                 canRetry={canRetry}
                 onRetry={onRetry}

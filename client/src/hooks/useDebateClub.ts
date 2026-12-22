@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useReducer, useRef } from 'react';
-import type { ChatMessage, ReportReason } from '@shared';
+import type { ChatMessage, Choice, Country, PollResults, ReportReason } from '@shared';
 import { request, socket } from '../services/socket';
 import { saveToken } from '../services/token';
 import { initialState, reducer } from './state';
@@ -25,7 +25,9 @@ export function useDebateClub() {
     socket.on('session:ready', (ready) => {
       saveToken(ready.token);
       // Losing the connection drops you from the queue, so get back in it.
-      if (latest.current.searching && !ready.debate) void request('queue:join');
+      if (latest.current.searching && !ready.debate && ready.daily.myVote) {
+        void request('queue:join', { anyone: latest.current.anyone });
+      }
       dispatch({ type: 'ready', ready });
     });
     socket.on('session:replaced', () => dispatch({ type: 'replaced' }));
@@ -40,6 +42,8 @@ export function useDebateClub() {
       }
     });
     socket.on('online', (count) => dispatch({ type: 'online', count }));
+    socket.on('daily:new', (daily) => dispatch({ type: 'daily', daily }));
+    socket.on('daily:results', (p) => dispatch({ type: 'results', ...p }));
     socket.on('debate:started', (debate) => dispatch({ type: 'started', debate }));
     socket.on('debate:status', (status) => dispatch({ type: 'status', status }));
     socket.on('debate:message', (p) => dispatch({ type: 'received', ...p }));
@@ -88,9 +92,21 @@ export function useDebateClub() {
     };
 
     return {
-      async findOpponent() {
-        dispatch({ type: 'search' });
-        const reply = await request('queue:join');
+      async vote(choice: Choice) {
+        dispatch({ type: 'notice', notice: null });
+        const day = latest.current.daily?.day;
+        const reply = await request<{ results: PollResults }>('daily:vote', { day, choice });
+        if (reply.ok) dispatch({ type: 'voted', choice, results: reply.results });
+        else dispatch({ type: 'notice', notice: reply.error });
+      },
+      async setIdentity(code: string, showLocation: boolean) {
+        const reply = await request<{ country: Country }>('identity:set', { country: code, showLocation });
+        if (reply.ok) dispatch({ type: 'identity', country: reply.country, showLocation });
+        else dispatch({ type: 'notice', notice: reply.error });
+      },
+      async findOpponent(anyone = false) {
+        dispatch({ type: 'search', anyone });
+        const reply = await request('queue:join', { anyone });
         if (!reply.ok && socket.connected) dispatch({ type: 'home', notice: reply.error });
       },
       cancelSearch() {

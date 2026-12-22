@@ -1,7 +1,8 @@
 import { Button } from './components/Button';
 import { useDebateClub } from './hooks/useDebateClub';
 import { Debate } from './pages/Debate';
-import { Lobby } from './pages/Lobby';
+import { Searching } from './pages/Searching';
+import { Today } from './pages/Today';
 
 export function App() {
   const { state, actions } = useDebateClub();
@@ -29,5 +30,6 @@ export function App() {
       />
     );
   }
-  return <Lobby state={state} actions={actions} />;
+  if (state.searching) return <Searching state={state} actions={actions} />;
+  return <Today state={state} actions={actions} />;
 }

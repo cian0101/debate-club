@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type {
   ChatMessage,
+  Choice,
   DebateSnapshot,
   DebateStatus,
   EndReason,
@@ -8,7 +9,7 @@ import type {
   ServerToClientEvents,
 } from '@shared';
 import { nextTopic, questionFor, type Topic } from '../questions/QuestionEngine.ts';
-import type { Session } from '../sessions/SessionStore.ts';
+import { publicIdentity, type Session } from '../sessions/SessionStore.ts';
 import type { ReportSink } from './reports.ts';
 
 const REPORTED_MESSAGES = 30;
@@ -35,6 +36,8 @@ interface Debate {
   id: string;
   participants: [Participant, Participant];
   topic: Topic;
+  /** The daily question they were matched on, and how each session voted. */
+  daily: { topicId: string; votes: Map<string, Choice> } | null;
   usedTopics: Set<string>;
   round: number;
   /** Session id of whoever is waiting for an answer. */
@@ -79,16 +82,24 @@ export class DebateManager {
     return this.debates.size;
   }
 
-  start(a: Session, b: Session): void {
+  /**
+   * Opens on today's question if the two disagree about it, or on one about their countries if
+   * not. `reserved` topics are kept out of the debate, so that tomorrow's stays a surprise.
+   */
+  start(a: Session, b: Session, today: Topic, reserved: string[] = []): void {
     if (a === b || a.debateId || b.debateId) throw new Error('Session cannot join this debate');
-    const usedTopics = new Set<string>();
+    const usedTopics = new Set([today.id, ...reserved]);
+    const opposed = a.vote && b.vote && a.vote.choice !== b.vote.choice;
     const debate: Debate = {
       id: randomUUID(),
       participants: [
         { session: a, connected: true, topicRequestsFrom: 0 },
         { session: b, connected: true, topicRequestsFrom: 0 },
       ],
-      topic: nextTopic(usedTopics, null, a.country.code, b.country.code),
+      topic: opposed ? today : nextTopic(usedTopics, null, a.country.code, b.country.code),
+      daily: opposed
+        ? { topicId: today.id, votes: new Map([[a.id, a.vote!.choice], [b.id, b.vote!.choice]]) }
+        : null,
       usedTopics,
       round: 1,
       topicRequestBy: null,
@@ -349,14 +360,16 @@ export class DebateManager {
   private status(debate: Debate, reader: Session): DebateStatus {
     const opponent = this.opponentOf(debate, reader);
     const by = debate.topicRequestBy;
+    const votes = debate.daily?.topicId === debate.topic.id ? debate.daily.votes : null;
     return {
       debateId: debate.id,
-      you: reader.country,
-      opponent: opponent.session.country,
+      you: publicIdentity(reader),
+      opponent: publicIdentity(opponent.session),
       opponentConnected: opponent.connected,
       round: debate.round,
       question: questionFor(debate.topic, reader.country, opponent.session.country),
       topicRequest: by === null ? null : by === reader.id ? 'you' : 'opponent',
+      votes: votes && { you: votes.get(reader.id)!, opponent: votes.get(opponent.session.id)! },
     };
   }
 

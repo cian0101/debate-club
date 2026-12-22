@@ -1,17 +1,17 @@
-import type { Country } from '@shared';
-import { Flag } from './Flag';
+import type { Identity } from '@shared';
+import { FlagPair } from './FlagPair';
 
 interface Props {
-  you: Country;
-  opponent: Country;
-  /** Shown in place of "Opponent" when something is happening to them. */
+  you: Identity;
+  opponent: Identity;
+  /** Shown in place of "Stranger from" when something is happening to them. */
   opponentNote?: string | null;
 }
 
 /** Opponent left, you right: the same sides as the messages. */
 export function Scoreboard({ you, opponent, opponentNote }: Props) {
   const side = 'flex h-full min-w-0 flex-1 items-center gap-2.5 sm:gap-4 lg:gap-6';
-  const flag = 'aspect-[4/3] h-full shrink-0 text-4xl';
+  const flag = 'h-full text-4xl';
   const name =
     'headline line-clamp-2 pb-[0.12em] text-xl text-balance sm:text-4xl lg:text-5xl short:line-clamp-1 short:text-lg';
   const role = 'text-xs text-neutral-300 sm:text-sm';
@@ -19,19 +19,19 @@ export function Scoreboard({ you, opponent, opponentNote }: Props) {
   return (
     <div className="flex h-16 shrink-0 items-center gap-3 bg-black text-white sm:h-24 lg:h-28 short:h-9">
       <div className={side}>
-        <Flag code={opponent.code} className={flag} />
+        <FlagPair identity={opponent} className={flag} />
         <div className="min-w-0">
           <p className={`${role} ${opponentNote ? 'short:leading-none' : 'short:sr-only'}`} role="status">
-            {opponentNote ?? 'Opponent'}
+            {opponentNote ?? 'Stranger from'}
           </p>
-          <p className={name}>{opponent.name}</p>
+          <p className={name}>{opponent.country.name}</p>
         </div>
       </div>
       <div className={`${side} flex-row-reverse text-right`}>
-        <Flag code={you.code} className={flag} />
+        <FlagPair identity={you} className={flag} />
         <div className="min-w-0">
           <p className={`${role} short:sr-only`}>You</p>
-          <p className={name}>{you.name}</p>
+          <p className={name}>{you.country.name}</p>
         </div>
       </div>
     </div>

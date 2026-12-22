@@ -4,6 +4,7 @@ import path from 'node:path';
 import express from 'express';
 import { Server } from 'socket.io';
 import { PROJECT_ROOT, type Config } from './config.ts';
+import { DailyPoll } from './daily/DailyPoll.ts';
 import { DebateManager, type Emit } from './debates/DebateManager.ts';
 import { fileReportSink, type ReportSink } from './debates/reports.ts';
 import { Matchmaker } from './matchmaking/Matchmaker.ts';
@@ -53,8 +54,12 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
     if (session.socketId) io.sockets.sockets.get(session.socketId)?.emit(event, ...args);
   };
   const debates = new DebateManager({ ...config, emit, report });
-  const matchmaker = new Matchmaker({ ...config, onMatch: (a, b) => debates.start(a, b) });
-  registerSockets({ io, config, sessions, matchmaker, debates });
+  const poll = new DailyPoll();
+  const matchmaker = new Matchmaker({
+    ...config,
+    onMatch: (a, b) => debates.start(a, b, poll.topic, [poll.tomorrow.id]),
+  });
+  registerSockets({ io, config, sessions, poll, matchmaker, debates });
 
   let lastOnline = -1;
   const timers = [
@@ -65,12 +70,22 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
       const online = sessions.onlineCount;
       if (online !== lastOnline) io.emit('online', online);
       lastOnline = online;
+
+      const closing = poll.day;
+      if (poll.rollover()) {
+        matchmaker.clear();
+        io.socketsLeave(closing);
+        io.emit('daily:new', poll.stateFor(null));
+      } else if (poll.takeChanged()) {
+        io.to(poll.day).emit('daily:results', { day: poll.day, results: poll.results() });
+      }
     }, 1_000),
   ];
 
   return {
     httpServer,
     sessions,
+    poll,
     debates,
     matchmaker,
     async close() {

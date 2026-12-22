@@ -5,11 +5,18 @@ import { SessionStore, type Session } from '../server/src/sessions/SessionStore.
 let store: SessionStore;
 let matches: [Session, Session][];
 let mm: Matchmaker;
-const player = (code: string) => store.create({ code, name: code });
+let voters = 0;
+/** Votes alternate, so that players created one after the other disagree. */
+const player = (code: string, choice: 'yes' | 'no' = voters++ % 2 ? 'no' : 'yes') => {
+  const session = store.create({ code, name: code });
+  session.vote = { day: 'today', choice };
+  return session;
+};
 
 beforeEach(() => {
   store = new SessionStore(1000);
   matches = [];
+  voters = 0;
   mm = new Matchmaker({
     sameCountryWaitMs: 8000,
     rematchWaitMs: 5000,
@@ -23,16 +30,16 @@ beforeEach(() => {
 describe('matchmaker', () => {
   it('matches different countries immediately', () => {
     const [a, b] = [player('GB'), player('US')];
-    mm.join(a, 0);
-    mm.join(b, 0);
+    mm.join(a, false, 0);
+    mm.join(b, false, 0);
     expect(matches).toEqual([[a, b]]);
     expect(mm.size).toBe(0);
   });
 
   it('never matches a session with itself or queues it twice', () => {
     const a = player('GB');
-    mm.join(a, 0);
-    mm.join(a, 0);
+    mm.join(a, false, 0);
+    mm.join(a, false, 0);
     expect(mm.size).toBe(1);
     mm.run(1e9);
     expect(matches).toHaveLength(0);
@@ -41,13 +48,13 @@ describe('matchmaker', () => {
   it('refuses anyone already in a debate', () => {
     const a = player('GB');
     a.debateId = 'busy';
-    mm.join(a, 0);
+    mm.join(a, false, 0);
     expect(mm.size).toBe(0);
   });
 
   it('matches the same country only after the waiting period', () => {
-    mm.join(player('GB'), 0);
-    mm.join(player('GB'), 1000);
+    mm.join(player('GB'), false, 0);
+    mm.join(player('GB'), false, 1000);
     mm.run(7999);
     expect(matches).toHaveLength(0);
     mm.run(8000);
@@ -55,25 +62,25 @@ describe('matchmaker', () => {
   });
 
   it('prefers a different country even after the same-country wait has passed', () => {
-    const [a, same, foreign] = [player('GB'), player('GB'), player('FR')];
-    mm.join(a, 0);
-    mm.join(same, 0);
+    const [a, same, foreign] = [player('GB', 'yes'), player('GB', 'no'), player('FR', 'no')];
+    mm.join(a, false, 0);
+    mm.join(same, false, 0);
     a.blocked.add(foreign.id); // hold everything until the final run
     same.blocked.add(foreign.id);
-    mm.join(foreign, 1);
+    mm.join(foreign, false, 1);
     a.blocked.clear();
     mm.run(9000);
     expect(matches).toEqual([[a, foreign]]);
   });
 
   it('avoids an immediate rematch when someone else is available', () => {
-    const [a, b, c] = [player('GB'), player('US'), player('FR')];
+    const [a, b, c] = [player('GB', 'yes'), player('US', 'no'), player('FR', 'no')];
     a.lastOpponentId = b.id;
     b.lastOpponentId = a.id;
-    mm.join(a, 0);
-    mm.join(b, 0);
+    mm.join(a, false, 0);
+    mm.join(b, false, 0);
     expect(matches).toHaveLength(0);
-    mm.join(c, 100);
+    mm.join(c, false, 100);
     expect(matches).toEqual([[a, c]]);
   });
 
@@ -81,8 +88,8 @@ describe('matchmaker', () => {
     const [a, b] = [player('GB'), player('US')];
     a.lastOpponentId = b.id;
     b.lastOpponentId = a.id;
-    mm.join(a, 0);
-    mm.join(b, 0);
+    mm.join(a, false, 0);
+    mm.join(b, false, 0);
     mm.run(5000);
     expect(matches).toHaveLength(1);
   });
@@ -90,17 +97,51 @@ describe('matchmaker', () => {
   it('never matches blocked users, whichever side blocked', () => {
     const [a, b] = [player('GB'), player('US')];
     b.blocked.add(a.id);
-    mm.join(a, 0);
-    mm.join(b, 0);
+    mm.join(a, false, 0);
+    mm.join(b, false, 0);
     mm.run(1e9);
     expect(matches).toHaveLength(0);
   });
 
+  it('holds out for the opposite vote, however long it takes', () => {
+    const [a, b, c] = [player('GB', 'yes'), player('US', 'yes'), player('FR', 'no')];
+    mm.join(a, false, 0);
+    mm.join(b, false, 0);
+    mm.run(1e9);
+    expect(matches).toHaveLength(0);
+    mm.join(c, false, 1e9);
+    expect(matches).toEqual([[a, c]]);
+  });
+
+  it('settles for the same vote only when both sides accept anyone', () => {
+    const [a, b] = [player('GB', 'yes'), player('US', 'yes')];
+    mm.join(a, true, 0);
+    mm.join(b, false, 0);
+    expect(matches).toHaveLength(0);
+    mm.join(b, true, 100);
+    expect(matches).toEqual([[a, b]]);
+  });
+
+  it('still prefers the opposite vote for someone who accepts anyone', () => {
+    const [a, same, other] = [player('GB', 'yes'), player('US', 'yes'), player('GB', 'no')];
+    mm.join(same, true, 0);
+    mm.join(other, true, 0);
+    expect(matches).toEqual([[same, other]]);
+    mm.join(a, true, 0);
+    expect(mm.size).toBe(1);
+  });
+
+  it('empties when the question changes', () => {
+    mm.join(player('GB'), false, 0);
+    mm.clear();
+    expect(mm.size).toBe(0);
+  });
+
   it('drops anyone who leaves the queue', () => {
     const a = player('GB');
-    mm.join(a, 0);
+    mm.join(a, false, 0);
     mm.leave(a);
-    mm.join(player('US'), 0);
+    mm.join(player('US'), false, 0);
     expect(matches).toHaveLength(0);
   });
 });

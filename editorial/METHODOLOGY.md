@@ -17,11 +17,11 @@ It is not the star of the show. The argument is. Think online personality quiz: 
 
 | Kind | Who gets it | File | Example |
 | --- | --- | --- | --- |
-| **General** | Everyone, same words | `research/general.json` | Should abortion be legal? |
+| **General** | Everyone, same words. If it can be answered Yes or No, it can be a daily question | `research/general.json` | Should abortion be legal? |
 | **Versus** | Any two countries, names filled in | `research/versus.json` | Is {opponent} a better country than {you}? |
 | **Beef** | One pair with a real grudge | `research/AR-GB.json`, codes in alphabetical order | Should Britain hand over the Falklands? |
 
-A debate opens with Versus or Beef, so the flags matter at once. After that it is about half general and half country. Only Beef needs research, because the grudge has to be real.
+A debate opens on the daily question if the two voted differently, or on Versus or Beef if not. After that it is about half general and half country. Only Beef needs research, because the grudge has to be real.
 
 ## The angle
 

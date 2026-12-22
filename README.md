@@ -2,7 +2,7 @@
 
 **The world disagrees with you.**
 
-Debate Club matches two strangers from different countries and gives them one question to argue about, live. No accounts and no usernames: your country is your identity.
+Debate Club asks the world one hard question a day. Vote, see how everyone else voted, then argue live with a stranger who said the opposite. No accounts and no usernames: your country is your identity.
 
 ## Quick start
 
@@ -15,14 +15,14 @@ npm run dev
 
 On Windows, if PowerShell says running scripts is disabled, use `npm.cmd` instead of `npm`.
 
-Then open these in two browser windows, side by side, and press **Find opponent** in both:
+Then open these in two browser windows, side by side, vote **Yes** in one and **No** in the other, then press **Argue** in both:
 
 - http://localhost:5173/?country=GB
 - http://localhost:5173/?country=US
 
 `?country=` takes any two-letter country code. It exists because geolocation cannot place a local address: without it you will be shown as "Unknown country". It is always ignored in production.
 
-In development each tab is a separate participant, so two windows of the same browser work.
+Each tab is a separate stranger, so two windows of the same browser work.
 
 ## Commands
 
@@ -34,8 +34,6 @@ In development each tab is a separate participant, so two windows of the same br
 | `npm run typecheck` | Type-checks client, server and tests |
 | `npm run build` | Type-checks, then builds both for production |
 | `npm start` | Serves the built app at http://localhost:3001 |
-
-To try the production build on one computer, use two different browsers or one private window. In production, one browser is one participant.
 
 ## Configuration
 
@@ -49,10 +47,11 @@ If you deploy behind a reverse proxy, set `TRUST_PROXY_HOPS`, or every visitor w
 client/src/
   hooks/        useDebateClub (connection and actions) and state (a pure reducer)
   services/     socket connection and session token storage
-  pages/        Lobby (landing and searching) and Debate
-  components/   Flag, Versus, Messages, Composer, ReportDialog, Button
+  pages/        Today (vote and results), Searching and Debate
+  components/   flags, identity, results, messages and other parts
 server/src/
   sessions/     anonymous sessions and country detection
+  daily/        the daily question, its schedule and its vote counts
   matchmaking/  the queue and its pairing rules
   questions/    bank.json and the engine that picks and words topics
   debates/      debate lifecycle, and abuse reports
@@ -73,18 +72,28 @@ The app reads `server/src/questions/bank.json`. Do not add to it directly: quest
 | Versus | Any two countries, worded from each side | `"versus": "Is {you} more overrated than {opponent}?"` |
 | Beef | One pair only, angled at each side | `"pairs": { "AR-GB": { "AR": "...", "GB": "..." } }` |
 
-A debate opens with a question about the two countries, then mixes those with general ones. `npm run editorial` shows what is waiting for review.
+`npm run editorial` shows what is waiting for review, and `npm run editorial:publish` writes everything approved into the bank.
+
+### The daily question
+
+`server/src/daily/schedule.json` lists approved general questions in order, one per day from the start date, repeating at the end. They must be answerable with Yes or No. `npm test` checks this.
+
+A debate between opposite votes opens on the daily question. One between people who agree opens on a question about their countries.
 
 ## Privacy
 
 - IP addresses are used once, to look up a country, and are never stored or logged by the app.
+- A session lasts as long as its tab. Nothing recognises a returning visitor.
+- Votes are kept as totals. An opponent sees how you voted; nobody else can.
+- Your detected country is shown to opponents only if you represent a different one, and you can hide it. They are not told if you do.
 - Conversations are held in memory and deleted two minutes after a debate ends.
 - The exception is a report: the last 30 messages of that debate are appended to `data/reports.jsonl`. Read that file to review reports, and delete entries once they are dealt with.
 
 ## Known limitations
 
-- Everything is in memory. Restarting the server ends all debates, and only one server instance can run.
-- Blocks last as long as the session. Someone who clears their browser storage counts as a new person.
+- Everything is in memory. Restarting the server ends all debates and resets the day's votes, and only one server instance can run. Choose a host that does not put the app to sleep.
+- Opening another tab allows another vote, or arguing with yourself. Results are for fun, not for measuring opinion.
+- Blocks last as long as the visit. Someone who opens a new tab counts as a new person.
 - Rate limits are per session, not per IP address. Add limits at the proxy before a public launch.
 - There is no automatic filtering of abusive messages. Moderation is report and block only.
 - Country is approximate, and a VPN changes it.

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- The daily question is now the landing page: one yes-or-no question a day, changing at midnight UTC.
+- Results for the world and by country after voting, with percentages only from 30 votes.
+- Debates match opposite votes and open on the daily question. After 20 seconds, anyone can be chosen instead.
+- Choose which country you represent. A different detected location is shown beside it, unless hidden.
+- Every visit is a new stranger: the session is forgotten when the tab closes.
+- 23 more questions, 53 in all. `npm run editorial:publish` now writes the question bank.
+
 - New look: the flags are the only colour, and the question is set like a tabloid headline.
 - The opponent's side turns through flags on the landing page, and spins while searching.
 - On wide screens the question sits beside the conversation instead of above it.

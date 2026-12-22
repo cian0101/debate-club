@@ -11,7 +11,7 @@ import type { Actions } from '../hooks/useDebateClub';
 const endings = (opponent: string): Record<NonNullable<LocalDebate['ended']>, string> => ({
   'you-resigned': 'You resigned.',
   'opponent-resigned': `${opponent} resigned.`,
-  'you-left': "You left. You won't be matched with them again.",
+  'you-left': "You left. You won't be matched with them again this visit.",
   'opponent-left': `${opponent} left the debate.`,
   'you-disconnected': 'You were disconnected for too long, so the debate ended.',
   'opponent-disconnected': `${opponent} lost connection and didn't come back.`,
@@ -28,12 +28,14 @@ interface Props {
 export function Debate({ debate, connected, notice, actions }: Props) {
   const [reporting, setReporting] = useState(false);
   const height = useVisibleHeight();
+  // Kept for the introduction, which stays put after the topic has moved on.
+  const [openingVotes] = useState(debate.votes);
   const { question, topicRequest, opponentConnected, ended } = debate;
   // Two people from the same country need telling apart.
   const opponent =
-    debate.opponent.code === debate.you.code || debate.opponent.code === 'XX'
+    debate.opponent.country.code === debate.you.country.code || debate.opponent.country.code === 'XX'
       ? 'Your opponent'
-      : debate.opponent.name;
+      : debate.opponent.country.name;
 
   const opponentInSentence = opponent === 'Your opponent' ? 'your opponent' : opponent;
 
@@ -98,8 +100,9 @@ export function Debate({ debate, connected, notice, actions }: Props) {
           <Messages
             messages={debate.messages}
             opponentName={opponent}
-            youCode={debate.you.code}
-            opponentCode={debate.opponent.code}
+            youCode={debate.you.country.code}
+            opponent={debate.opponent}
+            votes={openingVotes}
             opponentTyping={debate.opponentTyping}
             canRetry={connected && !ended}
             onRetry={actions.retry}
@@ -123,7 +126,7 @@ export function Debate({ debate, connected, notice, actions }: Props) {
                 <div className="flex w-full gap-2">
                   <Button
                     look="primary"
-                    onClick={actions.findOpponent}
+                    onClick={() => actions.findOpponent()}
                     disabled={!connected}
                     autoFocus
                     className="max-sm:min-h-14 max-sm:flex-1 max-sm:text-base"
@@ -131,7 +134,7 @@ export function Debate({ debate, connected, notice, actions }: Props) {
                     Find another opponent
                   </Button>
                   <Button onClick={actions.goHome} className="max-sm:min-h-14 max-sm:text-base">
-                    Home
+                    Results
                   </Button>
                 </div>
               </div>

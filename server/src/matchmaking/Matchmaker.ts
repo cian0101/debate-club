@@ -3,6 +3,8 @@ import type { Session } from '../sessions/SessionStore.ts';
 interface Entry {
   session: Session;
   since: number;
+  /** Willing to argue with someone who voted the same way. */
+  anyone: boolean;
 }
 
 export interface MatchmakerOptions {
@@ -26,14 +28,21 @@ export class Matchmaker {
     return this.queue.has(session.id);
   }
 
-  join(session: Session, now = Date.now()): void {
-    if (session.debateId || this.queue.has(session.id)) return;
-    this.queue.set(session.id, { session, since: now });
+  /** Joining again only updates the preference, and keeps the place in the queue. */
+  join(session: Session, anyone = false, now = Date.now()): void {
+    if (session.debateId) return;
+    const since = this.queue.get(session.id)?.since ?? now;
+    this.queue.set(session.id, { session, since, anyone });
     this.run(now);
   }
 
   leave(session: Session): void {
     this.queue.delete(session.id);
+  }
+
+  /** For a new daily question, when the votes people queued with no longer count. */
+  clear(): void {
+    this.queue.clear();
   }
 
   /** Called on every join, and on a timer so that waiting periods can expire. */
@@ -67,6 +76,9 @@ export class Matchmaker {
   private penalty(a: Entry, b: Entry, now: number): number {
     if (a.session.blocked.has(b.session.id) || b.session.blocked.has(a.session.id)) return Infinity;
 
+    const opposed = a.session.vote?.choice !== b.session.vote?.choice;
+    if (!opposed && !(a.anyone && b.anyone)) return Infinity;
+
     const waited = now - Math.min(a.since, b.since);
     const sameCountry = a.session.country.code === b.session.country.code;
     const rematch =
@@ -74,6 +86,6 @@ export class Matchmaker {
 
     if (sameCountry && waited < this.options.sameCountryWaitMs) return Infinity;
     if (rematch && waited < this.options.rematchWaitMs) return Infinity;
-    return (sameCountry ? 1 : 0) + (rematch ? 2 : 0);
+    return (sameCountry ? 1 : 0) + (rematch ? 2 : 0) + (opposed ? 0 : 4);
   }
 }

@@ -18,8 +18,8 @@ export function Button({ look = 'secondary', large = false, className = '', ...p
   return (
     <button
       type="button"
-      className={`rounded-sm font-bold whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-40 ${
-        large ? 'min-h-16 px-8 text-xl' : 'min-h-11 px-4 text-sm'
+      className={`rounded-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-40 ${
+        large ? 'min-h-16 px-4 py-3 text-lg text-balance sm:text-xl' : 'min-h-11 px-4 text-sm whitespace-nowrap'
       } ${looks[look]} ${className}`}
       {...props}
     />

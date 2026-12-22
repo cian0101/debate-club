@@ -42,7 +42,7 @@ export function loadConfig(): Config {
     port: int('PORT', 3001),
     trustProxyHops: int('TRUST_PROXY_HOPS', 0),
     allowCountryOverride: !production && process.env.ALLOW_COUNTRY_OVERRIDE !== 'false',
-    sameCountryWaitMs: int('SAME_COUNTRY_WAIT_MS', 8_000),
+    sameCountryWaitMs: int('SAME_COUNTRY_WAIT_MS', 3_000),
     rematchWaitMs: int('REMATCH_WAIT_MS', 5_000),
     reconnectGraceMs: int('RECONNECT_GRACE_MS', 30_000),
     sessionTtlMs: int('SESSION_TTL_MS', 600_000),

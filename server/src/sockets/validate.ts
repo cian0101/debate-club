@@ -1,4 +1,5 @@
-import { MAX_MESSAGE_LENGTH, REPORT_REASONS, type ReportReason } from '@shared';
+import { MAX_MESSAGE_LENGTH, REPORT_REASONS, type Choice, type ReportReason } from '@shared';
+import { parseCountry } from '../sessions/country.ts';
 
 /** Control characters (tab and newline allowed), and bidi overrides that can scramble a page. */
 const UNSAFE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g;
@@ -21,6 +22,20 @@ export function cleanText(value: unknown): string | null {
 
 // Each parser returns a clean, fully typed payload, or null if anything about it is wrong.
 export const parse = {
+  identity(p: unknown) {
+    if (!isObject(p) || typeof p.showLocation !== 'boolean') return null;
+    const country = parseCountry(p.country);
+    return country && { country, showLocation: p.showLocation };
+  },
+  vote(p: unknown) {
+    if (!isObject(p) || typeof p.day !== 'string') return null;
+    if (p.choice !== 'yes' && p.choice !== 'no') return null;
+    const choice: Choice = p.choice;
+    return { day: p.day, choice };
+  },
+  queue(p: unknown) {
+    return isObject(p) && typeof p.anyone === 'boolean' ? { anyone: p.anyone } : null;
+  },
   message(p: unknown) {
     if (!isObject(p) || !isId(p.debateId) || !isId(p.clientId)) return null;
     const text = cleanText(p.text);
