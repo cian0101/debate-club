@@ -12,8 +12,8 @@ app.httpServer.on('error', (error: NodeJS.ErrnoException) => {
 app.httpServer.listen(config.port, () => {
   console.log(
     config.production
-      ? `Debate Club is running at http://localhost:${config.port}`
-      : `Debate Club server is listening on port ${config.port}. Open the client URL shown by Vite.`,
+      ? `The World Disagrees is running at http://localhost:${config.port}`
+      : `The World Disagrees server is listening on port ${config.port}. Open the client URL shown by Vite.`,
   );
 });
 

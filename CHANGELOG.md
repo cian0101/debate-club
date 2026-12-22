@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 - 2026-12-22
+
+- The site is now called The World Disagrees. The repository keeps its original name.
+
 ## 1.5.0 - 2026-12-22
 
 - Debates now build: the daily question, then a country one, then general ones that get deeper as the argument gets better.

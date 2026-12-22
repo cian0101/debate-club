@@ -2,7 +2,7 @@
 # Pushing does not deploy: a restart ends every debate and resets the day's votes, so you choose when.
 services:
   - type: web
-    name: debate-club
+    name: theworlddisagrees
     runtime: node
     region: frankfurt
     plan: 0.5c-512mb

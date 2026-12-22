@@ -1,8 +1,8 @@
-# Debate Club
+# The World Disagrees
 
-**The world disagrees with you.**
+A daily question, and a stranger who voted the other way. (The repository keeps its original name, `debate-club`.)
 
-Debate Club asks the world one hard question a day. Vote, see how everyone else voted, then argue live with a stranger who said the opposite. No accounts and no usernames: your country is your identity.
+The World Disagrees asks the world one hard question a day. Vote, see how everyone else voted, then argue live with a stranger who said the opposite. No accounts and no usernames: your country is your identity.
 
 ## Quick start
 

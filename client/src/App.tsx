@@ -10,7 +10,7 @@ export function App() {
   if (state.connection === 'replaced') {
     return (
       <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-start justify-center gap-5 px-5">
-        <h1 className="headline text-6xl text-balance">Debate Club is open in another tab</h1>
+        <h1 className="headline text-6xl text-balance">The World Disagrees is open in another tab</h1>
         <p className="text-muted">You can only debate in one place at a time.</p>
         <Button look="primary" onClick={actions.useThisTab}>
           Use this tab instead
