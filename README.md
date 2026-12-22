@@ -13,6 +13,8 @@ npm install
 npm run dev
 ```
 
+On Windows, if PowerShell says running scripts is disabled, use `npm.cmd` instead of `npm`.
+
 Then open these in two browser windows, side by side, and press **Find opponent** in both:
 
 - http://localhost:5173/?country=GB

@@ -17,8 +17,6 @@ export interface Issue {
   category: string;
   /** Neutral name shown to both players. */
   subject: string;
-  /** Existing topic in the question bank that this belongs to, or null if it needs a new one. */
-  bankTopic: string | null;
 
   // Stage 3: understanding the conflict
   disagreement: string;
@@ -163,7 +161,7 @@ export function validateSingle(questions: SingleQuestion[]): string[] {
 }
 
 /** Problems in a country file. Empty means it is valid. */
-export function validate(file: ResearchFile, bankTopicIds: Set<string>): string[] {
+export function validate(file: ResearchFile): string[] {
   const problems: string[] = [];
   const countries = file.pair.split('-');
   if (countries.length !== 2 || [...countries].sort().join('-') !== file.pair) {
@@ -182,10 +180,6 @@ export function validate(file: ResearchFile, bankTopicIds: Set<string>): string[
 
     bothCountries(issue.whyItMatters, 'whyItMatters');
     bothCountries(issue.perspectives, 'perspectives');
-    check(
-      issue.bankTopic === null || bankTopicIds.has(issue.bankTopic),
-      `bank topic "${issue.bankTopic}" does not exist`,
-    );
 
     // Evidence
     const sources = new Map(issue.sources.map((s) => [s.id, s]));

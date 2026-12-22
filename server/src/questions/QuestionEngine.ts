@@ -19,8 +19,6 @@ export interface Topic {
   versus?: string;
   /** Keyed "AA-BB" in alphabetical order, then by reader. */
   pairs?: Record<string, Record<string, string>>;
-  /** Wording for one country, whoever the opponent is. */
-  countries?: Record<string, string>;
 }
 
 export const TOPICS = bank as unknown as Topic[];
@@ -50,7 +48,6 @@ export function questionFor(topic: Topic, reader: Country, opponent: Country): Q
   const text =
     topic.pairs?.[pairKey(reader.code, opponent.code)]?.[reader.code] ??
     versus ??
-    topic.countries?.[reader.code] ??
     topic.generic ??
     topic.subject;
   return {

@@ -2,35 +2,28 @@ import { describe, expect, it } from 'vitest';
 import { kindFor, nextTopic, pairKey, questionFor, TOPICS, type Topic } from '../server/src/questions/QuestionEngine.ts';
 import { nameInSentence, parseCountry } from '../server/src/sessions/country.ts';
 
-const CATEGORIES = [
-  'Culture', 'Food', 'Sport', 'National pride', 'Lifestyle',
-  'Economics', 'Politics', 'History', 'Technology', 'Social issues',
-];
-
 describe('question bank', () => {
-  it('has at least 40 uniquely identified topics covering every category', () => {
-    expect(TOPICS.length).toBeGreaterThanOrEqual(40);
+  it('has uniquely identified topics, with enough for any pair', () => {
     expect(new Set(TOPICS.map((t) => t.id)).size).toBe(TOPICS.length);
-    expect(new Set(TOPICS.map((t) => t.category))).toEqual(new Set(CATEGORIES));
+    expect(new Set(TOPICS.map((t) => t.subject)).size).toBe(TOPICS.length);
+    expect(TOPICS.filter((t) => t.generic).length).toBeGreaterThanOrEqual(20);
   });
 
   it.each(TOPICS.map((t) => [t.id, t] as const))('%s is well formed', (_id, topic) => {
     expect(topic.subject.trim()).not.toBe('');
-    const prompts = [topic.generic, topic.versus, ...Object.values(topic.countries ?? {})].filter((p) => p !== undefined);
+    const prompts = [topic.generic, topic.versus].filter((p) => p !== undefined);
     expect(topic.generic || topic.versus || topic.pairs).toBeTruthy();
     if (topic.versus) expect(topic.versus).toMatch(/\{(you|opponent)\}/);
-    for (const code of Object.keys(topic.countries ?? {})) {
-      expect(parseCountry(code)?.code).toBe(code);
-    }
     for (const [key, sides] of Object.entries(topic.pairs ?? {})) {
       const codes = key.split('-');
       expect(key).toBe(pairKey(codes[0]!, codes[1]!));
+      for (const code of codes) expect(parseCountry(code)?.code).toBe(code);
       expect(Object.keys(sides).sort()).toEqual(codes);
       prompts.push(...Object.values(sides));
     }
     for (const prompt of prompts) {
       expect(prompt).toMatch(/\?$/);
-      expect(prompt.length).toBeLessThanOrEqual(120);
+      expect(prompt.length).toBeLessThanOrEqual(70);
     }
   });
 });

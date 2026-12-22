@@ -4,7 +4,6 @@ import { validate, validateSingle, type ResearchFile } from '../editorial/schema
 import { TOPICS } from '../server/src/questions/QuestionEngine.ts';
 import { parseCountry } from '../server/src/sessions/country.ts';
 
-const bankTopicIds = new Set(TOPICS.map((t) => t.id));
 const research = loadCountries();
 
 describe('editorial research', () => {
@@ -36,7 +35,7 @@ describe('editorial research', () => {
   });
 
   it.each(research.map((r) => [r.name, r.file] as const))('%s is valid', (name, file) => {
-    expect(validate(file, bankTopicIds)).toEqual([]);
+    expect(validate(file)).toEqual([]);
     expect(name).toBe(`${file.pair}.json`);
     for (const code of file.pair.split('-')) expect(parseCountry(code)?.code).toBe(code);
   });
@@ -48,7 +47,7 @@ describe('editorial checks', () => {
     const file = structuredClone(research.find((r) => r.file.pair === 'AR-GB')!.file);
     const issue = file.issues.find((i) => i.id === 'falklands-sovereignty')!;
     change(issue);
-    return validate(file, bankTopicIds).join('\n');
+    return validate(file).join('\n');
   };
   const approval = { date: '2027-01-01', reviewer: 'A Person', decision: 'approve', prompt: 'A', reasons: 'Good' } as const;
 

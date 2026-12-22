@@ -1,9 +1,7 @@
 /** npm run editorial: checks the dataset and shows what needs attention. */
-import bank from '../server/src/questions/bank.json' with { type: 'json' };
 import { loadCountries, loadGeneral, loadVersus } from './load.ts';
 import { validate, validateSingle } from './schema.ts';
 
-const bankTopicIds = new Set(bank.map((topic) => topic.id));
 const today = new Date().toISOString().slice(0, 10);
 
 function printProblems(problems: string[]) {
@@ -28,7 +26,7 @@ for (const { name, file } of loadCountries()) {
       for (const [country, question] of Object.entries(text)) console.log(`    ${id} ${country}: ${question}`);
     }
   }
-  const problems = validate(file, bankTopicIds);
+  const problems = validate(file);
   if (name !== `${file.pair}.json`) problems.push(`File should be called ${file.pair}.json`);
   printProblems(problems);
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 2026-12-22
+
+Questions rebuilt around one idea: get two strangers arguing within seconds.
+
+- 30 short, reviewed questions replace the original 50.
+- Three kinds: general, versus (any two countries) and beef (one pair with a real grudge).
+- Country questions are the same argument, angled at each side.
+- Debates open with a question about the two countries, then mix those with general ones.
+- Editorial methodology, research dataset and checks in `editorial/`.
+
 ## 1.0.0 - 2026-12-22
 
 First release: the complete anonymous debate lifecycle.
