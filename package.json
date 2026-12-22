@@ -1,6 +1,6 @@
 {
   "name": "debate-club",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,6 +15,7 @@
     "dev:phone": "concurrently -k -n server,client -c green,magenta \"npm run dev -w server\" \"npm run dev -w client -- --host\"",
     "build": "npm run typecheck && npm run build -w client && npm run build -w server",
     "start": "npm run start -w server",
+    "stats": "npm run -s stats -w server",
     "typecheck": "tsc -p client && tsc -p server",
     "test": "vitest run",
     "test:watch": "vitest",

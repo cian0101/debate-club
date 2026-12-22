@@ -73,6 +73,17 @@ export function Debate({ debate, connected, notice, actions }: Props) {
                 </div>
               </div>
             )}
+            {debate.goneQuiet && !topicRequest && !ended && (
+              <div
+                role="status"
+                className="flex items-center justify-between gap-3 bg-floor py-2.5 pr-2.5 pl-3 lg:px-8 lg:py-5 short:py-1"
+              >
+                <p className="font-bold">Gone quiet?</p>
+                <Button look="primary" onClick={actions.requestTopic} disabled={!connected}>
+                  Try a new question
+                </Button>
+              </div>
+            )}
             {topicRequest === 'you' && (
               <p role="status" className="bg-floor px-3 pt-3 text-sm wide:bg-white lg:px-8 short:pt-1.5">
                 You asked for a new topic. Waiting for {opponentInSentence} to agree.

@@ -27,6 +27,8 @@ const config: Config = {
   messageHistoryLimit: 50,
   reportWindowMs: 400,
   reportsFile: '',
+  statsFile: '',
+  quietAfterMs: 400,
 };
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -442,6 +444,35 @@ describe('changing topic', () => {
     const rounds = a.events.filter((e) => e.name === 'debate:status').map((e) => e.data.round);
     expect(rounds.every((r) => r === 1)).toBe(true); // only the request that came before
     expect((await a.call('topic:request', { debateId: id, round: 2 })).ok).toBe(true);
+  });
+});
+
+describe('pacing', () => {
+  it('goes from the daily question to a country one, then general if they are arguing', async () => {
+    const { a, b, id } = await debate('GB', 'FR');
+    const change = async (round: number) => {
+      await a.call('topic:request', { debateId: id, round });
+      await b.call('topic:respond', { debateId: id, round, accept: true });
+      const { question } = await a.next('debate:status', (s) => s.round === round + 1);
+      return TOPICS.find((t) => t.subject === question.subject)!;
+    };
+    expect((await change(1)).versus).toBeDefined();
+    expect((await change(2)).versus).toBeDefined(); // nobody spoke, so back to the flags
+    for (const text of ['one', 'two']) {
+      await a.say(id, text);
+      await b.say(id, text);
+    }
+    expect((await change(3)).level).toBe('society');
+    const daily = app.stats.get(app.poll.topic.id);
+    expect(daily).toEqual({ played: 1, turns: 0, duds: 1, good: 0 });
+  });
+
+  it('offers a new question after a silence, until someone speaks', async () => {
+    const { a, b, id } = await debate();
+    expect((await a.next('debate:status', (s) => s.goneQuiet)).topicRequest).toBeNull();
+    await b.next('debate:status', (s) => s.goneQuiet);
+    await a.say(id, 'still here');
+    expect((await b.next('debate:status')).goneQuiet).toBe(false);
   });
 });
 

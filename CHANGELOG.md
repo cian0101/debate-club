@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 - 2026-12-22
+
+- Debates now build: the daily question, then a country one, then general ones that get deeper as the argument gets better.
+- After a minute's silence, both sides are offered a new question.
+- `npm run stats` shows which questions start arguments. Totals only, nothing about people.
+
 ## 1.4.0 - 2026-12-22
 
 - Ready to host: `render.yaml`, and country detection that works behind the host's proxy.

@@ -5,8 +5,8 @@ import { loadCountries, loadGeneral, loadVersus } from './load.ts';
 export function buildBank(): Topic[] {
   const approved = <T extends { status: string }>(list: T[]) => list.filter((q) => q.status === 'approved');
   return [
-    ...approved(loadGeneral()).map(({ id, category, subject, question }) => ({
-      id: `general-${id}`, category, subject, generic: question,
+    ...approved(loadGeneral()).map(({ id, category, subject, question, level }) => ({
+      id: `general-${id}`, category, subject, level, generic: question,
     })),
     ...approved(loadVersus()).map(({ id, category, subject, question }) => ({
       id: `versus-${id}`, category, subject, versus: question,

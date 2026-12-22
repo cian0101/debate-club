@@ -3,6 +3,8 @@
  * The reasoning behind each rule is in METHODOLOGY.md.
  */
 
+import type { Level } from '../server/src/questions/QuestionEngine.ts';
+
 /** A value for each of the two countries, keyed by country code. */
 export type PerCountry<T> = Record<string, T>;
 
@@ -91,6 +93,8 @@ export interface SingleQuestion {
   /** Neutral name shown above the question. */
   subject: string;
   question: string;
+  /** How far into a conversation it belongs. General questions only. */
+  level?: Level;
   tests: Tests;
   status: 'in_review' | 'approved' | 'rejected' | 'retired';
   reviews: Review[];

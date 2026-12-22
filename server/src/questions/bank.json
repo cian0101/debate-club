@@ -3,264 +3,308 @@
     "id": "general-abortion",
     "category": "Social issues",
     "subject": "Abortion",
+    "level": "deep",
     "generic": "Should abortion be legal?"
   },
   {
     "id": "general-god",
     "category": "Culture",
     "subject": "Religion",
+    "level": "deep",
     "generic": "Does God exist?"
   },
   {
     "id": "general-religion-world",
     "category": "Culture",
     "subject": "Religion's effect on the world",
+    "level": "deep",
     "generic": "Is the world better off without religion?"
   },
   {
     "id": "general-men-women-easier",
     "category": "Social issues",
     "subject": "Men and women",
+    "level": "personal",
     "generic": "Who has it easier: men or women?"
   },
   {
     "id": "general-fight-for-country",
     "category": "National pride",
     "subject": "Fighting for your country",
+    "level": "deep",
     "generic": "Would you fight for your country?"
   },
   {
     "id": "general-military-service",
     "category": "Politics",
     "subject": "Compulsory military service",
+    "level": "society",
     "generic": "Should everyone do military service?"
   },
   {
     "id": "general-prison",
     "category": "Social issues",
     "subject": "Prison",
+    "level": "deep",
     "generic": "Is prison for punishment or rehabilitation?"
   },
   {
     "id": "general-smacking",
     "category": "Social issues",
     "subject": "Smacking children",
+    "level": "deep",
     "generic": "Is it ever OK to smack a child?"
   },
   {
     "id": "general-stay-for-kids",
     "category": "Social issues",
     "subject": "Staying together for the kids",
+    "level": "personal",
     "generic": "Should unhappy parents stay together for the kids?"
   },
   {
     "id": "general-cheating",
     "category": "Lifestyle",
     "subject": "Cheating on a partner",
+    "level": "personal",
     "generic": "Would you forgive a cheater?"
   },
   {
     "id": "general-friends",
     "category": "Lifestyle",
     "subject": "Men and women as friends",
+    "level": "personal",
     "generic": "Can men and women be just friends?"
   },
   {
     "id": "general-first-date",
     "category": "Lifestyle",
     "subject": "Paying on a first date",
+    "level": "personal",
     "generic": "Should the man pay on a first date?"
   },
   {
     "id": "general-partner-phone",
     "category": "Lifestyle",
     "subject": "Privacy in relationships",
+    "level": "personal",
     "generic": "Is it OK to check your partner's phone?"
   },
   {
     "id": "general-looks",
     "category": "Lifestyle",
     "subject": "Looks versus personality",
+    "level": "personal",
     "generic": "Do looks matter more than personality?"
   },
   {
     "id": "general-opposite-politics",
     "category": "Politics",
     "subject": "Dating across politics",
+    "level": "personal",
     "generic": "Could you date someone with opposite politics?"
   },
   {
     "id": "general-money-happiness",
     "category": "Economics",
     "subject": "Money and happiness",
+    "level": "personal",
     "generic": "Does money buy happiness?"
   },
   {
     "id": "general-beggars",
     "category": "Economics",
     "subject": "Giving to beggars",
+    "level": "personal",
     "generic": "Should you give money to beggars?"
   },
   {
     "id": "general-luck-work",
     "category": "Economics",
     "subject": "Luck versus hard work",
+    "level": "personal",
     "generic": "Is success mostly luck or hard work?"
   },
   {
     "id": "general-zoos",
     "category": "Culture",
     "subject": "Zoos",
+    "level": "society",
     "generic": "Are zoos cruel?"
   },
   {
     "id": "general-cancel-culture",
     "category": "Social issues",
     "subject": "Cancel culture",
+    "level": "deep",
     "generic": "Has cancel culture gone too far?"
   },
   {
     "id": "general-revenge",
     "category": "Social issues",
     "subject": "Revenge",
+    "level": "deep",
     "generic": "Is revenge ever justified?"
   },
   {
     "id": "general-death-penalty",
     "category": "Social issues",
     "subject": "The death penalty",
+    "level": "deep",
     "generic": "Should murderers be executed?"
   },
   {
     "id": "general-no-kids",
     "category": "Social issues",
     "subject": "Not having children",
+    "level": "personal",
     "generic": "Is it selfish not to have kids?"
   },
   {
     "id": "general-billionaires",
     "category": "Economics",
     "subject": "Billionaires",
+    "level": "society",
     "generic": "Should billionaires exist?"
   },
   {
     "id": "general-parents-at-30",
     "category": "Lifestyle",
     "subject": "Living with your parents",
+    "level": "personal",
     "generic": "Is it embarrassing to live with your parents at 30?"
   },
   {
     "id": "general-tipping",
     "category": "Culture",
     "subject": "Tipping",
+    "level": "society",
     "generic": "Is tipping a scam?"
   },
   {
     "id": "general-meat",
     "category": "Food",
     "subject": "Eating meat",
+    "level": "deep",
     "generic": "Is eating meat wrong?"
   },
   {
     "id": "general-healthcare",
     "category": "Economics",
     "subject": "Healthcare",
+    "level": "society",
     "generic": "Should healthcare be free for everyone?"
   },
   {
     "id": "general-tax-rich",
     "category": "Economics",
     "subject": "Taxing the rich",
+    "level": "society",
     "generic": "Should the rich pay more tax?"
   },
   {
     "id": "general-university",
     "category": "Economics",
     "subject": "Paying for university",
+    "level": "society",
     "generic": "Should university be free?"
   },
   {
     "id": "general-four-day-week",
     "category": "Economics",
     "subject": "The four-day week",
+    "level": "society",
     "generic": "Are people who want a four-day week just lazy?"
   },
   {
     "id": "general-forced-voting",
     "category": "Politics",
     "subject": "Compulsory voting",
+    "level": "society",
     "generic": "Should people be forced to vote?"
   },
   {
     "id": "general-free-speech",
     "category": "Politics",
     "subject": "Free speech",
+    "level": "society",
     "generic": "Should offensive speech be illegal?"
   },
   {
     "id": "general-guns",
     "category": "Politics",
     "subject": "Guns",
+    "level": "society",
     "generic": "Should ordinary people be allowed guns?"
   },
   {
     "id": "general-open-borders",
     "category": "Politics",
     "subject": "Borders",
+    "level": "society",
     "generic": "Should borders be open to everyone?"
   },
   {
     "id": "general-reparations",
     "category": "History",
     "subject": "Paying for the past",
+    "level": "society",
     "generic": "Should countries pay for slavery and empire?"
   },
   {
     "id": "general-statues",
     "category": "History",
     "subject": "Statues",
+    "level": "society",
     "generic": "Should statues of slave owners come down?"
   },
   {
     "id": "general-social-media-kids",
     "category": "Technology",
     "subject": "Children and social media",
+    "level": "society",
     "generic": "Should under-16s be banned from social media?"
   },
   {
     "id": "general-ai-jobs",
     "category": "Technology",
     "subject": "AI and jobs",
+    "level": "society",
     "generic": "Should AI be allowed to take people's jobs?"
   },
   {
     "id": "general-cannabis",
     "category": "Social issues",
     "subject": "Cannabis",
+    "level": "society",
     "generic": "Should cannabis be legal?"
   },
   {
     "id": "general-marriage",
     "category": "Social issues",
     "subject": "Marriage",
+    "level": "personal",
     "generic": "Is marriage pointless?"
   },
   {
     "id": "general-generations",
     "category": "Social issues",
     "subject": "Old versus young",
+    "level": "society",
     "generic": "Did older generations ruin it for the young?"
   },
   {
     "id": "general-patriotism",
     "category": "National pride",
     "subject": "Patriotism",
+    "level": "society",
     "generic": "Is patriotism stupid?"
   },
   {
     "id": "general-royals",
     "category": "Politics",
     "subject": "Royal families",
+    "level": "society",
     "generic": "Should royal families be abolished?"
   },
   {

@@ -31,6 +31,7 @@ Each tab is a separate stranger, so two windows of the same browser work.
 | `npm run dev` | Server and client with live reload |
 | `npm run dev:phone` | The same, but also open to phones on your Wi-Fi. Use the Network address it prints |
 | `npm test` | All automated tests |
+| `npm run stats` | Which questions start arguments, best first |
 | `npm run typecheck` | Type-checks client, server and tests |
 | `npm run build` | Type-checks, then builds both for production |
 | `npm start` | Serves the built app at http://localhost:3001 |
@@ -49,7 +50,7 @@ Everything has a sensible default. To change something, copy `.env.example` to `
 
 Pushing to `main` does not deploy by itself, because a restart ends every debate and resets the day's votes. When you are ready, press **Manual Deploy**. Just after midnight UTC loses the least.
 
-To read reports, open the service's **Shell** and run `cat /var/data/reports.jsonl`. Delete them once dealt with.
+To read reports, open the service's **Shell** and run `cat /var/data/reports.jsonl`. Delete them once dealt with. `npm run stats` in the same place shows how the questions are doing.
 
 On another host, set `CLIENT_IP_HEADER` or `TRUST_PROXY_HOPS`, or every visitor will appear to come from the proxy.
 

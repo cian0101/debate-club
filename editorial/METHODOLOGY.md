@@ -21,7 +21,17 @@ It is not the star of the show. The argument is. Think online personality quiz: 
 | **Versus** | Any two countries, names filled in | `research/versus.json` | Is {opponent} a better country than {you}? |
 | **Beef** | One pair with a real grudge | `research/AR-GB.json`, codes in alphabetical order | Should Britain hand over the Falklands? |
 
-A debate opens on the daily question if the two voted differently, or on Versus or Beef if not. After that it is about half general and half country. Only Beef needs research, because the grudge has to be real.
+A debate opens on the daily question if the two voted differently. The next one is always Versus or Beef. After that it depends on how well they are arguing, counted in turns: how often the speaker changes.
+
+| Turns on a question | Next |
+| --- | --- |
+| 0 to 3 | Another country question |
+| 4 to 9 | A general one, no deeper than they have reached |
+| 10 or more | A general one, a level deeper |
+
+General questions have a `level`: `society` is easy to jump into, `personal` is better once people have warmed up, and `deep` is for the big ones.
+
+`npm run stats` shows how each question does. Drop the ones with many duds. Only Beef needs research, because the grudge has to be real.
 
 ## The angle
 

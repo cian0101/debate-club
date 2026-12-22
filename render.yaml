@@ -23,5 +23,7 @@ services:
         value: cf-connecting-ip
       - key: REPORTS_FILE
         value: /var/data/reports.jsonl
+      - key: STATS_FILE
+        value: /var/data/question-stats.json
       - key: VITE_CONTACT_EMAIL
         sync: false # Render asks for this. It is shown publicly on the rules page.

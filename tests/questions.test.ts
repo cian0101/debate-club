@@ -30,7 +30,7 @@ describe('question bank', () => {
 
 const country = (code: string) => parseCountry(code) ?? { code: 'XX', name: 'Unknown country' };
 
-const general = (id: string): Topic => ({ id, category: 'Culture', subject: id, generic: `${id}?` });
+const general = (id: string): Topic => ({ id, category: 'Culture', subject: id, level: 'society', generic: `${id}?` });
 const versus: Topic = { id: 'better', category: 'National pride', subject: 'Best country', versus: 'Is {opponent} better than {you}?' };
 const beef: Topic = {
   id: 'falklands',
@@ -64,22 +64,29 @@ describe('choosing topics', () => {
     expect(kindFor(beef, 'GB', 'AR')).toBe('country');
     expect(kindFor(beef, 'JP', 'BR')).toBeNull();
     const used = new Set<string>();
-    for (let i = 0; i < 50; i++) expect(nextTopic(used, null, 'JP', 'BR', [beef, general('a'), general('b')]).id).not.toBe('falklands');
+    for (let i = 0; i < 50; i++) expect(nextTopic(used, null, 'JP', 'BR', 'country', [beef, general('a'), general('b')]).id).not.toBe('falklands');
   });
 
   it('does not compare a country with itself, an unknown one, or one it is at war with', () => {
     for (const [a, b] of [['GB', 'GB'], ['GB', 'XX'], ['UA', 'RU']] as const) expect(kindFor(versus, a, b)).toBeNull();
   });
 
-  it('opens with a country question, then mixes about half and half', () => {
-    const topics = [versus, beef, ...Array.from({ length: 200 }, (_, i) => general(`g${i}`))];
-    let countryNext = 0;
-    for (let i = 0; i < 2000; i++) {
-      expect(kindFor(nextTopic(new Set(), null, 'GB', 'AR', topics), 'GB', 'AR')).toBe('country');
-      if (kindFor(nextTopic(new Set(), general('g0'), 'GB', 'AR', topics), 'GB', 'AR') === 'country') countryNext++;
+  it('gives the kind that was asked for, and society when there is none', () => {
+    const deep: Topic = { ...general('deep'), level: 'deep' };
+    const topics = [versus, general('society'), deep];
+    const pick = (a: string, b: string, wanted: 'country' | 'deep' | 'personal') =>
+      nextTopic(new Set(), null, a, b, wanted, topics).id;
+    expect(pick('GB', 'FR', 'country')).toBe('better');
+    expect(pick('GB', 'FR', 'deep')).toBe('deep');
+    expect(pick('GB', 'FR', 'personal')).toBe('society');
+    expect(pick('GB', 'GB', 'country')).toBe('society');
+  });
+
+  it('has plenty of approved questions at every level', () => {
+    for (const level of ['society', 'personal', 'deep']) {
+      expect(TOPICS.filter((t) => t.level === level).length).toBeGreaterThanOrEqual(10);
     }
-    expect(countryNext).toBeGreaterThan(880);
-    expect(countryNext).toBeLessThan(1120);
+    expect(TOPICS.every((t) => !t.generic || t.level)).toBe(true);
   });
 
   it.each([['GB', 'US'], ['PE', 'KE'], ['XX', 'XX'], ['RU', 'UA']])('never repeats for %s and %s until all are used', (a, b) => {
@@ -88,12 +95,12 @@ describe('choosing topics', () => {
     const seen: string[] = [];
     let current: Topic | null = null;
     for (let i = 0; i < suitable; i++) {
-      current = nextTopic(used, current, a, b);
+      current = nextTopic(used, current, a, b, 'country');
       seen.push(current.id);
     }
     expect(suitable).toBeGreaterThan(20);
     expect(new Set(seen).size).toBe(suitable);
-    expect(nextTopic(used, current, a, b).id).not.toBe(current!.id);
+    expect(nextTopic(used, current, a, b, 'country').id).not.toBe(current!.id);
     expect(used.size).toBe(1);
   });
 });

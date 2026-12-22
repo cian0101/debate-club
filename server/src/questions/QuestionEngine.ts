@@ -3,6 +3,9 @@ import { UNKNOWN_COUNTRY } from '@shared';
 import { nameInSentence } from '../sessions/country.ts';
 import bank from './bank.json' with { type: 'json' };
 
+/** From easy to jump into, to better once two strangers have warmed up. */
+export type Level = 'society' | 'personal' | 'deep';
+
 /**
  * One argument. Which fields are present decides who can get it:
  * - `generic`: anyone.
@@ -15,6 +18,8 @@ export interface Topic {
   /** Neutral, because both players see it. */
   subject: string;
   generic?: string;
+  /** How far into a conversation a generic question belongs. */
+  level?: Level;
   /** Uses {you} and {opponent}, so each reader gets it from their own side. */
   versus?: string;
   /** Keyed "AA-BB" in alphabetical order, then by reader. */
@@ -22,9 +27,6 @@ export interface Topic {
 }
 
 export const TOPICS = bank as unknown as Topic[];
-
-/** Share of topics after the first that are about the two countries. */
-const COUNTRY_SHARE = 0.5;
 
 /** "Which country is better?" is not a game when the two are, or recently were, at war. */
 const NO_VERSUS = new Set(['RU-UA', 'IL-PS', 'IL-LB', 'IL-IR']);
@@ -58,15 +60,15 @@ export function questionFor(topic: Topic, reader: Country, opponent: Country): Q
 }
 
 /**
- * Picks a topic and records it in `used`. A debate opens with a topic about the two countries,
- * so that the flags matter at once, then mixes those with general ones. Nothing repeats until
- * every topic that suits the pair has been used.
+ * Picks a topic of the wanted kind and records it in `used`. If there are none left, anything else
+ * that suits the pair will do. Nothing repeats until everything that suits them has been used.
  */
 export function nextTopic(
   used: Set<string>,
   current: Topic | null,
   countryA: string,
   countryB: string,
+  wanted: 'country' | Level,
   topics: Topic[] = TOPICS,
   random: () => number = Math.random,
 ): Topic {
@@ -76,9 +78,12 @@ export function nextTopic(
     used.clear();
     unused = suitable.length > 1 ? suitable.filter((topic) => topic.id !== current?.id) : suitable;
   }
-  const wanted = current === null || random() < COUNTRY_SHARE ? 'country' : 'general';
-  const preferred = unused.filter((topic) => kindFor(topic, countryA, countryB) === wanted);
-  const pool = preferred.length > 0 ? preferred : unused;
+  const matching = (kind: 'country' | Level) =>
+    unused.filter((topic) =>
+      kindFor(topic, countryA, countryB) === 'country' ? kind === 'country' : topic.level === kind,
+    );
+  // Two people from the same country have no country questions, so start them on society.
+  const pool = [matching(wanted), matching('society'), unused].find((list) => list.length > 0) ?? [];
   const picked = pool[Math.floor(random() * pool.length)];
   if (!picked) throw new Error('The question bank has nothing for this pair');
   used.add(picked.id);
