@@ -1,6 +1,7 @@
 import type { Server, Socket } from 'socket.io';
 import type { ClientToServerEvents, ServerToClientEvents } from '@shared';
 import type { Config } from '../config.ts';
+import type { DailyPoll } from '../daily/DailyPoll.ts';
 import type { DebateManager, Result } from '../debates/DebateManager.ts';
 import type { Matchmaker } from '../matchmaking/Matchmaker.ts';
 import { clientIp, countryFromIp, parseCountry } from '../sessions/country.ts';
@@ -14,6 +15,7 @@ interface Dependencies {
   io: AppServer;
   config: Config;
   sessions: SessionStore;
+  poll: DailyPoll;
   matchmaker: Matchmaker;
   debates: DebateManager;
 }
@@ -21,7 +23,7 @@ interface Dependencies {
 const TOO_FAST = { ok: false, error: 'Too many requests. Try again in a moment.' } as const;
 const INVALID = { ok: false, error: 'That request was not valid.' } as const;
 
-export function registerSockets({ io, config, sessions, matchmaker, debates }: Dependencies): void {
+export function registerSockets({ io, config, sessions, poll, matchmaker, debates }: Dependencies): void {
   io.on('connection', (socket) => {
     const session = identify(socket);
     attach(session, socket);
@@ -34,8 +36,9 @@ export function registerSockets({ io, config, sessions, matchmaker, debates }: D
 
     const existing = sessions.find(token);
     if (existing) {
-      // Never change someone's country in the middle of a debate.
-      if (override && !existing.debateId) existing.country = override;
+      if (override && override.code !== existing.detected.code && !existing.debateId) {
+        existing.detected = existing.country = override;
+      }
       return existing;
     }
     return sessions.create(
@@ -53,9 +56,13 @@ export function registerSockets({ io, config, sessions, matchmaker, debates }: D
       matchmaker.leave(session);
     }
     debates.handleReconnect(session);
+    if (poll.voteOf(session)) void socket.join(poll.day);
     socket.emit('session:ready', {
       token: session.token,
+      detected: session.detected,
       country: session.country,
+      showLocation: session.showLocation,
+      daily: poll.stateFor(session),
       online: sessions.onlineCount,
       debate: debates.snapshotFor(session),
       missedEnd: session.missedEnd,
@@ -81,19 +88,37 @@ export function registerSockets({ io, config, sessions, matchmaker, debates }: D
           ack({ ok: false, error: 'Something went wrong on our side. Try again.' });
         }
       };
-    const nothing = () => ({});
-
+    socket.on(
+      'identity:set',
+      handle(parse.identity, ({ country, showLocation }) => {
+        if (session.debateId) return { ok: false, error: 'You cannot change country during a debate.' };
+        poll.changeCountry(session, country);
+        session.country = country;
+        session.showLocation = showLocation;
+        return { ok: true, country };
+      }),
+    );
+    socket.on(
+      'daily:vote',
+      handle(parse.vote, ({ day, choice }) => {
+        if (day !== poll.day) return { ok: false, error: 'That question has closed. Here is the new one.' };
+        poll.vote(session, choice);
+        void socket.join(poll.day);
+        return { ok: true, results: poll.results() };
+      }),
+    );
     socket.on(
       'queue:join',
-      handle(nothing, () => {
+      handle(parse.queue, ({ anyone }) => {
         if (session.debateId) return { ok: false, error: 'You are already in a debate.' };
-        matchmaker.join(session);
+        if (!poll.voteOf(session)) return { ok: false, error: 'Vote first, then argue.' };
+        matchmaker.join(session, anyone);
         return { ok: true };
       }),
     );
     socket.on(
       'queue:leave',
-      handle(nothing, () => {
+      handle(() => ({}), () => {
         matchmaker.leave(session);
         return { ok: true };
       }),

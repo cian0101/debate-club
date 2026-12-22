@@ -126,6 +126,144 @@
     "generic": "Is revenge ever justified?"
   },
   {
+    "id": "general-death-penalty",
+    "category": "Social issues",
+    "subject": "The death penalty",
+    "generic": "Should murderers be executed?"
+  },
+  {
+    "id": "general-no-kids",
+    "category": "Social issues",
+    "subject": "Not having children",
+    "generic": "Is it selfish not to have kids?"
+  },
+  {
+    "id": "general-billionaires",
+    "category": "Economics",
+    "subject": "Billionaires",
+    "generic": "Should billionaires exist?"
+  },
+  {
+    "id": "general-parents-at-30",
+    "category": "Lifestyle",
+    "subject": "Living with your parents",
+    "generic": "Is it embarrassing to live with your parents at 30?"
+  },
+  {
+    "id": "general-tipping",
+    "category": "Culture",
+    "subject": "Tipping",
+    "generic": "Is tipping a scam?"
+  },
+  {
+    "id": "general-meat",
+    "category": "Food",
+    "subject": "Eating meat",
+    "generic": "Is eating meat wrong?"
+  },
+  {
+    "id": "general-healthcare",
+    "category": "Economics",
+    "subject": "Healthcare",
+    "generic": "Should healthcare be free for everyone?"
+  },
+  {
+    "id": "general-tax-rich",
+    "category": "Economics",
+    "subject": "Taxing the rich",
+    "generic": "Should the rich pay more tax?"
+  },
+  {
+    "id": "general-university",
+    "category": "Economics",
+    "subject": "Paying for university",
+    "generic": "Should university be free?"
+  },
+  {
+    "id": "general-four-day-week",
+    "category": "Economics",
+    "subject": "The four-day week",
+    "generic": "Are people who want a four-day week just lazy?"
+  },
+  {
+    "id": "general-forced-voting",
+    "category": "Politics",
+    "subject": "Compulsory voting",
+    "generic": "Should people be forced to vote?"
+  },
+  {
+    "id": "general-free-speech",
+    "category": "Politics",
+    "subject": "Free speech",
+    "generic": "Should offensive speech be illegal?"
+  },
+  {
+    "id": "general-guns",
+    "category": "Politics",
+    "subject": "Guns",
+    "generic": "Should ordinary people be allowed guns?"
+  },
+  {
+    "id": "general-open-borders",
+    "category": "Politics",
+    "subject": "Borders",
+    "generic": "Should borders be open to everyone?"
+  },
+  {
+    "id": "general-reparations",
+    "category": "History",
+    "subject": "Paying for the past",
+    "generic": "Should countries pay for slavery and empire?"
+  },
+  {
+    "id": "general-statues",
+    "category": "History",
+    "subject": "Statues",
+    "generic": "Should statues of slave owners come down?"
+  },
+  {
+    "id": "general-social-media-kids",
+    "category": "Technology",
+    "subject": "Children and social media",
+    "generic": "Should under-16s be banned from social media?"
+  },
+  {
+    "id": "general-ai-jobs",
+    "category": "Technology",
+    "subject": "AI and jobs",
+    "generic": "Should AI be allowed to take people's jobs?"
+  },
+  {
+    "id": "general-cannabis",
+    "category": "Social issues",
+    "subject": "Cannabis",
+    "generic": "Should cannabis be legal?"
+  },
+  {
+    "id": "general-marriage",
+    "category": "Social issues",
+    "subject": "Marriage",
+    "generic": "Is marriage pointless?"
+  },
+  {
+    "id": "general-generations",
+    "category": "Social issues",
+    "subject": "Old versus young",
+    "generic": "Did older generations ruin it for the young?"
+  },
+  {
+    "id": "general-patriotism",
+    "category": "National pride",
+    "subject": "Patriotism",
+    "generic": "Is patriotism stupid?"
+  },
+  {
+    "id": "general-royals",
+    "category": "Politics",
+    "subject": "Royal families",
+    "generic": "Should royal families be abolished?"
+  },
+  {
     "id": "versus-ashamed",
     "category": "History",
     "subject": "Whose past is worse",

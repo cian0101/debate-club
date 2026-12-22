@@ -56,7 +56,7 @@ export function Composer({ connected, onSend, onTyping }: Props) {
         e.preventDefault();
         submit();
       }}
-      className="mx-auto flex w-full max-w-3xl items-end gap-2 px-3 py-3 sm:px-6"
+      className="flex w-full items-stretch border-t-2 border-black bg-white wide:gap-2 wide:border-0 wide:bg-transparent wide:p-3 wide:lg:px-6 wide:lg:py-4"
     >
       <div className="relative flex-1">
         <textarea
@@ -73,13 +73,18 @@ export function Composer({ connected, onSend, onTyping }: Props) {
             e.preventDefault();
             submit();
           }}
-          className="block field-sizing-content max-h-32 min-h-11 w-full resize-none rounded-md border border-ink/30 bg-white px-3 py-2.5 text-base leading-snug placeholder:text-muted"
+          className="block field-sizing-content max-h-32 min-h-14 w-full resize-none bg-white px-3 py-4 text-base leading-snug wide:min-h-11 wide:rounded-sm wide:border-2 wide:border-black wide:py-2.5 short:max-h-20 short:min-h-12 short:py-3 placeholder:text-muted outline-none wide:focus-visible:outline-2 wide:focus-visible:outline-offset-0"
         />
         {remaining < SHOW_COUNT_BELOW && (
           <span className="absolute right-2 bottom-1 text-xs text-muted">{remaining}</span>
         )}
       </div>
-      <Button look="primary" type="submit" disabled={!connected || !text.trim()}>
+      <Button
+        look="primary"
+        type="submit"
+        disabled={!connected || !text.trim()}
+        className="stacked:rounded-none stacked:px-5 stacked:text-base"
+      >
         Send
       </Button>
     </form>

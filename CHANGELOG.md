@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.0 - 2026-12-22
+
+There was no 1.2.0: the redesign planned for it is part of this release.
+
+- The daily question is now the landing page: one yes-or-no question a day, changing at midnight UTC.
+- Results for the world and by country after voting, with percentages only from 30 votes.
+- Debates match opposite votes and open on the daily question. After 20 seconds, anyone can be chosen instead.
+- Choose which country you represent. A different detected location is shown beside it, unless hidden.
+- Every visit is a new stranger: the session is forgotten when the tab closes.
+- 23 more questions, 53 in all. `npm run editorial:publish` now writes the question bank.
+
+- New look: the flags are the only colour, and the question is set like a tabloid headline.
+- The opponent's side turns through flags on the landing page, and spins while searching.
+- On wide screens the question sits beside the conversation instead of above it.
+- Phone layout built for thumbs: the main button is always on screen, and the header and question shrink to make room for the chat when the keyboard opens.
+- `npm run dev:phone` opens the development app to phones on the same Wi-Fi.
+
 ## 1.1.0 - 2026-12-22
 
 Questions rebuilt around one idea: get two strangers arguing within seconds.

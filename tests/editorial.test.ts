@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { buildBank } from '../editorial/bank.ts';
 import { loadCountries, loadGeneral, loadVersus } from '../editorial/load.ts';
 import { validate, validateSingle, type ResearchFile } from '../editorial/schema.ts';
 import { TOPICS } from '../server/src/questions/QuestionEngine.ts';
@@ -8,23 +9,8 @@ const research = loadCountries();
 
 describe('editorial research', () => {
   it('the bank holds exactly what was approved', () => {
-    const approved = [
-      ...loadGeneral().filter((q) => q.status === 'approved').map((q) => [`general-${q.id}`, q.question]),
-      ...loadVersus().filter((q) => q.status === 'approved').map((q) => [`versus-${q.id}`, q.question]),
-      ...research.flatMap(({ file }) =>
-        file.issues
-          .filter((i) => i.status === 'approved')
-          .map((i) => {
-            const chosen = i.prompts.find((p) => p.id === i.reviews.at(-1)!.prompt)!;
-            return [`beef-${i.id}`, { [file.pair]: chosen.text }];
-          }),
-      ),
-    ];
-    const inBank = TOPICS.filter((t) => /^(general|versus|beef)-/.test(t.id)).map((t) => [
-      t.id,
-      t.generic ?? t.versus ?? t.pairs,
-    ]);
-    expect(inBank).toEqual(approved);
+    // If this fails, run: npm run editorial:publish
+    expect(TOPICS).toEqual(buildBank());
   });
 
   it('general and versus questions are valid', () => {

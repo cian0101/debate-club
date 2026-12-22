@@ -1,15 +1,16 @@
 import { Button } from './components/Button';
 import { useDebateClub } from './hooks/useDebateClub';
 import { Debate } from './pages/Debate';
-import { Lobby } from './pages/Lobby';
+import { Searching } from './pages/Searching';
+import { Today } from './pages/Today';
 
 export function App() {
   const { state, actions } = useDebateClub();
 
   if (state.connection === 'replaced') {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-5 px-5 text-center">
-        <h1 className="wide text-3xl font-extrabold text-balance">Debate Club is open in another tab</h1>
+      <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-start justify-center gap-5 px-5">
+        <h1 className="headline text-6xl text-balance">Debate Club is open in another tab</h1>
         <p className="text-muted">You can only debate in one place at a time.</p>
         <Button look="primary" onClick={actions.useThisTab}>
           Use this tab instead
@@ -29,5 +30,6 @@ export function App() {
       />
     );
   }
-  return <Lobby state={state} actions={actions} />;
+  if (state.searching) return <Searching state={state} actions={actions} />;
+  return <Today state={state} actions={actions} />;
 }

@@ -1,14 +1,11 @@
 @import 'tailwindcss';
 
-/* The two sides of a debating chamber: red benches opposite, green benches yours. */
+/* The flags are the only colour in the app. Everything else is black, white and grey. */
 @theme {
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
-  --color-ink: #14201b;
-  --color-muted: #56635d;
-  --color-line: #d5dbd7;
-  --color-floor: #f2f4f2;
-  --color-you: #0d5c3d;
-  --color-them: #9b1c31;
+  --color-muted: #595959;
+  --color-line: #d4d4d4;
+  --color-floor: #eeeeee;
 }
 
 @layer base {
@@ -17,19 +14,44 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-floor text-ink antialiased;
+    @apply bg-white text-black antialiased;
+    overscroll-behavior: none;
   }
   button:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--color-ink);
+    outline: 3px solid black;
     outline-offset: 2px;
   }
 }
 
-@utility wide {
-  font-stretch: 118%;
+/* Room for the question beside the conversation, including a phone on its side. */
+@custom-variant wide {
+  @media (min-width: 64rem), (orientation: landscape) and (min-width: 40rem) {
+    @slot;
+  }
+}
+
+/* The opposite of wide: the question on top of the conversation. */
+@custom-variant stacked {
+  @media (max-width: 63.99rem) and (not ((orientation: landscape) and (min-width: 40rem))) {
+    @slot;
+  }
+}
+
+/* Very little height, which on a phone usually means the keyboard is open. */
+@custom-variant short {
+  @container app (max-height: 30rem) {
+    @slot;
+  }
+}
+
+/* Tabloid headline: heavy, condensed and tightly set. */
+@utility headline {
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 0.95;
 }
 
 @media (prefers-reduced-motion: reduce) {

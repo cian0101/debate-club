@@ -52,6 +52,10 @@ class Client {
     const args = payload === undefined ? [] : [payload];
     return (this.socket.timeout(2000) as any).emitWithAck(event, ...args);
   }
+  /** The day comes from the server, as it would in a browser open at midnight. */
+  vote(choice: 'yes' | 'no') {
+    return this.call('daily:vote', { day: app.poll.day, choice });
+  }
   say(debateId: string, text: string, clientId: string = crypto.randomUUID()) {
     return this.call('message:send', { debateId, clientId, text });
   }
@@ -89,8 +93,10 @@ async function connect(country?: string, token?: string): Promise<[Client, Sessi
 async function debate(countryA = 'GB', countryB = 'US') {
   const [a, readyA] = await connect(countryA);
   const [b, readyB] = await connect(countryB);
-  await a.call('queue:join');
-  await b.call('queue:join');
+  await a.vote('yes');
+  await b.vote('no');
+  await a.call('queue:join', { anyone: false });
+  await b.call('queue:join', { anyone: false });
   const startA: DebateSnapshot = await a.next('debate:started');
   const startB: DebateSnapshot = await b.next('debate:started');
   return { a, b, readyA, readyB, startA, startB, id: startA.debateId };
@@ -139,28 +145,30 @@ describe('matchmaking', () => {
   it('shows both sides both countries and the same topic', async () => {
     const { startA, startB } = await debate();
     expect(startA.debateId).toBe(startB.debateId);
-    expect([startA.you.code, startA.opponent.code]).toEqual(['GB', 'US']);
-    expect([startB.you.code, startB.opponent.code]).toEqual(['US', 'GB']);
+    expect([startA.you.country.code, startA.opponent.country.code]).toEqual(['GB', 'US']);
+    expect([startB.you.country.code, startB.opponent.country.code]).toEqual(['US', 'GB']);
     expect(startA.question.subject).toBe(startB.question.subject);
     const topic = TOPICS.find((t) => t.subject === startA.question.subject)!;
-    expect(startA.question).toEqual(questionFor(topic, startA.you, startA.opponent));
-    expect(startB.question).toEqual(questionFor(topic, startB.you, startB.opponent));
+    expect(startA.question).toEqual(questionFor(topic, startA.you.country, startA.opponent.country));
+    expect(startB.question).toEqual(questionFor(topic, startB.you.country, startB.opponent.country));
   });
 
   it('matches the same country once the waiting period has passed', async () => {
     const { startA } = await debate('GB', 'GB');
-    expect(startA.opponent.code).toBe('GB');
+    expect(startA.opponent.country.code).toBe('GB');
   });
 
   it('can be cancelled, and forgets anyone who disconnects', async () => {
     const [a] = await connect('GB');
     const [b] = await connect('FR');
-    await a.call('queue:join');
-    await a.call('queue:join');
+    await a.vote('yes');
+    await b.vote('no');
+    await a.call('queue:join', { anyone: false });
+    await a.call('queue:join', { anyone: false });
     expect(app.matchmaker.size).toBe(1);
     await a.call('queue:leave');
     expect(app.matchmaker.size).toBe(0);
-    await b.call('queue:join');
+    await b.call('queue:join', { anyone: false });
     b.socket.disconnect();
     await wait(50);
     expect(app.matchmaker.size).toBe(0);
@@ -168,8 +176,116 @@ describe('matchmaking', () => {
 
   it('refuses to queue someone who is already debating', async () => {
     const { a } = await debate();
-    expect((await a.call('queue:join')).ok).toBe(false);
+    expect((await a.call('queue:join', { anyone: false })).ok).toBe(false);
     expect(app.matchmaker.size).toBe(0);
+  });
+});
+
+describe('daily question', () => {
+  it('shows the question at once, but the results only after voting', async () => {
+    const [a, ready] = await connect('GB');
+    expect(ready.daily).toMatchObject({ question: app.poll.topic.generic, myVote: null, results: null });
+    expect((await a.call('queue:join', { anyone: true })).ok).toBe(false);
+    const { results } = await a.vote('yes');
+    expect(results).toMatchObject({ yes: 1, no: 0 });
+    expect(results.countries).toEqual([{ country: ready.country, votes: 1, yesPercent: null }]);
+  });
+
+  it('counts a session once, even across a refresh, and rejects a closed question', async () => {
+    const [a, ready] = await connect('GB');
+    await a.vote('yes');
+    await a.vote('no');
+    a.socket.disconnect();
+    const [b, again] = await connect('GB', ready.token);
+    expect(again.daily).toMatchObject({ myVote: 'yes', results: { yes: 1, no: 0 } });
+    expect((await b.call('daily:vote', { day: '2020-01-01', choice: 'no' })).ok).toBe(false);
+    for (const bad of [null, {}, { day: app.poll.day, choice: 'maybe' }]) {
+      expect((await b.call('daily:vote', bad)).ok).toBe(false);
+    }
+  });
+
+  it('updates people who have voted, and only them', async () => {
+    const [a] = await connect('GB');
+    const [b] = await connect('FR');
+    const [c] = await connect('US');
+    await a.vote('yes');
+    await b.vote('no');
+    const update = await a.next('daily:results', (p) => p.results.no === 1);
+    expect(update.results.yes).toBe(1);
+    await wait(1100);
+    expect(c.has('daily:results')).toBe(false);
+  });
+
+  it('matches opposite votes and opens on the daily question', async () => {
+    const { startA, startB, a, b, id } = await debate();
+    expect(startA.question.text).toBe(app.poll.topic.generic);
+    expect(startA.votes).toEqual({ you: 'yes', opponent: 'no' });
+    expect(startB.votes).toEqual({ you: 'no', opponent: 'yes' });
+    await a.call('topic:request', { debateId: id, round: 1 });
+    await b.call('topic:respond', { debateId: id, round: 1, accept: true });
+    expect((await a.next('debate:status', (s) => s.round === 2)).votes).toBeNull();
+  });
+
+  it('opens on something else when two people who agree accept anyone', async () => {
+    const [a] = await connect('GB');
+    const [b] = await connect('FR');
+    for (const c of [a, b]) {
+      await c.vote('yes');
+      await c.call('queue:join', { anyone: true });
+    }
+    const start: DebateSnapshot = await a.next('debate:started');
+    expect(start.votes).toBeNull();
+    expect(start.question.text).not.toBe(app.poll.topic.generic);
+  });
+});
+
+describe('identity', () => {
+  const IE = { code: 'IE', name: 'Ireland' };
+  const GB = { code: 'GB', name: 'United Kingdom' };
+
+  async function opponentSees(country: string, showLocation: boolean) {
+    const [a] = await connect('GB');
+    const [b] = await connect('FR');
+    expect((await a.call('identity:set', { country, showLocation })).ok).toBe(true);
+    await a.vote('yes');
+    await b.vote('no');
+    await a.call('queue:join', { anyone: false });
+    await b.call('queue:join', { anyone: false });
+    const start: DebateSnapshot = await b.next('debate:started');
+    return { a, b, seen: start.opponent };
+  }
+
+  it('shows a different detected location beside the chosen country', async () => {
+    expect((await opponentSees('IE', true)).seen).toEqual({ country: IE, location: GB });
+  });
+
+  it('never tells an opponent that a location is being withheld', async () => {
+    const { b, seen } = await opponentSees('IE', false);
+    expect(seen).toEqual({ country: IE, location: null });
+    expect(JSON.stringify(b.events)).not.toContain('United Kingdom');
+  });
+
+  it('shows one country when chosen and detected are the same', async () => {
+    expect((await opponentSees('GB', true)).seen).toEqual({ country: GB, location: null });
+  });
+
+  it('counts votes for the chosen country, and moves them if it changes', async () => {
+    const [a] = await connect('GB');
+    await a.call('identity:set', { country: 'IE', showLocation: true });
+    const { results } = await a.vote('yes');
+    expect(results.countries.map((c: any) => c.country.code)).toEqual(['IE']);
+    await a.call('identity:set', { country: 'FR', showLocation: true });
+    expect(app.poll.results().countries.map((c) => c.country.code)).toEqual(['FR']);
+    expect(app.poll.results().yes).toBe(1);
+  });
+
+  it('refuses invalid countries, and changes during a debate', async () => {
+    const [a] = await connect('GB');
+    for (const country of ['ZZ', 'England', '', null, 4]) {
+      expect((await a.call('identity:set', { country, showLocation: true })).ok).toBe(false);
+    }
+    const { a: debating } = await debate('GB', 'US');
+    expect((await debating.call('identity:set', { country: 'IE', showLocation: true })).ok).toBe(false);
   });
 });
 
@@ -311,8 +427,8 @@ describe('ending a debate', () => {
     expect((await a.say(id, 'late')).ok).toBe(false);
     expect((await b.say(id, 'late')).ok).toBe(false);
 
-    await a.call('queue:join');
-    await b.call('queue:join');
+    await a.call('queue:join', { anyone: false });
+    await b.call('queue:join', { anyone: false });
     const again = await a.next('debate:started');
     expect(again.debateId).not.toBe(id);
     expect((await b.next('debate:started')).messages).toEqual([]);
@@ -370,8 +486,8 @@ describe('blocking and reporting', () => {
     await a.call('opponent:block', { debateId: id });
     expect((await a.next('debate:ended')).reason).toBe('you-left');
     expect((await b.next('debate:ended')).reason).toBe('opponent-left');
-    await a.call('queue:join');
-    await b.call('queue:join');
+    await a.call('queue:join', { anyone: false });
+    await b.call('queue:join', { anyone: false });
     await wait(1200); // several matchmaking passes, well past the rematch wait
     expect(a.has('debate:started')).toBe(false);
   });

@@ -1,11 +1,16 @@
 import type {
   ChatMessage,
+  Choice,
   Country,
+  Daily,
   DebateSnapshot,
   DebateStatus,
   EndReason,
+  Identity,
+  PollResults,
   SessionReady,
 } from '@shared';
+import { UNKNOWN_COUNTRY } from '@shared';
 
 export interface LocalMessage {
   key: string;
@@ -24,20 +29,32 @@ export interface LocalDebate extends DebateStatus {
   ended: EndReason | 'lost' | null;
 }
 
+/** The daily question, with its deadline as a time on this device's clock. */
+export type LocalDaily = Daily & { endsAt: number };
+
 export interface State {
   connection: 'connecting' | 'online' | 'offline' | 'replaced';
+  detected: Country | null;
   country: Country | null;
+  showLocation: boolean;
+  daily: LocalDaily | null;
   online: number | null;
   searching: boolean;
+  /** Searching for anyone, and not only for the opposite vote. */
+  anyone: boolean;
   debate: LocalDebate | null;
   notice: string | null;
 }
 
 export const initialState: State = {
   connection: 'connecting',
+  detected: null,
   country: null,
+  showLocation: true,
+  daily: null,
   online: null,
   searching: false,
+  anyone: false,
   debate: null,
   notice: null,
 };
@@ -48,7 +65,11 @@ export type Action =
   | { type: 'replaced' }
   | { type: 'connecting' }
   | { type: 'online'; count: number }
-  | { type: 'search' }
+  | { type: 'search'; anyone: boolean }
+  | { type: 'identity'; country: Country; showLocation: boolean }
+  | { type: 'daily'; daily: Daily }
+  | { type: 'voted'; choice: Choice; results: PollResults }
+  | { type: 'results'; day: string; results: PollResults }
   | { type: 'home'; notice?: string }
   | { type: 'notice'; notice: string | null }
   | { type: 'started'; debate: DebateSnapshot }
@@ -59,6 +80,15 @@ export type Action =
   | { type: 'sent'; debateId: string; key: string; message: ChatMessage }
   | { type: 'failed'; debateId: string; key: string; error: string }
   | { type: 'ended'; debateId: string; reason: EndReason };
+
+const localDaily = (daily: Daily): LocalDaily => ({ ...daily, endsAt: Date.now() + daily.endsInMs });
+
+/** What a stranger will see, by the same rule the server uses. */
+export function myIdentity({ country, detected, showLocation }: State): Identity | null {
+  if (!country || !detected) return null;
+  const differs = detected.code !== country.code && detected.code !== UNKNOWN_COUNTRY.code;
+  return { country, location: differs && showLocation ? detected : null };
+}
 
 const fromServer = (message: ChatMessage): LocalMessage => ({
   key: message.clientId ?? `m${message.id}`,
@@ -92,8 +122,19 @@ const MISSED_END: Partial<Record<EndReason, string>> = {
   'opponent-disconnected': 'Your opponent disconnected while you were away.',
 };
 
-function onReady(state: State, { country, online, debate, missedEnd }: SessionReady): State {
-  const next: State = { ...state, connection: 'online', country, online };
+function onReady(state: State, ready: SessionReady): State {
+  const { detected, country, showLocation, daily, online, debate, missedEnd } = ready;
+  const next: State = {
+    ...state,
+    connection: 'online',
+    detected,
+    country,
+    showLocation,
+    daily: localDaily(daily),
+    online,
+    // After a restart the server has forgotten the vote, and without one there is no queue.
+    searching: state.searching && daily.myVote !== null,
+  };
   if (debate) {
     return { ...next, searching: false, notice: null, debate: resume(debate, state.debate) };
   }
@@ -126,7 +167,22 @@ export function reducer(state: State, action: Action): State {
     case 'online':
       return { ...state, online: action.count };
     case 'search':
-      return { ...state, searching: true, debate: null, notice: null };
+      return { ...state, searching: true, anyone: action.anyone, debate: null, notice: null };
+    case 'identity':
+      return { ...state, country: action.country, showLocation: action.showLocation };
+    case 'daily':
+      return {
+        ...state,
+        daily: localDaily(action.daily),
+        searching: false,
+        notice: state.searching ? 'A new question just opened. Vote to keep arguing.' : state.notice,
+      };
+    case 'voted':
+      if (!state.daily) return state;
+      return { ...state, daily: { ...state.daily, myVote: action.choice, results: action.results } };
+    case 'results':
+      if (state.daily?.day !== action.day) return state;
+      return { ...state, daily: { ...state.daily, results: action.results } };
     case 'home':
       return { ...state, searching: false, debate: null, notice: action.notice ?? null };
     case 'notice':

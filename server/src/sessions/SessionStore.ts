@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import type { Country, EndReason } from '@shared';
+import { UNKNOWN_COUNTRY, type Choice, type Country, type EndReason, type Identity } from '@shared';
 import { TokenBucket } from '../sockets/rateLimit.ts';
 
 export interface Session {
@@ -7,7 +7,13 @@ export interface Session {
   readonly id: string;
   /** Secret held by the owner's browser. */
   readonly token: string;
+  /** From the connection. An indication of location, not of nationality. */
+  detected: Country;
+  /** The country they represent. Votes and questions use this one. */
   country: Country;
+  /** Whether opponents may see `detected` when it differs from `country`. */
+  showLocation: boolean;
+  vote: { day: string; choice: Choice } | null;
   /** Id of the live socket, or null while disconnected. */
   socketId: string | null;
   disconnectedAt: number;
@@ -20,6 +26,12 @@ export interface Session {
   missedEnd: EndReason | null;
   readonly eventLimit: TokenBucket;
   readonly messageLimit: TokenBucket;
+}
+
+/** Everything a stranger is allowed to know about someone. */
+export function publicIdentity({ country, detected, showLocation }: Session): Identity {
+  const differs = detected.code !== country.code && detected.code !== UNKNOWN_COUNTRY.code;
+  return { country, location: differs && showLocation ? detected : null };
 }
 
 const TOKEN_PATTERN = /^[\w-]{43}$/;
@@ -40,11 +52,14 @@ export class SessionStore {
     return this.byId.get(id);
   }
 
-  create(country: Country): Session {
+  create(detected: Country): Session {
     const session: Session = {
       id: randomUUID(),
       token: randomBytes(32).toString('base64url'),
-      country,
+      detected,
+      country: detected,
+      showLocation: true,
+      vote: null,
       socketId: null,
       disconnectedAt: Date.now(),
       debateId: null,

@@ -13,6 +13,40 @@ export interface Country {
   name: string;
 }
 
+export type Choice = 'yes' | 'no';
+
+/** Who someone is to a stranger. */
+export interface Identity {
+  /** The country they chose to represent. Starts as the detected one. */
+  country: Country;
+  /**
+   * Where their connection appears to be, if that differs and they allow it to be shown.
+   * Null does not reveal which: someone hiding it looks the same as someone at home.
+   */
+  location: Country | null;
+}
+
+/** Below this many votes, a percentage would say more about luck than about opinion. */
+export const MIN_VOTES_FOR_PERCENT = 30;
+
+export interface PollResults {
+  yes: number;
+  no: number;
+  /** Most votes first. The split stays null until there are enough votes to mean something. */
+  countries: { country: Country; votes: number; yesPercent: number | null }[];
+}
+
+export interface Daily {
+  /** The UTC date, which identifies the question being voted on. */
+  day: string;
+  question: string;
+  endsInMs: number;
+  myVote: Choice | null;
+  /** Null until you have voted. */
+  results: PollResults | null;
+  yesterday: { question: string; yes: number; no: number } | null;
+}
+
 export interface Question {
   category: string;
   /** Neutral name of the underlying topic. Identical for both participants. */
@@ -41,13 +75,15 @@ export type EndReason =
 
 export interface DebateStatus {
   debateId: string;
-  you: Country;
-  opponent: Country;
+  you: Identity;
+  opponent: Identity;
   opponentConnected: boolean;
   /** Increments on every topic change, so late topic requests can be recognised as stale. */
   round: number;
   question: Question;
   topicRequest: 'you' | 'opponent' | null;
+  /** How you both voted, while the topic is the daily question you were matched on. */
+  votes: { you: Choice; opponent: Choice } | null;
 }
 
 export interface DebateSnapshot extends DebateStatus {
@@ -56,7 +92,10 @@ export interface DebateSnapshot extends DebateStatus {
 
 export interface SessionReady {
   token: string;
+  detected: Country;
   country: Country;
+  showLocation: boolean;
+  daily: Daily;
   online: number;
   /** The debate you are still part of, if any. */
   debate: DebateSnapshot | null;
@@ -71,6 +110,10 @@ export interface ServerToClientEvents {
   /** The same session was opened elsewhere; this connection is about to close. */
   'session:replaced': () => void;
   online: (count: number) => void;
+  /** Midnight UTC: a new question. Anyone still in the queue has been taken out of it. */
+  'daily:new': (daily: Daily) => void;
+  /** Sent only to people who have voted. */
+  'daily:results': (p: { day: string; results: PollResults }) => void;
   'debate:started': (p: DebateSnapshot) => void;
   'debate:status': (p: DebateStatus) => void;
   'debate:message': (p: { debateId: string; message: ChatMessage }) => void;
@@ -83,7 +126,10 @@ export interface ServerToClientEvents {
  * belongs to, and uses the id only to reject events meant for a debate that is already over.
  */
 export interface ClientToServerEvents {
-  'queue:join': (ack: Ack) => void;
+  'identity:set': (p: { country: string; showLocation: boolean }, ack: Ack<{ country: Country }>) => void;
+  'daily:vote': (p: { day: string; choice: Choice }, ack: Ack<{ results: PollResults }>) => void;
+  /** Matches you with the opposite vote, or with any vote if both sides accept `anyone`. */
+  'queue:join': (p: { anyone: boolean }, ack: Ack) => void;
   'queue:leave': (ack: Ack) => void;
   'message:send': (
     p: { debateId: string; clientId: string; text: string },

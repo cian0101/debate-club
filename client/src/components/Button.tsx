@@ -1,22 +1,26 @@
 import type { ButtonHTMLAttributes } from 'react';
 
 const looks = {
-  primary: 'bg-ink text-white hover:bg-black',
-  secondary: 'border border-ink/30 bg-white text-ink hover:border-ink',
-  danger: 'border border-them/40 bg-white text-them hover:border-them hover:bg-them hover:text-white',
-  inverse: 'border border-white/60 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white',
-  quiet: 'text-muted underline-offset-4 hover:text-ink hover:underline',
+  primary: 'bg-black text-white hover:bg-neutral-700',
+  secondary: 'border-2 border-black bg-white hover:bg-black hover:text-white',
+  /** For use on black. */
+  inverse: 'bg-white text-black hover:bg-neutral-300 focus-visible:outline-white',
+  inverseQuiet: 'border-2 border-white text-white hover:bg-white hover:text-black focus-visible:outline-white',
+  quiet: 'text-muted underline-offset-4 hover:text-black hover:underline',
 };
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   look?: keyof typeof looks;
+  large?: boolean;
 }
 
-export function Button({ look = 'secondary', className = '', ...props }: Props) {
+export function Button({ look = 'secondary', large = false, className = '', ...props }: Props) {
   return (
     <button
       type="button"
-      className={`min-h-11 rounded-md px-4 text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50 ${looks[look]} ${className}`}
+      className={`rounded-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-40 ${
+        large ? 'min-h-16 px-4 py-3 text-lg text-balance sm:text-xl' : 'min-h-11 px-4 text-sm whitespace-nowrap'
+      } ${looks[look]} ${className}`}
       {...props}
     />
   );

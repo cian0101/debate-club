@@ -6,8 +6,8 @@ Provisional. Nothing here is a commitment.
 | --- | --- |
 | **1.0** | Fully functional anonymous debate platform (released) |
 | **1.1** | Question quality, country-specific content and matchmaking improvements (questions released) |
-| 1.2 | Personal statistics and resignation records |
-| 1.3 | National statistics and leaderboards |
+| **1.3** | Daily question with country results, and debates between opposite votes (released) |
+| Later | Persistent results, statistics and leaderboards, if people come back |
 | 1.4 | Visual identity, retention and shareability |
 | 2.0 | Monetisation and advanced competitive features |
 
@@ -19,5 +19,5 @@ Provisional. Nothing here is a commitment.
 
 ## Where later features attach
 
-- **Statistics (1.2, 1.3):** `DebateManager.end` is the single place every debate finishes, with the reason. Record results there.
+- **Statistics (later):** `DebateManager.end` is the single place every debate finishes, with the reason. Record results there.
 - **Persistence and more than one server:** `SessionStore`, `Matchmaker` and `DebateManager` own all state. Move those to shared storage and add a Socket.IO adapter.
