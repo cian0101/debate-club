@@ -91,11 +91,7 @@ export function Debate({ debate, connected, notice, actions }: Props) {
               <Button onClick={() => actions.answerTopic(true)} disabled={!connected}>
                 Accept
               </Button>
-              <Button
-                onClick={() => actions.answerTopic(false)}
-                disabled={!connected}
-                className="border-white/50 bg-transparent text-white hover:border-white"
-              >
+              <Button look="inverse" onClick={() => actions.answerTopic(false)} disabled={!connected}>
                 Decline
               </Button>
             </div>

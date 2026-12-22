@@ -50,7 +50,7 @@ export function Messages({ messages, opponentName, opponentTyping, canRetry, onR
           following.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX;
           if (following.current) setUnread(false);
         }}
-        className="h-full overflow-y-auto overscroll-contain"
+        className="relative h-full overflow-y-auto overscroll-contain"
       >
         <div className="mx-auto flex min-h-full max-w-3xl flex-col justify-end gap-2 px-3 py-4 sm:px-6">
           <div role="log" aria-label="Conversation" className="flex flex-col gap-2">

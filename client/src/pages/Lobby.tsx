@@ -27,7 +27,7 @@ export function Lobby({ state, actions }: { state: State; actions: Actions }) {
           opponent={null}
           opponentLabel={searching ? 'Searching…' : 'Anyone, anywhere'}
         />
-        <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center gap-6 px-5 py-10 text-center sm:py-14">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-6 px-5 py-10 text-center sm:py-14">
           {searching ? (
             <>
               <h1 className="wide text-3xl font-extrabold text-balance sm:text-5xl" role="status">

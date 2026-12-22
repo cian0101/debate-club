@@ -17,7 +17,7 @@ export function Flag({ country, className = '' }: { country: Country | null; cla
   if (url) return <img src={url} alt="" className={`${shape} object-cover`} />;
   return (
     <span aria-hidden="true" className={`${shape} grid place-items-center bg-white/15 font-bold`}>
-      ?
+      <span className="text-[1.6em]">?</span>
     </span>
   );
 }
