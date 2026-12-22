@@ -1,41 +1,69 @@
-import type { Question } from '@shared';
+import type { Country, Question } from '@shared';
+import { UNKNOWN_COUNTRY } from '@shared';
+import { nameInSentence } from '../sessions/country.ts';
 import bank from './bank.json' with { type: 'json' };
 
+/**
+ * One argument. Which fields are present decides who can get it:
+ * - `generic`: anyone.
+ * - `versus`: any two different countries, with the names filled in for each reader.
+ * - `pairs`: those two countries. Without a `generic`, nobody else ever sees it.
+ */
 export interface Topic {
   id: string;
   category: string;
+  /** Neutral, because both players see it. */
   subject: string;
-  /** Must work for any country against any other. */
-  generic: string;
-  /** Keyed by the reader's country. Must make sense whoever the opponent is. */
-  countries?: Record<string, string>;
-  /** Keyed "AA-BB" in alphabetical order. The only prompts allowed to name the opponent. */
+  generic?: string;
+  /** Uses {you} and {opponent}, so each reader gets it from their own side. */
+  versus?: string;
+  /** Keyed "AA-BB" in alphabetical order, then by reader. */
   pairs?: Record<string, Record<string, string>>;
+  /** Wording for one country, whoever the opponent is. */
+  countries?: Record<string, string>;
 }
 
 export const TOPICS = bank as unknown as Topic[];
 
+/** Share of topics after the first that are about the two countries. */
+const COUNTRY_SHARE = 0.5;
+
+/** "Which country is better?" is not a game when the two are, or recently were, at war. */
+const NO_VERSUS = new Set(['RU-UA', 'IL-PS', 'IL-LB', 'IL-IR']);
+
 export const pairKey = (a: string, b: string): string => [a, b].sort().join('-');
 
-/** Wording for one reader: pair-specific, then country-specific, then generic. */
-export function questionFor(topic: Topic, reader: string, opponent: string): Question {
-  const text =
-    topic.pairs?.[pairKey(reader, opponent)]?.[reader] ??
-    topic.countries?.[reader] ??
-    topic.generic;
-  return { category: topic.category, subject: topic.subject, text };
+/** Whether a topic is about these two countries, suits anyone, or does not apply to them. */
+export function kindFor(topic: Topic, a: string, b: string): 'country' | 'general' | null {
+  const key = pairKey(a, b);
+  if (topic.pairs?.[key]) return 'country';
+  const canCompare = a !== b && ![a, b].includes(UNKNOWN_COUNTRY.code) && !NO_VERSUS.has(key);
+  if (topic.versus && canCompare) return 'country';
+  return topic.generic ? 'general' : null;
 }
 
-/** Favours topics written with these countries in mind, without ever ruling the rest out. */
-function weight(topic: Topic, a: string, b: string): number {
-  if (topic.pairs?.[pairKey(a, b)]) return 6;
-  const tailored = Number(!!topic.countries?.[a]) + Number(!!topic.countries?.[b]);
-  return 1 + tailored;
+/** The topic as worded for one reader. */
+export function questionFor(topic: Topic, reader: Country, opponent: Country): Question {
+  const versus = topic.versus
+    ?.replaceAll('{you}', nameInSentence(reader))
+    .replaceAll('{opponent}', nameInSentence(opponent));
+  const text =
+    topic.pairs?.[pairKey(reader.code, opponent.code)]?.[reader.code] ??
+    versus ??
+    topic.countries?.[reader.code] ??
+    topic.generic ??
+    topic.subject;
+  return {
+    category: topic.category,
+    subject: topic.subject,
+    text: text.charAt(0).toUpperCase() + text.slice(1),
+  };
 }
 
 /**
- * Picks a topic and records it in `used`. Once every topic has been used the pool starts again,
- * without repeating the topic currently on screen.
+ * Picks a topic and records it in `used`. A debate opens with a topic about the two countries,
+ * so that the flags matter at once, then mixes those with general ones. Nothing repeats until
+ * every topic that suits the pair has been used.
  */
 export function nextTopic(
   used: Set<string>,
@@ -45,16 +73,17 @@ export function nextTopic(
   topics: Topic[] = TOPICS,
   random: () => number = Math.random,
 ): Topic {
-  let pool = topics.filter((topic) => !used.has(topic.id));
-  if (pool.length === 0) {
+  const suitable = topics.filter((topic) => kindFor(topic, countryA, countryB));
+  let unused = suitable.filter((topic) => !used.has(topic.id));
+  if (unused.length === 0) {
     used.clear();
-    pool = topics.length > 1 ? topics.filter((topic) => topic.id !== current?.id) : topics;
+    unused = suitable.length > 1 ? suitable.filter((topic) => topic.id !== current?.id) : suitable;
   }
-  const weights = pool.map((topic) => weight(topic, countryA, countryB));
-  let roll = random() * weights.reduce((sum, w) => sum + w, 0);
-  const index = weights.findIndex((w) => (roll -= w) < 0);
-  const picked = pool[index === -1 ? pool.length - 1 : index];
-  if (!picked) throw new Error('The question bank is empty');
+  const wanted = current === null || random() < COUNTRY_SHARE ? 'country' : 'general';
+  const preferred = unused.filter((topic) => kindFor(topic, countryA, countryB) === wanted);
+  const pool = preferred.length > 0 ? preferred : unused;
+  const picked = pool[Math.floor(random() * pool.length)];
+  if (!picked) throw new Error('The question bank has nothing for this pair');
   used.add(picked.id);
   return picked;
 }

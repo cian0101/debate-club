@@ -17,6 +17,35 @@ export function parseCountry(input: unknown): Country | null {
   return name ? { code, name } : null;
 }
 
+/** Where the official name reads badly in the middle of a sentence. */
+const SPOKEN_NAMES: Record<string, string> = {
+  GB: 'the UK',
+  US: 'the US',
+  AE: 'the UAE',
+  BA: 'Bosnia',
+  BS: 'the Bahamas',
+  CD: 'the DR Congo',
+  CF: 'the Central African Republic',
+  CG: 'the Republic of the Congo',
+  CI: 'Ivory Coast',
+  DO: 'the Dominican Republic',
+  GM: 'the Gambia',
+  HK: 'Hong Kong',
+  KM: 'the Comoros',
+  MM: 'Myanmar',
+  MO: 'Macau',
+  MV: 'the Maldives',
+  NL: 'the Netherlands',
+  PH: 'the Philippines',
+  PS: 'Palestine',
+  VA: 'the Vatican',
+};
+
+/** "the UK", "France", "the Cook Islands". */
+export function nameInSentence({ code, name }: Country): string {
+  return SPOKEN_NAMES[code] ?? (name.endsWith('Islands') ? `the ${name}` : name);
+}
+
 /**
  * The visitor's address. X-Forwarded-For is client-controlled except for the entries our own
  * proxies append, so we count back from the right by the number of proxies we trust.
