@@ -12,8 +12,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "better-food",
@@ -28,8 +35,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "ashamed",
@@ -44,8 +58,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "overrated",
@@ -60,8 +81,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "done-more",
@@ -76,8 +104,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "more-free",
@@ -92,8 +127,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "run-better",
@@ -108,8 +150,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "downhill",
@@ -124,8 +173,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "born",
@@ -140,8 +196,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "Only the savage ones."
+      }
+    ]
   },
   {
     "id": "world-miss",
@@ -156,7 +219,14 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Only the savage ones."
+      }
+    ]
   }
 ]

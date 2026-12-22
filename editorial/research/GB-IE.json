@@ -1,0 +1,133 @@
+{
+  "pair": "GB-IE",
+  "issues": [
+    {
+      "id": "northern-ireland",
+      "category": "Politics",
+      "subject": "Northern Ireland",
+      "bankTopic": null,
+      "disagreement": "Should Northern Ireland stay in the UK or join the Republic of Ireland?",
+      "whyItMatters": {
+        "GB": "It is part of the UK, though many in Great Britain feel little attachment to it.",
+        "IE": "Unity is a long-held national aim, bound up with the history of British rule."
+      },
+      "perspectives": {
+        "GB": {
+          "argument": "More people there want to stay than leave, and it is their choice.",
+          "dissent": "In a 2023 poll, half of people in Great Britain said they would not be bothered if it left."
+        },
+        "IE": {
+          "argument": "It is one island, divided by Britain.",
+          "dissent": "Cost, and the risk of alienating unionists, worry many people who like the idea."
+        }
+      },
+      "tension": "Britain keeps a place that many of its own people say they would not miss. Ireland wants a place where most people have not said they want to join.",
+      "relevanceToday": "Support for unity has risen over the past decade, and when to hold a vote is actively debated.",
+      "claims": [
+        {
+          "id": "ni-polls",
+          "text": "Averaged over three years to October 2026, 48% in Northern Ireland favoured staying in the UK and 35% a united Ireland.",
+          "status": "settled",
+          "sources": [
+            "irish-times"
+          ]
+        },
+        {
+          "id": "trigger",
+          "text": "The Northern Ireland Secretary must call a vote if a majority for leaving appears likely.",
+          "status": "settled",
+          "sources": [
+            "irish-times"
+          ]
+        },
+        {
+          "id": "gb-apathy",
+          "text": "In a 2023 poll 50% in Great Britain would not be bothered if Northern Ireland left, 22% would be upset and 11% pleased.",
+          "status": "settled",
+          "sources": [
+            "yg-ni"
+          ]
+        },
+        {
+          "id": "gb-split",
+          "text": "Asked to choose, 40% in Great Britain wanted it to stay and 34% to go.",
+          "status": "settled",
+          "sources": [
+            "yg-parts"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "irish-times",
+          "publisher": "The Irish Times",
+          "title": "When is the time to trigger a Border poll?",
+          "url": "https://www.irishtimes.com/politics/2026/10/01/analysis-when-is-the-time-to-trigger-a-border-poll/",
+          "origin": "IE",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "yg-ni",
+          "publisher": "YouGov",
+          "title": "Mainland Britons are generally not bothered whether or not Northern Ireland remains part of the UK",
+          "url": "https://yougov.com/en-gb/articles/45550-what-should-happen-northern-ireland",
+          "origin": "GB",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "yg-parts",
+          "publisher": "YouGov",
+          "title": "How would Britons feel if parts of the UK left?",
+          "url": "https://yougov.com/en-gb/articles/45756-how-would-britons-feel-if-parts-uk-left",
+          "origin": "GB",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "sensitivity": "Decades of violence within living memory. UK players include people from Northern Ireland on both sides of this. Leave the Troubles out of the wording.",
+      "prompts": [
+        {
+          "id": "A",
+          "text": {
+            "GB": "Should Britain give up Northern Ireland?",
+            "IE": "Should Northern Ireland stay British?"
+          },
+          "claims": []
+        },
+        {
+          "id": "B",
+          "text": {
+            "GB": "Has Britain ever made up for what it did to Ireland?",
+            "IE": "Should Ireland stop blaming the British?"
+          },
+          "claims": []
+        }
+      ],
+      "tests": {
+        "instant": true,
+        "familiar": true,
+        "splits": true,
+        "fair": true,
+        "fresh": true,
+        "note": "Weak spot: opinion in Great Britain is split, but half say they are not bothered. Watch whether UK players skip it."
+      },
+      "status": "approved",
+      "rejection": null,
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "reviewer": "Cian",
+          "decision": "approve",
+          "prompt": "A",
+          "reasons": "Picked from the shortlist, to be added once researched."
+        }
+      ],
+      "volatility": "slow",
+      "lastVerified": "2026-12-22",
+      "verifyBy": "2027-12-22",
+      "methodologyVersion": "0.4"
+    }
+  ]
+}

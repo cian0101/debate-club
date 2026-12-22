@@ -1,6 +1,6 @@
 # Editorial methodology
 
-**Version 0.4. Draft, awaiting review.**
+**Version 0.5**
 
 ## What a question is for
 
@@ -100,8 +100,11 @@ Record each decision with its reason. When the same reason comes up three times,
 
 - **0.3 to 0.4:** Both players should feel it immediately, so country questions are angled: same argument, with the buzzwords chosen to make each side mad.
 
+- **0.4 to 0.5:** Only the savage Versus questions were approved. Better food, better country and the other friendly ones were rejected. Research also showed that a famous issue can still fail: Canadians and Americans both overwhelmingly say no to a 51st state, so asking that starts nothing. Check polls for real disagreement between the two sides, not just fame.
+
 ### History
 
+- **0.5** (2026-12-22): Second review recorded. Fame is not enough; the two sides must disagree.
 - **0.4** (2026-12-22): Added the angle, and split country questions into Versus and Beef.
 - **0.3** (2026-12-22): First review recorded. Something must be at stake.
 - **0.2** (2026-12-22): Rebuilt around instant answers. Added general questions. Scores replaced by five yes-or-no tests.
