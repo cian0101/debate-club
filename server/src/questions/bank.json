@@ -940,5 +940,79 @@
     "category": "Social issues",
     "subject": "Revenge",
     "generic": "Is revenge ever justified?"
+  },
+  {
+    "id": "versus-ashamed",
+    "category": "History",
+    "subject": "Whose past is worse",
+    "versus": "Does {you} have more to be ashamed of than {opponent}?"
+  },
+  {
+    "id": "versus-overrated",
+    "category": "National pride",
+    "subject": "The more overrated country",
+    "versus": "Is {you} more overrated than {opponent}?"
+  },
+  {
+    "id": "versus-run-better",
+    "category": "Politics",
+    "subject": "Who runs things better",
+    "versus": "Would {opponent} run {you} better?"
+  },
+  {
+    "id": "versus-downhill",
+    "category": "National pride",
+    "subject": "Who is in decline",
+    "versus": "Is {you} going downhill faster than {opponent}?"
+  },
+  {
+    "id": "versus-world-miss",
+    "category": "National pride",
+    "subject": "Who the world would miss",
+    "versus": "Would the world miss {opponent} more than {you}?"
+  },
+  {
+    "id": "beef-falklands-sovereignty",
+    "category": "Politics",
+    "subject": "Falklands / Malvinas",
+    "pairs": {
+      "AR-GB": {
+        "AR": "Are the Malvinas British?",
+        "GB": "Should Britain hand over the Falklands?"
+      }
+    }
+  },
+  {
+    "id": "beef-northern-ireland",
+    "category": "Politics",
+    "subject": "Northern Ireland",
+    "pairs": {
+      "GB-IE": {
+        "GB": "Should Britain give up Northern Ireland?",
+        "IE": "Should Northern Ireland stay British?"
+      }
+    }
+  },
+  {
+    "id": "beef-empire-debt",
+    "category": "History",
+    "subject": "Britain, India and the empire",
+    "pairs": {
+      "GB-IN": {
+        "GB": "Should Britain pay India for the empire?",
+        "IN": "Should India get over the empire?"
+      }
+    }
+  },
+  {
+    "id": "beef-ww2-credit",
+    "category": "History",
+    "subject": "America and World War Two",
+    "pairs": {
+      "GB-US": {
+        "GB": "Would Britain have lost World War Two without America?",
+        "US": "Did America turn up late to World War Two?"
+      }
+    }
   }
 ]

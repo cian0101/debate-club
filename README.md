@@ -60,34 +60,17 @@ tests/          unit tests, plus lifecycle tests against a real server
 
 The server is the only authority. A client never says which room it is in or who its opponent is: the server works that out from the session. Clients do send a debate id, but only so that an event arriving late for a finished debate can be rejected.
 
-## Writing questions
+## Questions
 
-Topics live in `server/src/questions/bank.json`:
+The app reads `server/src/questions/bank.json`. Do not add to it directly: questions are written, reviewed and approved in `editorial/` first. Start with [the methodology](editorial/METHODOLOGY.md).
 
-```json
-{
-  "id": "economics-healthcare",
-  "category": "Economics",
-  "subject": "Public versus private healthcare",
-  "generic": "Should healthcare be free for everyone?",
-  "countries": { "GB": "Is the NHS the best idea Britain ever had?" },
-  "pairs": {
-    "GB-US": {
-      "GB": "Why would anyone choose the American healthcare system over the NHS?",
-      "US": "Why should Americans be expected to pay for everyone else's healthcare?"
-    }
-  }
-}
-```
+| Kind | Who gets it | In the bank |
+| --- | --- | --- |
+| General | Everyone, same words | `"generic": "Should abortion be legal?"` |
+| Versus | Any two countries, worded from each side | `"versus": "Is {you} more overrated than {opponent}?"` |
+| Beef | One pair only, angled at each side | `"pairs": { "AR-GB": { "AR": "...", "GB": "..." } }` |
 
-Each participant sees the most specific wording available: pair, then country, then generic.
-
-- `subject` is shown to both sides, so keep it neutral.
-- `generic` has to work for any two countries.
-- `countries` prompts have to make sense whoever the opponent is.
-- `pairs` is the place to mention the opponent. Keys are in alphabetical order, and both sides are required.
-
-`npm test` checks all of this.
+A debate opens with a question about the two countries, then mixes those with general ones. `npm run editorial` shows what is waiting for review.
 
 ## Privacy
 

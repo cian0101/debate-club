@@ -8,10 +8,24 @@ const bankTopicIds = new Set(TOPICS.map((t) => t.id));
 const research = loadCountries();
 
 describe('editorial research', () => {
-  it('approved general questions, and only those, are in the bank', () => {
-    const inBank = TOPICS.filter((t) => t.id.startsWith('general-')).map((t) => [t.id, t.generic]);
-    const approved = loadGeneral().filter((q) => q.status === 'approved');
-    expect(inBank).toEqual(approved.map((q) => [`general-${q.id}`, q.question]));
+  it('the bank holds exactly what was approved', () => {
+    const approved = [
+      ...loadGeneral().filter((q) => q.status === 'approved').map((q) => [`general-${q.id}`, q.question]),
+      ...loadVersus().filter((q) => q.status === 'approved').map((q) => [`versus-${q.id}`, q.question]),
+      ...research.flatMap(({ file }) =>
+        file.issues
+          .filter((i) => i.status === 'approved')
+          .map((i) => {
+            const chosen = i.prompts.find((p) => p.id === i.reviews.at(-1)!.prompt)!;
+            return [`beef-${i.id}`, { [file.pair]: chosen.text }];
+          }),
+      ),
+    ];
+    const inBank = TOPICS.filter((t) => /^(general|versus|beef)-/.test(t.id)).map((t) => [
+      t.id,
+      t.generic ?? t.versus ?? t.pairs,
+    ]);
+    expect(inBank).toEqual(approved);
   });
 
   it('general and versus questions are valid', () => {
@@ -43,7 +57,7 @@ describe('editorial checks', () => {
   });
 
   it('refuses approval without a review, without a prompt, or by an AI', () => {
-    expect(problemsAfter((i) => { i.status = 'approved'; })).toMatch(/without a review/);
+    expect(problemsAfter((i) => { i.status = 'approved'; i.reviews = []; })).toMatch(/without a review/);
     expect(problemsAfter((i) => { i.status = 'approved'; i.reviews = [{ ...approval, prompt: 'Z' }]; })).toMatch(/without a review/);
     expect(problemsAfter((i) => { i.status = 'approved'; i.reviews = [{ ...approval, reviewer: 'Claude' }]; })).toMatch(/by a person/);
   });
