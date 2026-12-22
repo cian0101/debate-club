@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loadCountries, loadGeneral } from '../editorial/load.ts';
-import { validate, validateGeneral, type ResearchFile } from '../editorial/schema.ts';
+import { loadCountries, loadGeneral, loadVersus } from '../editorial/load.ts';
+import { validate, validateSingle, type ResearchFile } from '../editorial/schema.ts';
 import { TOPICS } from '../server/src/questions/QuestionEngine.ts';
 import { parseCountry } from '../server/src/sessions/country.ts';
 
@@ -14,8 +14,11 @@ describe('editorial research', () => {
     expect(inBank).toEqual(approved.map((q) => [`general-${q.id}`, q.question]));
   });
 
-  it('general questions are valid', () => {
-    expect(validateGeneral(loadGeneral())).toEqual([]);
+  it('general and versus questions are valid', () => {
+    expect(validateSingle(loadGeneral())).toEqual([]);
+    expect(validateSingle(loadVersus())).toEqual([]);
+    for (const q of loadVersus()) expect(q.question).toMatch(/\{opponent\}/);
+    for (const q of loadGeneral()) expect(q.question).not.toMatch(/[{}]/);
   });
 
   it.each(research.map((r) => [r.name, r.file] as const))('%s is valid', (name, file) => {
@@ -58,7 +61,7 @@ describe('editorial checks', () => {
   it('refuses long questions, and general questions nobody approved', () => {
     expect(problemsAfter((i) => { i.prompts[0]!.text.GB = `${'very '.repeat(15)}long?`; })).toMatch(/over 70/);
     const [first] = loadGeneral();
-    expect(validateGeneral([{ ...first!, status: 'approved', reviews: [] }]).join()).toMatch(/without a review/);
+    expect(validateSingle([{ ...first!, status: 'approved', reviews: [] }]).join()).toMatch(/without a review/);
   });
 
   it('refuses one-sided sourcing and distant verification dates', () => {

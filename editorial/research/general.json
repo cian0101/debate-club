@@ -621,5 +621,421 @@
     },
     "status": "rejected",
     "reviews": []
+  },
+  {
+    "id": "death-penalty",
+    "category": "Social issues",
+    "subject": "The death penalty",
+    "question": "Should murderers be executed?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "no-kids",
+    "category": "Social issues",
+    "subject": "Not having children",
+    "question": "Is it selfish not to have kids?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "billionaires",
+    "category": "Economics",
+    "subject": "Billionaires",
+    "question": "Should billionaires exist?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "parents-at-30",
+    "category": "Lifestyle",
+    "subject": "Living with your parents",
+    "question": "Is it embarrassing to live with your parents at 30?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "tipping",
+    "category": "Culture",
+    "subject": "Tipping",
+    "question": "Is tipping a scam?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "meat",
+    "category": "Food",
+    "subject": "Eating meat",
+    "question": "Is eating meat wrong?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "healthcare",
+    "category": "Economics",
+    "subject": "Healthcare",
+    "question": "Should healthcare be free for everyone?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "tax-rich",
+    "category": "Economics",
+    "subject": "Taxing the rich",
+    "question": "Should the rich pay more tax?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "university",
+    "category": "Economics",
+    "subject": "Paying for university",
+    "question": "Should university be free?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "four-day-week",
+    "category": "Economics",
+    "subject": "The four-day week",
+    "question": "Are people who want a four-day week just lazy?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "forced-voting",
+    "category": "Politics",
+    "subject": "Compulsory voting",
+    "question": "Should people be forced to vote?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "free-speech",
+    "category": "Politics",
+    "subject": "Free speech",
+    "question": "Should offensive speech be illegal?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "vote-at-16",
+    "category": "Politics",
+    "subject": "The voting age",
+    "question": "Should 16-year-olds be allowed to vote?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "guns",
+    "category": "Politics",
+    "subject": "Guns",
+    "question": "Should ordinary people be allowed guns?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "open-borders",
+    "category": "Politics",
+    "subject": "Borders",
+    "question": "Should borders be open to everyone?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "reparations",
+    "category": "History",
+    "subject": "Paying for the past",
+    "question": "Should countries pay for slavery and empire?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "statues",
+    "category": "History",
+    "subject": "Statues",
+    "question": "Should statues of slave owners come down?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "better-past",
+    "category": "History",
+    "subject": "The good old days",
+    "question": "Was life better 50 years ago?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "social-media-kids",
+    "category": "Technology",
+    "subject": "Children and social media",
+    "question": "Should under-16s be banned from social media?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "ai-jobs",
+    "category": "Technology",
+    "subject": "AI and jobs",
+    "question": "Should AI be allowed to take people's jobs?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "cannabis",
+    "category": "Social issues",
+    "subject": "Cannabis",
+    "question": "Should cannabis be legal?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "marriage",
+    "category": "Social issues",
+    "subject": "Marriage",
+    "question": "Is marriage pointless?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "generations",
+    "category": "Social issues",
+    "subject": "Old versus young",
+    "question": "Did older generations ruin it for the young?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "patriotism",
+    "category": "National pride",
+    "subject": "Patriotism",
+    "question": "Is patriotism stupid?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "royals",
+    "category": "Politics",
+    "subject": "Royal families",
+    "question": "Should royal families be abolished?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "footballers",
+    "category": "Sport",
+    "subject": "Footballers' pay",
+    "question": "Are footballers paid too much?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
   }
 ]

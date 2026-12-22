@@ -1,6 +1,6 @@
 # Editorial methodology
 
-**Version 0.3**
+**Version 0.4. Draft, awaiting review.**
 
 ## What a question is for
 
@@ -11,15 +11,35 @@ It is not the star of the show. The argument is. Think online personality quiz: 
 | Too clever | Right |
 | --- | --- |
 | The islanders voted almost unanimously to stay British. Why doesn't that settle it? | Should Britain hand over the Falklands? |
-| Maradona admitted it was his hand. Why celebrate a goal he cheated to score? | Hand of God: genius or cheating? |
+| Maradona admitted it was his hand. Why celebrate a goal he cheated to score? | Was Maradona a cheat? |
 
-## Two kinds
+## Three kinds
 
-**General** (`editorial/research/general.json`). Everyone, everywhere, already has an opinion: abortion, God, money, relationships. Both players see the same words. No research needed.
+| Kind | Who gets it | File | Example |
+| --- | --- | --- | --- |
+| **General** | Everyone, same words | `research/general.json` | Should abortion be legal? |
+| **Versus** | Any two countries, names filled in | `research/versus.json` | Is {opponent} a better country than {you}? |
+| **Beef** | One pair with a real grudge | `research/AR-GB.json`, codes in alphabetical order | Should Britain hand over the Falklands? |
 
-**Country** (`editorial/research/AR-GB.json`, codes in alphabetical order). The pairing itself brings the opinions: Britain and Argentina on the Falklands. These need research, because the disagreement has to be real.
+A debate opens with Versus or Beef, so the flags matter at once. After that it is about half general and half country. Only Beef needs research, because the grudge has to be real.
 
-Countries are a means to an end. Use a country question only when it starts an argument faster than a general one would.
+## The angle
+
+Country questions are one argument, worded differently for each side. **Each player gets the version whose answer they would hate.**
+
+| | Reader | Sees |
+| --- | --- | --- |
+| Versus | UK | Is France a better country than the UK? |
+| Versus | France | Is the UK a better country than France? |
+| Beef | UK | Should Britain hand over the Falklands? |
+| Beef | Argentina | Are the Malvinas British? |
+
+- It must be the same argument from both sides. If the two players would talk past each other, rewrite it.
+- Wind up both sides equally.
+- The buzzword does the work: "hand over", "steal", "overrated", "ashamed". Pick the one that stings that reader.
+- Ask it as a question and it may be loaded. Never state something untrue.
+
+General questions keep the same words for both, because a flag does not tell us which side someone is on.
 
 ## The five tests
 
@@ -28,7 +48,7 @@ Every question must pass all five. One "no" and it is out.
 1. **Instant.** Can you answer in two seconds, without thinking about what it means?
 2. **Familiar.** Do ordinary people already have an opinion? For a country question, in both countries?
 3. **Splits people.** Would two strangers plausibly give opposite answers, and both mean it?
-4. **Fair.** Does it avoid sneaking in a false or disputed fact, or picking a side?
+4. **Fair.** Does it avoid stating anything untrue, and wind up both sides equally?
 5. **Fresh.** Does it start a different argument from the ones we already have?
 
 ## Writing them
@@ -42,7 +62,7 @@ Every question must pass all five. One "no" and it is out.
 
 **Off limits:** whether a group of people deserves equal rights or safety, wars being fought right now, and anything that invites people to discuss harming themselves.
 
-## Researching country questions
+## Researching Beef
 
 Keep the work behind the scenes. Players never see it.
 
@@ -78,8 +98,11 @@ Record each decision with its reason. When the same reason comes up three times,
 
 - **0.2 to 0.3:** 21 heavy, relationship and money questions approved. All the light ones (Messi or Ronaldo, golf, cats or dogs, AI art) rejected as boring. Nothing was at stake in them.
 
+- **0.3 to 0.4:** Both players should feel it immediately, so country questions are angled: same argument, with the buzzwords chosen to make each side mad.
+
 ### History
 
+- **0.4** (2026-12-22): Added the angle, and split country questions into Versus and Beef.
 - **0.3** (2026-12-22): First review recorded. Something must be at stake.
 - **0.2** (2026-12-22): Rebuilt around instant answers. Added general questions. Scores replaced by five yes-or-no tests.
 - **0.1** (2026-12-22): First draft, tested on Argentina and the United Kingdom.

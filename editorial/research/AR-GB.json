@@ -207,7 +207,7 @@
         {
           "id": "A",
           "text": {
-            "AR": "Should Britain hand over the Malvinas?",
+            "AR": "Are the Malvinas British?",
             "GB": "Should Britain hand over the Falklands?"
           },
           "claims": [
@@ -217,10 +217,12 @@
         {
           "id": "B",
           "text": {
-            "AR": "Who owns the Malvinas: Argentina or Britain?",
-            "GB": "Who owns the Falklands: Britain or Argentina?"
+            "AR": "Should Argentina give up on the Malvinas?",
+            "GB": "Did Britain steal the Falklands?"
           },
-          "claims": []
+          "claims": [
+            "since-1833"
+          ]
         }
       ],
       "status": "in_review",
@@ -229,7 +231,7 @@
       "volatility": "live",
       "lastVerified": "2026-12-22",
       "verifyBy": "2027-03-22",
-      "methodologyVersion": "0.2",
+      "methodologyVersion": "0.4",
       "tests": {
         "instant": true,
         "familiar": true,
@@ -356,22 +358,22 @@
         {
           "id": "A",
           "text": {
-            "AR": "Hand of God: genius or cheating?",
-            "GB": "Hand of God: genius or cheating?"
+            "AR": "Was Maradona a cheat?",
+            "GB": "Should the English get over the Hand of God?"
           },
           "claims": [
-            "handball"
+            "handball",
+            "admitted"
           ]
         },
         {
           "id": "B",
           "text": {
-            "AR": "Was Maradona a cheat?",
-            "GB": "Was Maradona a cheat?"
+            "AR": "Was the Hand of God cheating?",
+            "GB": "Was the Hand of God genius?"
           },
           "claims": [
-            "handball",
-            "admitted"
+            "handball"
           ]
         }
       ],
@@ -381,7 +383,7 @@
       "volatility": "settled",
       "lastVerified": "2026-12-22",
       "verifyBy": "2028-12-22",
-      "methodologyVersion": "0.2",
+      "methodologyVersion": "0.4",
       "tests": {
         "instant": true,
         "familiar": true,

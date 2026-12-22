@@ -1,41 +1,25 @@
-# Country question ideas
+# Beef ideas
 
-Unreviewed ideas, waiting for a person to pick from. Nothing here has been researched or fact-checked, and nothing here is in the app. Move an idea into `research/` once it is picked, and delete it from here.
+Unreviewed ideas, waiting for a person to pick from. Nothing here has been researched or fact-checked, and nothing here is in the app. Once an idea is picked, research it in `research/` and delete it from here.
 
-The point of using countries: nobody is neutral about their own. The player is defending home, not discussing a topic.
+Each row is one argument, angled at each side.
 
-## Versus
+| First country | Sees | Second country | Sees |
+| --- | --- | --- | --- |
+| UK | Would Britain have lost World War Two without America? | US | Did America turn up late to World War Two? |
+| UK | Should Britain give up Northern Ireland? | Ireland | Should Northern Ireland stay British? |
+| UK | Should Britain pay India for the empire? | India | Should India get over the empire? |
+| UK | Did Britain steal the Elgin Marbles? | Greece | Are the Parthenon Marbles better off in London? |
+| UK | Should Britain hand Gibraltar to Spain? | Spain | Is Gibraltar British? |
+| UK | Was Brexit a disaster? | France | Was Britain right to leave the EU? |
+| UK | Should Australia ditch the King? | Australia | Does Australia still need Britain's King? |
+| US | Is Canada too good to join America? | Canada | Should Canada become the 51st state? |
+| US | Is the border wall a waste of money? | Mexico | Should there be a wall along the Mexican border? |
+| US | Is America a bully? | France | Would France be anything without America? |
+| Japan | Does Japan owe South Korea another apology? | South Korea | Has Japan apologised enough? |
+| Germany | Does Germany still owe Poland for World War Two? | Poland | Should Poland stop asking Germany for money? |
+| Australia | Did New Zealand invent the pavlova? | New Zealand | Is the pavlova Australian? |
+| Chile | Is pisco Peruvian? | Peru | Is pisco Chilean? |
+| Greece | Is Greek coffee just Turkish coffee? | Turkey | Is Turkish coffee really Greek? |
 
-One question that works for any two countries, with the names filled in. Needs a small change to the question engine. Should never be used for two countries at war with each other.
-
-- Which is the better country: {you} or {opponent}?
-- Who has better food: {you} or {opponent}?
-- Which country has more to be ashamed of: {you} or {opponent}?
-- Which country is more overrated: {you} or {opponent}?
-- Which country has done more for the world: {you} or {opponent}?
-- Which country is more free: {you} or {opponent}?
-- Where would you rather be poor: {you} or {opponent}?
-- Would you move to {opponent}?
-
-## Beef
-
-One real grudge between two particular countries. Needs research, and a question engine that keeps it to that pair.
-
-| Pair | Question |
-| --- | --- |
-| UK, US | Did America save Britain in World War Two? |
-| UK, Ireland | Should Northern Ireland join Ireland? |
-| UK, India | Should Britain pay India for the empire? |
-| UK, Greece | Should Britain give back the Elgin Marbles? |
-| UK, Spain | Should Gibraltar be Spanish? |
-| UK, France | Is Britain better off out of the EU? |
-| UK, Australia | Should Australia ditch the King? |
-| US, Canada | Would Canada be better off joining the US? |
-| US, Mexico | Should there be a wall between the US and Mexico? |
-| US, Japan | Was the US right to drop the atomic bomb? |
-| US, France | Is America a bully? |
-| Japan, South Korea | Has Japan apologised enough for its past? |
-| Germany, Poland | Does Germany still owe Poland for World War Two? |
-| Australia, New Zealand | Who invented the pavlova? |
-| Chile, Peru | Who invented pisco: Chile or Peru? |
-| Greece, Turkey | Is it Greek coffee or Turkish coffee? |
+Left out on purpose: the atomic bomb (US and Japan). It would mean asking someone whether killing civilians in their own country was justified.

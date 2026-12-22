@@ -1,0 +1,162 @@
+[
+  {
+    "id": "better-country",
+    "category": "National pride",
+    "subject": "The better country",
+    "question": "Is {opponent} a better country than {you}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "better-food",
+    "category": "Food",
+    "subject": "The better food",
+    "question": "Does {opponent} have better food than {you}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "ashamed",
+    "category": "History",
+    "subject": "Whose past is worse",
+    "question": "Does {you} have more to be ashamed of than {opponent}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "overrated",
+    "category": "National pride",
+    "subject": "The more overrated country",
+    "question": "Is {you} more overrated than {opponent}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "done-more",
+    "category": "History",
+    "subject": "Who has done more for the world",
+    "question": "Has {opponent} done more for the world than {you}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "more-free",
+    "category": "Politics",
+    "subject": "Who is more free",
+    "question": "Are people in {opponent} more free than in {you}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "run-better",
+    "category": "Politics",
+    "subject": "Who runs things better",
+    "question": "Would {opponent} run {you} better?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "downhill",
+    "category": "National pride",
+    "subject": "Who is in decline",
+    "question": "Is {you} going downhill faster than {opponent}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "born",
+    "category": "Lifestyle",
+    "subject": "Where you'd want to be born",
+    "question": "Would you be better off born in {opponent}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "world-miss",
+    "category": "National pride",
+    "subject": "Who the world would miss",
+    "question": "Would the world miss {opponent} more than {you}?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  }
+]

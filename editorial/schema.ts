@@ -70,7 +70,7 @@ export interface Source {
 
 export interface PromptPair {
   id: string;
-  /** Often the same words for both, apart from names such as Falklands and Malvinas. */
+  /** The same argument, angled at each reader. */
   text: PerCountry<string>;
   /** Claims these prompts rely on. Every factual premise must be listed. */
   claims: string[];
@@ -86,8 +86,8 @@ export interface Tests {
   note: string;
 }
 
-/** Same question for everyone. Lives in research/general.json. */
-export interface GeneralQuestion {
+/** A general or versus question. Versus questions use {you} and {opponent}. */
+export interface SingleQuestion {
   id: string;
   category: string;
   /** Neutral name shown above the question. */
@@ -141,8 +141,8 @@ function reviewProblems(reviews: Review[]): string[] {
   });
 }
 
-/** Problems in research/general.json. Empty means it is valid. */
-export function validateGeneral(questions: GeneralQuestion[]): string[] {
+/** Problems in general.json or versus.json. Empty means the list is valid. */
+export function validateSingle(questions: SingleQuestion[]): string[] {
   const problems: string[] = [];
   if (new Set(questions.map((q) => q.id)).size !== questions.length) problems.push('Ids are not unique');
   for (const q of questions) {

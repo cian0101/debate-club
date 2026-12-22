@@ -1,7 +1,7 @@
 /** npm run editorial: checks the dataset and shows what needs attention. */
 import bank from '../server/src/questions/bank.json' with { type: 'json' };
-import { loadCountries, loadGeneral } from './load.ts';
-import { validate, validateGeneral } from './schema.ts';
+import { loadCountries, loadGeneral, loadVersus } from './load.ts';
+import { validate, validateSingle } from './schema.ts';
 
 const bankTopicIds = new Set(bank.map((topic) => topic.id));
 const today = new Date().toISOString().slice(0, 10);
@@ -11,10 +11,11 @@ function printProblems(problems: string[]) {
   if (problems.length > 0) process.exitCode = 1;
 }
 
-const general = loadGeneral();
-console.log('General');
-for (const q of general) console.log(`  ${q.status.padEnd(11)}${q.question}`);
-printProblems(validateGeneral(general));
+for (const [title, questions] of [['General', loadGeneral()], ['\nVersus', loadVersus()]] as const) {
+  console.log(title);
+  for (const q of questions) console.log(`  ${q.status.padEnd(11)}${q.question}`);
+  printProblems(validateSingle(questions));
+}
 
 for (const { name, file } of loadCountries()) {
   console.log(`\n${file.pair}`);
