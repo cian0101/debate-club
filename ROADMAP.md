@@ -6,7 +6,7 @@ Provisional. Nothing here is a commitment.
 | --- | --- |
 | **1.0** | Fully functional anonymous debate platform (released) |
 | **1.1** | Question quality, country-specific content and matchmaking improvements (questions released) |
-| **1.3** | Daily question with country results, and debates between opposite votes (in progress) |
+| **1.3** | Daily question with country results, and debates between opposite votes (released) |
 | Later | Persistent results, statistics and leaderboards, if people come back |
 | 1.4 | Visual identity, retention and shareability |
 | 2.0 | Monetisation and advanced competitive features |

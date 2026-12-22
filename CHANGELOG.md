@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 - 2026-12-22
+
+There was no 1.2.0: the redesign planned for it is part of this release.
 
 - The daily question is now the landing page: one yes-or-no question a day, changing at midnight UTC.
 - Results for the world and by country after voting, with percentages only from 30 votes.
