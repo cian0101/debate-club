@@ -149,7 +149,7 @@ function Message({
         {state === 'failed' && (
           <p className="mt-1 text-sm font-medium">
             {error}{' '}
-            {canRetry && (
+            {canRetry && !/allowed/.test(error ?? '') && (
               <button type="button" onClick={() => onRetry(key, text)} className="font-bold underline">
                 Send again
               </button>

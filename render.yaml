@@ -1,0 +1,27 @@
+# Render setup. New > Blueprint in the Render dashboard reads this file.
+# Pushing does not deploy: a restart ends every debate and resets the day's votes, so you choose when.
+services:
+  - type: web
+    name: debate-club
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    numInstances: 1 # Everything lives in memory, so there can only be one.
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: reports
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      - key: REPORTS_FILE
+        value: /var/data/reports.jsonl
+      - key: VITE_CONTACT_EMAIL
+        sync: false # Render asks for this. It is shown publicly on the rules page.

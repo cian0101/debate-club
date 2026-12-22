@@ -31,7 +31,11 @@ export function useDebateClub() {
       dispatch({ type: 'ready', ready });
     });
     socket.on('session:replaced', () => dispatch({ type: 'replaced' }));
-    socket.on('connect_error', () => dispatch({ type: 'offline' }));
+    socket.on('connect_error', () => {
+      dispatch({ type: 'offline' });
+      // Refused by the server, which socket.io takes as final. Ask again, without hurrying.
+      if (!socket.active) retryTimer = window.setTimeout(() => socket.connect(), 10_000);
+    });
     socket.on('disconnect', (reason) => {
       dispatch({ type: 'offline' });
       // socket.io does not retry by itself when the server closed the connection.

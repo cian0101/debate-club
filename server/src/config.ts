@@ -9,6 +9,8 @@ export interface Config {
   production: boolean;
   port: number;
   trustProxyHops: number;
+  clientIpHeader: string | null;
+  allowIndexing: boolean;
   allowCountryOverride: boolean;
   sameCountryWaitMs: number;
   rematchWaitMs: number;
@@ -41,6 +43,8 @@ export function loadConfig(): Config {
     production,
     port: int('PORT', 3001),
     trustProxyHops: int('TRUST_PROXY_HOPS', 0),
+    clientIpHeader: process.env.CLIENT_IP_HEADER?.trim().toLowerCase() || null,
+    allowIndexing: process.env.ALLOW_INDEXING === 'true',
     allowCountryOverride: !production && process.env.ALLOW_COUNTRY_OVERRIDE !== 'false',
     sameCountryWaitMs: int('SAME_COUNTRY_WAIT_MS', 3_000),
     rematchWaitMs: int('REMATCH_WAIT_MS', 5_000),

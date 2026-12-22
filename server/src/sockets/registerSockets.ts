@@ -6,6 +6,8 @@ import type { DebateManager, Result } from '../debates/DebateManager.ts';
 import type { Matchmaker } from '../matchmaking/Matchmaker.ts';
 import { clientIp, countryFromIp, parseCountry } from '../sessions/country.ts';
 import type { Session, SessionStore } from '../sessions/SessionStore.ts';
+import { ConnectionLimit } from './connectionLimit.ts';
+import { messageProblem } from './messageFilter.ts';
 import { parse } from './validate.ts';
 
 export type AppServer = Server<ClientToServerEvents, ServerToClientEvents>;
@@ -24,6 +26,15 @@ const TOO_FAST = { ok: false, error: 'Too many requests. Try again in a moment.'
 const INVALID = { ok: false, error: 'That request was not valid.' } as const;
 
 export function registerSockets({ io, config, sessions, poll, matchmaker, debates }: Dependencies): void {
+  const limit = new ConnectionLimit();
+  setInterval(() => limit.sweep(), 60_000).unref();
+  io.use((socket, next) => {
+    const close = limit.open(clientIp(socket.request, config));
+    if (!close) return next(new Error('Too many connections from your network. Try again shortly.'));
+    socket.once('disconnect', close);
+    next();
+  });
+
   io.on('connection', (socket) => {
     const session = identify(socket);
     attach(session, socket);
@@ -42,7 +53,7 @@ export function registerSockets({ io, config, sessions, poll, matchmaker, debate
       return existing;
     }
     return sessions.create(
-      override ?? countryFromIp(clientIp(socket.request, config.trustProxyHops)),
+      override ?? countryFromIp(clientIp(socket.request, config)),
     );
   }
 
@@ -125,7 +136,11 @@ export function registerSockets({ io, config, sessions, poll, matchmaker, debate
     );
     socket.on(
       'message:send',
-      handle(parse.message, (p) => debates.sendMessage(session, p.debateId, p.clientId, p.text)),
+      handle(parse.message, (p) => {
+        const problem = messageProblem(p.text);
+        if (problem) return { ok: false, error: problem };
+        return debates.sendMessage(session, p.debateId, p.clientId, p.text);
+      }),
     );
     socket.on(
       'typing',

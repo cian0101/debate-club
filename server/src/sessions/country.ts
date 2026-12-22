@@ -1,4 +1,5 @@
 import type { IncomingMessage } from 'node:http';
+import { isIP } from 'node:net';
 import { lookup } from 'geoip-country';
 import { UNKNOWN_COUNTRY, type Country } from '@shared';
 
@@ -47,10 +48,17 @@ export function nameInSentence({ code, name }: Country): string {
 }
 
 /**
- * The visitor's address. X-Forwarded-For is client-controlled except for the entries our own
- * proxies append, so we count back from the right by the number of proxies we trust.
+ * The visitor's address. Behind a proxy that puts it in a header of its own, that header is the one
+ * to use. Otherwise, X-Forwarded-For is client-controlled except for the entries our own proxies
+ * append, so we count back from the right by the number of proxies we trust.
  */
-export function clientIp(req: IncomingMessage, trustProxyHops: number): string {
+export function clientIp(
+  req: IncomingMessage,
+  { clientIpHeader, trustProxyHops }: { clientIpHeader: string | null; trustProxyHops: number },
+): string {
+  const named = clientIpHeader && req.headers[clientIpHeader];
+  if (typeof named === 'string' && isIP(named)) return named;
+
   const direct = req.socket.remoteAddress ?? '';
   const header = req.headers['x-forwarded-for'];
   const forwarded = (Array.isArray(header) ? header.join(',') : (header ?? ''))

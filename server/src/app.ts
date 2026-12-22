@@ -28,6 +28,7 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
     res.setHeader('Content-Security-Policy', CSP);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
+    if (!config.allowIndexing) res.setHeader('X-Robots-Tag', 'noindex');
     next();
   });
   app.get('/api/health', (_req, res) => {
@@ -37,7 +38,9 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
   const clientDir = path.join(PROJECT_ROOT, 'client/dist');
   if (config.production) {
     if (!existsSync(clientDir)) throw new Error('No client build found. Run "npm run build" first.');
-    app.use(express.static(clientDir));
+    // File names under /assets change with their content, so they never go stale.
+    app.use('/assets', express.static(path.join(clientDir, 'assets'), { immutable: true, maxAge: '1y' }));
+    app.use(express.static(clientDir, { extensions: ['html'] }));
   }
 
   const httpServer = createServer(app);

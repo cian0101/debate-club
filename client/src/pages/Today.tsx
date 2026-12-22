@@ -144,6 +144,12 @@ function Voted({
         >
           Argue with someone who said {myVote === 'yes' ? 'No' : 'Yes'}
         </Button>
+        <p className="-mt-3 text-sm text-muted lg:-mt-5">
+          Debates are for over-18s only. No slurs, threats or links.{' '}
+          <a href="/rules" target="_blank" className="font-bold text-black underline underline-offset-4">
+            Rules and privacy
+          </a>
+        </p>
         <div className="flex items-center gap-3">
           <FlagPair identity={identity} className="w-14 text-2xl" />
           <p className="min-w-0 flex-1 text-sm leading-snug">
