@@ -56,7 +56,7 @@ export function Composer({ connected, onSend, onTyping }: Props) {
         e.preventDefault();
         submit();
       }}
-      className="mx-auto flex w-full max-w-3xl items-end gap-2 px-3 py-3 sm:px-6"
+      className="flex w-full items-end gap-2 p-3 lg:px-6 lg:py-4"
     >
       <div className="relative flex-1">
         <textarea
@@ -73,7 +73,7 @@ export function Composer({ connected, onSend, onTyping }: Props) {
             e.preventDefault();
             submit();
           }}
-          className="block field-sizing-content max-h-32 min-h-11 w-full resize-none rounded-md border border-ink/30 bg-white px-3 py-2.5 text-base leading-snug placeholder:text-muted"
+          className="block field-sizing-content max-h-32 min-h-11 w-full resize-none rounded-sm border-2 border-black bg-white px-3 py-2.5 text-base leading-snug placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-0"
         />
         {remaining < SHOW_COUNT_BELOW && (
           <span className="absolute right-2 bottom-1 text-xs text-muted">{remaining}</span>

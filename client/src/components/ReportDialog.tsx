@@ -34,7 +34,7 @@ export function ReportDialog({ debateOver, onReport, onBlock, onClose }: Props) 
       onCancel={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-labelledby="report-title"
-      className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-lg p-0 backdrop:bg-ink/60"
+      className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-sm p-0 backdrop:bg-black/70"
     >
       <form
         className="flex flex-col gap-4 p-5"
@@ -43,7 +43,7 @@ export function ReportDialog({ debateOver, onReport, onBlock, onClose }: Props) 
           if (reason) onReport(reason);
         }}
       >
-        <h2 id="report-title" className="wide text-xl font-bold">
+        <h2 id="report-title" className="headline text-4xl">
           Report or block
         </h2>
         <p className="text-sm text-muted">
@@ -60,14 +60,14 @@ export function ReportDialog({ debateOver, onReport, onBlock, onClose }: Props) 
                 value={value}
                 checked={reason === value}
                 onChange={() => setReason(value as ReportReason)}
-                className="size-4 accent-ink"
+                className="size-4 accent-black"
               />
               {label}
             </label>
           ))}
         </fieldset>
         <div className="flex flex-col gap-2">
-          <Button look="danger" type="submit" disabled={!reason}>
+          <Button look="primary" type="submit" disabled={!reason}>
             Report{andLeave}
           </Button>
           <Button onClick={onBlock}>Block{andLeave}</Button>
