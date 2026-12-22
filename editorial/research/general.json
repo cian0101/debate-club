@@ -635,8 +635,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "no-kids",
@@ -651,8 +658,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "billionaires",
@@ -667,8 +681,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "parents-at-30",
@@ -683,8 +704,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "tipping",
@@ -699,8 +727,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "meat",
@@ -715,8 +750,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "healthcare",
@@ -731,8 +773,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "tax-rich",
@@ -747,8 +796,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "university",
@@ -763,8 +819,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "four-day-week",
@@ -779,8 +842,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "forced-voting",
@@ -795,8 +865,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "free-speech",
@@ -811,8 +888,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "vote-at-16",
@@ -827,8 +911,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "Agreed with the recommendation to drop the weakest three."
+      }
+    ]
   },
   {
     "id": "guns",
@@ -843,8 +934,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "open-borders",
@@ -859,8 +957,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "reparations",
@@ -875,8 +980,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "statues",
@@ -891,8 +1003,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "better-past",
@@ -907,8 +1026,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "Agreed with the recommendation to drop the weakest three."
+      }
+    ]
   },
   {
     "id": "social-media-kids",
@@ -923,8 +1049,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "ai-jobs",
@@ -939,8 +1072,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "cannabis",
@@ -955,8 +1095,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "marriage",
@@ -971,8 +1118,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "generations",
@@ -987,8 +1141,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "patriotism",
@@ -1003,8 +1164,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "royals",
@@ -1019,8 +1187,15 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Approved for the daily question."
+      }
+    ]
   },
   {
     "id": "footballers",
@@ -1035,7 +1210,14 @@
       "fresh": true,
       "note": ""
     },
-    "status": "in_review",
-    "reviews": []
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "Agreed with the recommendation to drop the weakest three."
+      }
+    ]
   }
 ]

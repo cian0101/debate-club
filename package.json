@@ -18,7 +18,8 @@
     "typecheck": "tsc -p client && tsc -p server",
     "test": "vitest run",
     "test:watch": "vitest",
-    "editorial": "tsx editorial/report.ts"
+    "editorial": "tsx editorial/report.ts",
+    "editorial:publish": "tsx --tsconfig server/tsconfig.json editorial/publish.ts"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
