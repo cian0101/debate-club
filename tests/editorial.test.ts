@@ -8,6 +8,12 @@ const bankTopicIds = new Set(TOPICS.map((t) => t.id));
 const research = loadCountries();
 
 describe('editorial research', () => {
+  it('approved general questions, and only those, are in the bank', () => {
+    const inBank = TOPICS.filter((t) => t.id.startsWith('general-')).map((t) => [t.id, t.generic]);
+    const approved = loadGeneral().filter((q) => q.status === 'approved');
+    expect(inBank).toEqual(approved.map((q) => [`general-${q.id}`, q.question]));
+  });
+
   it('general questions are valid', () => {
     expect(validateGeneral(loadGeneral())).toEqual([]);
   });

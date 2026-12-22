@@ -814,5 +814,131 @@
       "FR": "Is retiring in your early sixties a right, or a bill for the young?",
       "AU": "Did older Australians get rich just by buying a house at the right time?"
     }
+  },
+  {
+    "id": "general-abortion",
+    "category": "Social issues",
+    "subject": "Abortion",
+    "generic": "Should abortion be legal?"
+  },
+  {
+    "id": "general-god",
+    "category": "Culture",
+    "subject": "Religion",
+    "generic": "Does God exist?"
+  },
+  {
+    "id": "general-religion-world",
+    "category": "Culture",
+    "subject": "Religion's effect on the world",
+    "generic": "Is the world better off without religion?"
+  },
+  {
+    "id": "general-men-women-easier",
+    "category": "Social issues",
+    "subject": "Men and women",
+    "generic": "Who has it easier: men or women?"
+  },
+  {
+    "id": "general-fight-for-country",
+    "category": "National pride",
+    "subject": "Fighting for your country",
+    "generic": "Would you fight for your country?"
+  },
+  {
+    "id": "general-military-service",
+    "category": "Politics",
+    "subject": "Compulsory military service",
+    "generic": "Should everyone do military service?"
+  },
+  {
+    "id": "general-prison",
+    "category": "Social issues",
+    "subject": "Prison",
+    "generic": "Is prison for punishment or rehabilitation?"
+  },
+  {
+    "id": "general-smacking",
+    "category": "Social issues",
+    "subject": "Smacking children",
+    "generic": "Is it ever OK to smack a child?"
+  },
+  {
+    "id": "general-stay-for-kids",
+    "category": "Social issues",
+    "subject": "Staying together for the kids",
+    "generic": "Should unhappy parents stay together for the kids?"
+  },
+  {
+    "id": "general-cheating",
+    "category": "Lifestyle",
+    "subject": "Cheating on a partner",
+    "generic": "Would you forgive a cheater?"
+  },
+  {
+    "id": "general-friends",
+    "category": "Lifestyle",
+    "subject": "Men and women as friends",
+    "generic": "Can men and women be just friends?"
+  },
+  {
+    "id": "general-first-date",
+    "category": "Lifestyle",
+    "subject": "Paying on a first date",
+    "generic": "Should the man pay on a first date?"
+  },
+  {
+    "id": "general-partner-phone",
+    "category": "Lifestyle",
+    "subject": "Privacy in relationships",
+    "generic": "Is it OK to check your partner's phone?"
+  },
+  {
+    "id": "general-looks",
+    "category": "Lifestyle",
+    "subject": "Looks versus personality",
+    "generic": "Do looks matter more than personality?"
+  },
+  {
+    "id": "general-opposite-politics",
+    "category": "Politics",
+    "subject": "Dating across politics",
+    "generic": "Could you date someone with opposite politics?"
+  },
+  {
+    "id": "general-money-happiness",
+    "category": "Economics",
+    "subject": "Money and happiness",
+    "generic": "Does money buy happiness?"
+  },
+  {
+    "id": "general-beggars",
+    "category": "Economics",
+    "subject": "Giving to beggars",
+    "generic": "Should you give money to beggars?"
+  },
+  {
+    "id": "general-luck-work",
+    "category": "Economics",
+    "subject": "Luck versus hard work",
+    "generic": "Is success mostly luck or hard work?"
+  },
+  {
+    "id": "general-zoos",
+    "category": "Culture",
+    "subject": "Zoos",
+    "generic": "Are zoos cruel?"
+  },
+  {
+    "id": "general-cancel-culture",
+    "category": "Social issues",
+    "subject": "Cancel culture",
+    "generic": "Has cancel culture gone too far?"
+  },
+  {
+    "id": "general-revenge",
+    "category": "Social issues",
+    "subject": "Revenge",
+    "generic": "Is revenge ever justified?"
   }
 ]
