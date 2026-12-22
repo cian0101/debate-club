@@ -5,7 +5,7 @@ Provisional. Nothing here is a commitment.
 | Version | Objective |
 | --- | --- |
 | **1.0** | Fully functional anonymous debate platform (released) |
-| 1.1 | Question quality, country-specific content and matchmaking improvements |
+| **1.1** | Question quality, country-specific content and matchmaking improvements (questions released) |
 | 1.2 | Personal statistics and resignation records |
 | 1.3 | National statistics and leaderboards |
 | 1.4 | Visual identity, retention and shareability |

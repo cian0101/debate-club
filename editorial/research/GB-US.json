@@ -1,0 +1,137 @@
+{
+  "pair": "GB-US",
+  "issues": [
+    {
+      "id": "ww2-credit",
+      "category": "History",
+      "subject": "America and World War Two",
+      "disagreement": "Who deserves the credit for beating Nazi Germany? Each country is likelier than any other to say it was itself.",
+      "whyItMatters": {
+        "GB": "Standing alone in 1940 is central to how Britain sees itself.",
+        "US": "Saving Europe is central to how America sees its place in the world."
+      },
+      "perspectives": {
+        "GB": {
+          "argument": "Britain fought on from 1939 while America stayed out until it was attacked.",
+          "dissent": "20% of Britons say America did the most."
+        },
+        "US": {
+          "argument": "Britain could hold out but not win. American supplies and troops made victory possible.",
+          "dissent": "6% of Americans credit Britain most and 13% the Soviet Union."
+        }
+      },
+      "tension": "Britain's proudest moment depended on American supplies. America's proudest moment began more than two years after the war did.",
+      "relevanceToday": "Comes up at every anniversary, and whenever the two countries argue about defence.",
+      "claims": [
+        {
+          "id": "credit",
+          "text": "39% of Britons say the UK contributed most to defeating Germany and 20% the US. 59% of Americans say the US (YouGov, published 4 June 2024).",
+          "status": "settled",
+          "sources": [
+            "yg-dday"
+          ]
+        },
+        {
+          "id": "alone",
+          "text": "By summer 1940 Britain was fighting Germany virtually alone.",
+          "status": "settled",
+          "sources": [
+            "history"
+          ]
+        },
+        {
+          "id": "lend-lease",
+          "text": "Lend-Lease, passed in March 1941, let Britain keep fighting while the US was officially neutral.",
+          "status": "settled",
+          "sources": [
+            "history"
+          ]
+        },
+        {
+          "id": "us-entry",
+          "text": "The US entered the war late in 1941.",
+          "status": "settled",
+          "sources": [
+            "history"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "yg-dday",
+          "publisher": "YouGov",
+          "title": "Did the US, Soviet Union, or United Kingdom make the greatest contribution?",
+          "url": "https://yougov.com/en-gb/articles/49613-d-day-anniversary-britons-disagree-with-other-countries-on-who-did-the-most-to-defeat-the-nazis",
+          "origin": "GB",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "history",
+          "publisher": "History.com",
+          "title": "Lend-Lease Act",
+          "url": "https://www.history.com/articles/lend-lease-act-1",
+          "origin": "US",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "cfr",
+          "publisher": "Council on Foreign Relations",
+          "title": "Lend-Lease Act",
+          "url": "https://www.cfr.org/ten-best-ten-worst-us-foreign-policy-decisions/lend-lease-act/",
+          "origin": "US",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "sensitivity": "About credit, not casualties. Leaves out the Soviet role, which players may well raise.",
+      "prompts": [
+        {
+          "id": "A",
+          "text": {
+            "GB": "Would Britain have lost World War Two without America?",
+            "US": "Did America turn up late to World War Two?"
+          },
+          "claims": [
+            "lend-lease",
+            "us-entry"
+          ]
+        },
+        {
+          "id": "B",
+          "text": {
+            "GB": "Did America win World War Two?",
+            "US": "Did Britain do more than America to beat Hitler?"
+          },
+          "claims": [
+            "credit"
+          ]
+        }
+      ],
+      "tests": {
+        "instant": true,
+        "familiar": true,
+        "splits": true,
+        "fair": true,
+        "fresh": true,
+        "note": "Polling shows each side crediting itself."
+      },
+      "status": "approved",
+      "rejection": null,
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "reviewer": "Cian",
+          "decision": "approve",
+          "prompt": "A",
+          "reasons": "Picked from the shortlist, to be added once researched."
+        }
+      ],
+      "volatility": "settled",
+      "lastVerified": "2026-12-22",
+      "verifyBy": "2028-12-22",
+      "methodologyVersion": "0.4"
+    }
+  ]
+}

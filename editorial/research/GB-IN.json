@@ -1,0 +1,133 @@
+{
+  "pair": "GB-IN",
+  "issues": [
+    {
+      "id": "empire-debt",
+      "category": "History",
+      "subject": "Britain, India and the empire",
+      "disagreement": "Does Britain owe India for colonial rule, in money or at least an apology?",
+      "whyItMatters": {
+        "GB": "How to remember the empire divides the country.",
+        "IN": "Colonial rule is remembered as plunder, and many want Britain to own up to it."
+      },
+      "perspectives": {
+        "GB": {
+          "argument": "Nobody alive today did it, and nobody alive today should pay for it.",
+          "dissent": "21% support reparations over slavery, rising to 54% of those ashamed of the empire."
+        },
+        "IN": {
+          "argument": "Britain grew rich by draining India, and has never even said sorry.",
+          "dissent": "Shashi Tharoor, the best-known campaigner, says no credible sum could be paid. He wants atonement, not money."
+        }
+      },
+      "tension": "Britain considered an apology for slavery in 2026 and left out colonial rule.",
+      "relevanceToday": "In November 2026 Tharoor called that omission inexcusable, and it was widely reported in India.",
+      "claims": [
+        {
+          "id": "uk-reparations",
+          "text": "65% of adults in Great Britain oppose paying reparations over slavery and 21% support it (YouGov, 2-3 November 2026). The poll did not ask about India.",
+          "status": "settled",
+          "sources": [
+            "yg-slavery"
+          ]
+        },
+        {
+          "id": "no-sorry",
+          "text": "Tharoor says Britain has never said sorry for the colonial era.",
+          "status": "settled",
+          "sources": [
+            "outlook"
+          ]
+        },
+        {
+          "id": "pride",
+          "text": "33% of Britons say the empire is more something to be proud of, 21% ashamed (2025).",
+          "status": "settled",
+          "sources": [
+            "yg-empire"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "yg-slavery",
+          "publisher": "YouGov",
+          "title": "Britons support slavery apology but oppose reparations",
+          "url": "https://yougov.com/en-gb/articles/55891-britons-support-slavery-apology-but-oppose-reparations",
+          "origin": "GB",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "yg-empire",
+          "publisher": "YouGov",
+          "title": "British attitudes to the British Empire",
+          "url": "https://yougov.com/en-gb/articles/51483-british-attitudes-to-the-british-empire",
+          "origin": "GB",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "outlook",
+          "publisher": "Outlook India",
+          "title": "Omission of colonialism inexplicable: Tharoor",
+          "url": "https://www.outlookindia.com/national/omission-of-colonialism-inexplicable-tharoor-on-uk-pm-s-open-to-apologising-for-slavery-remark",
+          "origin": "IN",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "tribune",
+          "publisher": "The Tribune",
+          "title": "Tharoor demands reparation payments from UK for colonial rule",
+          "url": "https://www.tribuneindia.com/news/archive/nation/tharoor-demands-reparation-payments-from-uk-for-colonial-rule-109943",
+          "origin": "IN",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "sensitivity": "Famine and massacre are part of this history. Keep them out of the wording.",
+      "prompts": [
+        {
+          "id": "A",
+          "text": {
+            "GB": "Should Britain pay India for the empire?",
+            "IN": "Should India get over the empire?"
+          },
+          "claims": []
+        },
+        {
+          "id": "B",
+          "text": {
+            "GB": "Should Britain say sorry for ruling India?",
+            "IN": "Did British rule do India any good?"
+          },
+          "claims": []
+        }
+      ],
+      "tests": {
+        "instant": true,
+        "familiar": true,
+        "splits": true,
+        "fair": true,
+        "fresh": true,
+        "note": "No poll of Indian opinion was found; familiarity there is judged from national coverage."
+      },
+      "status": "approved",
+      "rejection": null,
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "reviewer": "Cian",
+          "decision": "approve",
+          "prompt": "A",
+          "reasons": "Picked from the shortlist, to be added once researched."
+        }
+      ],
+      "volatility": "slow",
+      "lastVerified": "2026-12-22",
+      "verifyBy": "2027-12-22",
+      "methodologyVersion": "0.4"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import {
 import { createApp } from '../server/src/app.ts';
 import type { Config } from '../server/src/config.ts';
 import type { Report } from '../server/src/debates/reports.ts';
-import { TOPICS } from '../server/src/questions/QuestionEngine.ts';
+import { questionFor, TOPICS } from '../server/src/questions/QuestionEngine.ts';
 
 const config: Config = {
   production: false,
@@ -143,9 +143,8 @@ describe('matchmaking', () => {
     expect([startB.you.code, startB.opponent.code]).toEqual(['US', 'GB']);
     expect(startA.question.subject).toBe(startB.question.subject);
     const topic = TOPICS.find((t) => t.subject === startA.question.subject)!;
-    const wordings = (code: string) => [topic.generic, topic.countries?.[code], topic.pairs?.['GB-US']?.[code]];
-    expect(wordings('GB')).toContain(startA.question.text);
-    expect(wordings('US')).toContain(startB.question.text);
+    expect(startA.question).toEqual(questionFor(topic, startA.you, startA.opponent));
+    expect(startB.question).toEqual(questionFor(topic, startB.you, startB.opponent));
   });
 
   it('matches the same country once the waiting period has passed', async () => {

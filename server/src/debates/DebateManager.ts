@@ -355,7 +355,7 @@ export class DebateManager {
       opponent: opponent.session.country,
       opponentConnected: opponent.connected,
       round: debate.round,
-      question: questionFor(debate.topic, reader.country.code, opponent.session.country.code),
+      question: questionFor(debate.topic, reader.country, opponent.session.country),
       topicRequest: by === null ? null : by === reader.id ? 'you' : 'opponent',
     };
   }

@@ -1,0 +1,116 @@
+{
+  "pair": "CA-US",
+  "issues": [
+    {
+      "id": "51st-state",
+      "category": "Politics",
+      "subject": "Canada and America",
+      "disagreement": "Would Canada be better off as part of the United States?",
+      "whyItMatters": {
+        "CA": "It is a question of national survival and pride.",
+        "US": "It started as a presidential taunt, and touches on whether America is still a country others want to join."
+      },
+      "perspectives": {
+        "CA": {
+          "argument": "Canada is a separate country with a better society, and nobody asked.",
+          "dissent": "10% told a January 2025 poll they would support joining."
+        },
+        "US": {
+          "argument": "Canadians already rely on America's economy and army. They would be richer.",
+          "dissent": "Only a small minority of Americans want it to happen."
+        }
+      },
+      "tension": "America offers to absorb a country that defines itself by not being American.",
+      "relevanceToday": "Still being raised by President Trump in 2026.",
+      "claims": [
+        {
+          "id": "ca-oppose",
+          "text": "90% of Canadians opposed joining the US and 10% supported it (Angus Reid, January 2025).",
+          "status": "settled",
+          "sources": [
+            "cbc"
+          ]
+        },
+        {
+          "id": "us-2025",
+          "text": "About a quarter of Americans were in favour and 49% were not (Angus Reid, January 2025).",
+          "status": "settled",
+          "sources": [
+            "cbc"
+          ]
+        },
+        {
+          "id": "us-2026",
+          "text": "By June 2026 only 7% of Americans wanted Canada to become a state.",
+          "status": "settled",
+          "sources": [
+            "biv"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cbc",
+          "publisher": "CBC News",
+          "title": "Report on Angus Reid and Abacus polls about Canada joining the US",
+          "url": "https://www.cbc.ca/1.7434317",
+          "origin": "CA",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "biv",
+          "publisher": "Business in Vancouver",
+          "title": "Most Americans oppose making Canada the 51st state",
+          "url": "https://www.biv.com/news/commentary/mario-canseco-a-vast-majority-of-americans-oppose-making-canada-a-us-state-poll-finds-12413967",
+          "origin": "CA",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "yahoo",
+          "publisher": "Yahoo News",
+          "title": "How Canadians are reacting to Trump's 51st state posts",
+          "url": "https://www.yahoo.com/news/canadians-reacting-trump-51st-state-040000053.html",
+          "origin": "US",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "sensitivity": null,
+      "prompts": [
+        {
+          "id": "A",
+          "text": {
+            "CA": "Would Canadians be better off as Americans?",
+            "US": "Are Canadians better off than Americans?"
+          },
+          "claims": []
+        },
+        {
+          "id": "B",
+          "text": {
+            "CA": "Could Canada survive without America?",
+            "US": "Could America cope without Canada?"
+          },
+          "claims": []
+        }
+      ],
+      "tests": {
+        "instant": true,
+        "familiar": true,
+        "splits": true,
+        "fair": true,
+        "fresh": true,
+        "note": "The first wording, 'Should Canada become the 51st state?', was dropped: large majorities on both sides say no, so there is nothing to argue about. These ask who is better off instead."
+      },
+      "status": "in_review",
+      "rejection": null,
+      "reviews": [],
+      "volatility": "live",
+      "lastVerified": "2026-12-22",
+      "verifyBy": "2027-03-22",
+      "methodologyVersion": "0.4"
+    }
+  ]
+}

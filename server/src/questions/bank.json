@@ -1,818 +1,202 @@
 [
   {
-    "id": "culture-tipping",
+    "id": "general-abortion",
+    "category": "Social issues",
+    "subject": "Abortion",
+    "generic": "Should abortion be legal?"
+  },
+  {
+    "id": "general-god",
     "category": "Culture",
-    "subject": "Tipping",
-    "generic": "Is tipping a kindness, or just a way for bosses to underpay staff?",
-    "countries": {
-      "US": "Tipping rewards great service. Why would anyone want to get rid of it?",
-      "JP": "Good service should be standard. Why should anyone pay extra for it?",
-      "FR": "Service is already in the bill. Why should anyone feel guilty for not tipping?",
-      "AU": "If staff are paid properly, isn't tipping just showing off?"
-    },
-    "pairs": {
-      "GB-US": {
-        "GB": "Why should a British tourist pay an American waiter's wages?",
-        "US": "Why do British tourists think 10% is a decent tip?"
-      }
-    }
+    "subject": "Religion",
+    "generic": "Does God exist?"
   },
   {
-    "id": "culture-politeness",
+    "id": "general-religion-world",
     "category": "Culture",
-    "subject": "Politeness versus honesty",
-    "generic": "Would you rather be lied to politely or told the truth rudely?",
-    "countries": {
-      "GB": "Isn't British politeness just a nicer way of never saying what you mean?",
-      "NL": "Is Dutch directness honesty, or just an excuse to be rude?",
-      "DE": "Is German bluntness refreshing, or does it just hurt people for no reason?",
-      "JP": "Is keeping the peace worth it if nobody says what they really think?",
-      "CA": "Are Canadians actually nice, or just afraid of an argument?"
-    }
+    "subject": "Religion's effect on the world",
+    "generic": "Is the world better off without religion?"
   },
   {
-    "id": "culture-english",
+    "id": "general-men-women-easier",
+    "category": "Social issues",
+    "subject": "Men and women",
+    "generic": "Who has it easier: men or women?"
+  },
+  {
+    "id": "general-fight-for-country",
+    "category": "National pride",
+    "subject": "Fighting for your country",
+    "generic": "Would you fight for your country?"
+  },
+  {
+    "id": "general-military-service",
+    "category": "Politics",
+    "subject": "Compulsory military service",
+    "generic": "Should everyone do military service?"
+  },
+  {
+    "id": "general-prison",
+    "category": "Social issues",
+    "subject": "Prison",
+    "generic": "Is prison for punishment or rehabilitation?"
+  },
+  {
+    "id": "general-smacking",
+    "category": "Social issues",
+    "subject": "Smacking children",
+    "generic": "Is it ever OK to smack a child?"
+  },
+  {
+    "id": "general-stay-for-kids",
+    "category": "Social issues",
+    "subject": "Staying together for the kids",
+    "generic": "Should unhappy parents stay together for the kids?"
+  },
+  {
+    "id": "general-cheating",
+    "category": "Lifestyle",
+    "subject": "Cheating on a partner",
+    "generic": "Would you forgive a cheater?"
+  },
+  {
+    "id": "general-friends",
+    "category": "Lifestyle",
+    "subject": "Men and women as friends",
+    "generic": "Can men and women be just friends?"
+  },
+  {
+    "id": "general-first-date",
+    "category": "Lifestyle",
+    "subject": "Paying on a first date",
+    "generic": "Should the man pay on a first date?"
+  },
+  {
+    "id": "general-partner-phone",
+    "category": "Lifestyle",
+    "subject": "Privacy in relationships",
+    "generic": "Is it OK to check your partner's phone?"
+  },
+  {
+    "id": "general-looks",
+    "category": "Lifestyle",
+    "subject": "Looks versus personality",
+    "generic": "Do looks matter more than personality?"
+  },
+  {
+    "id": "general-opposite-politics",
+    "category": "Politics",
+    "subject": "Dating across politics",
+    "generic": "Could you date someone with opposite politics?"
+  },
+  {
+    "id": "general-money-happiness",
+    "category": "Economics",
+    "subject": "Money and happiness",
+    "generic": "Does money buy happiness?"
+  },
+  {
+    "id": "general-beggars",
+    "category": "Economics",
+    "subject": "Giving to beggars",
+    "generic": "Should you give money to beggars?"
+  },
+  {
+    "id": "general-luck-work",
+    "category": "Economics",
+    "subject": "Luck versus hard work",
+    "generic": "Is success mostly luck or hard work?"
+  },
+  {
+    "id": "general-zoos",
     "category": "Culture",
-    "subject": "English as the world's language",
-    "generic": "Should the whole world have to speak English?",
-    "countries": {
-      "GB": "The world speaks English anyway. Why should Brits bother learning another language?",
-      "US": "Why should Americans learn a second language when everyone else learns English?",
-      "FR": "Is protecting the French language from English worth the effort, or already a lost cause?",
-      "IN": "Is English an advantage India should embrace, or a habit it should drop?",
-      "CN": "Why should English be the global language when so many people speak Chinese?"
-    }
+    "subject": "Zoos",
+    "generic": "Are zoos cruel?"
   },
   {
-    "id": "culture-remakes",
-    "category": "Culture",
-    "subject": "Hollywood's dominance",
-    "generic": "Has Hollywood made the world's films better or more boring?",
-    "countries": {
-      "US": "Everyone complains about Hollywood, so why does everyone keep watching it?",
-      "KR": "Has Korean film and TV already overtaken Hollywood?",
-      "IN": "Is Indian cinema better entertainment than anything Hollywood makes?",
-      "FR": "Does anyone really enjoy French art films more than a Hollywood blockbuster?",
-      "GB": "Would British film and TV be anything without American money?"
-    }
+    "id": "general-cancel-culture",
+    "category": "Social issues",
+    "subject": "Cancel culture",
+    "generic": "Has cancel culture gone too far?"
   },
   {
-    "id": "culture-punctuality",
-    "category": "Culture",
-    "subject": "Being on time",
-    "generic": "Is turning up 20 minutes late rude, or are punctual people just uptight?",
-    "countries": {
-      "DE": "Is five minutes late really late, or do Germans need to relax?",
-      "BR": "Is being late to a party good manners, or just being late?",
-      "ES": "Is a relaxed attitude to time the secret to a better life, or just bad planning?",
-      "JP": "Is apologising for a train that's a minute late admirable or absurd?",
-      "CH": "Has Swiss punctuality made life better, or just more stressful?"
-    }
+    "id": "general-revenge",
+    "category": "Social issues",
+    "subject": "Revenge",
+    "generic": "Is revenge ever justified?"
   },
   {
-    "id": "food-pineapple-pizza",
-    "category": "Food",
-    "subject": "Changing traditional recipes",
-    "generic": "Does anyone have the right to say a pizza topping is wrong?",
-    "countries": {
-      "IT": "Why should Italians get to decide what the rest of the world puts on pizza?",
-      "US": "Did America improve pizza, or ruin it?",
-      "CA": "Hawaiian pizza was invented in Canada. Proud or ashamed?",
-      "JP": "If mayonnaise and corn on pizza taste good, does tradition matter?"
-    },
-    "pairs": {
-      "IT-US": {
-        "IT": "Why do Americans insist on calling that thing a pizza?",
-        "US": "Why can't Italians admit that American pizza is better?"
-      }
-    }
-  },
-  {
-    "id": "food-best-cuisine",
-    "category": "Food",
-    "subject": "The best cuisine in the world",
-    "generic": "Which country has the best food in the world, and why is it yours?",
-    "countries": {
-      "GB": "Everyone mocks British food. Why are they wrong?",
-      "FR": "Is French cuisine still the best in the world, or living off its reputation?",
-      "IT": "Is Italian food the best in the world, or just the easiest to like?",
-      "MX": "Why does Mexican food beat anything Europe has come up with?",
-      "IN": "Does any cuisine on earth come close to Indian food?",
-      "US": "Does America have its own cuisine, or just bigger portions of everyone else's?"
-    },
-    "pairs": {
-      "FR-IT": {
-        "FR": "Isn't Italian food just simple home cooking next to French cuisine?",
-        "IT": "Isn't French food just butter hiding a lack of good ingredients?"
-      },
-      "FR-GB": {
-        "FR": "Has Britain ever given the world a single dish worth eating?",
-        "GB": "Is French food really that good, or do they just say it with more confidence?"
-      }
-    }
-  },
-  {
-    "id": "food-meat",
-    "category": "Food",
-    "subject": "Eating meat",
-    "generic": "Will people look back on eating meat as barbaric?",
-    "countries": {
-      "AR": "Could Argentina ever give up beef, and should it have to?",
-      "AU": "Is a barbecue without meat still a barbecue?",
-      "IN": "So many Indians live well without meat. What's everyone else's excuse?",
-      "US": "Is eating less meat common sense, or an attack on the American way of life?",
-      "BR": "Is a steak worth it if it costs a piece of the rainforest?"
-    }
-  },
-  {
-    "id": "food-tea-coffee",
-    "category": "Food",
-    "subject": "Tea versus coffee",
-    "generic": "Tea or coffee: which one do sensible people drink?",
-    "countries": {
-      "GB": "Is a cup of tea really the answer to everything, or is it just hot leaf water?",
-      "IT": "Is ordering a cappuccino after lunch really a crime?",
-      "US": "Is a giant iced coffee still coffee, or is it dessert?",
-      "TR": "Tea or Turkish coffee: which one really runs the country?",
-      "AU": "Does Australia really make the best coffee in the world?",
-      "CN": "China gave the world tea. Has anyone else ever made it properly?"
-    },
-    "pairs": {
-      "GB-US": {
-        "GB": "Can you trust people who make tea in a microwave?",
-        "US": "Why do the British act like boiling water is a skill?"
-      }
-    }
-  },
-  {
-    "id": "food-delivery",
-    "category": "Food",
-    "subject": "Home cooking versus takeaway",
-    "generic": "Is an adult who can't cook a failure, or just good at delegating?",
-    "countries": {
-      "US": "With food this easy to order, why would anyone waste an hour cooking?",
-      "FR": "Is a proper sit-down meal every day a joy or a waste of time?",
-      "SG": "Hawker food is cheap and brilliant. Why would anyone cook at home?",
-      "GB": "Is a ready meal a perfectly good dinner, or a cry for help?"
-    }
-  },
-  {
-    "id": "sport-football-name",
-    "category": "Sport",
-    "subject": "Football or soccer",
-    "generic": "Is it football or soccer, and does anyone who says the other one deserve respect?",
-    "countries": {
-      "US": "Why should Americans change the word \"soccer\" for everyone else?",
-      "GB": "The British invented the word \"soccer\". Why complain when others use it?",
-      "AU": "With several sports called football, which one actually deserves the name?",
-      "BR": "Can a country that calls it \"soccer\" ever truly understand the game?"
-    },
-    "pairs": {
-      "GB-US": {
-        "GB": "Why do Americans call it football when they barely use their feet?",
-        "US": "Why is the world so upset about a word the British came up with?"
-      }
-    }
-  },
-  {
-    "id": "sport-best-footballing-nation",
-    "category": "Sport",
-    "subject": "The greatest football nation",
-    "generic": "Which country is the greatest football nation of all time?",
-    "countries": {
-      "BR": "Is Brazil still the home of football, or living on old glory?",
-      "AR": "Is Argentina the greatest football nation, or did it just have the greatest players?",
-      "GB": "How long can you claim to be the home of football without winning much?",
-      "DE": "Is winning without flair still greatness?",
-      "IT": "Is defending well the highest form of football, or the dullest?",
-      "ES": "Was Spain's passing game genius, or a cure for insomnia?",
-      "FR": "Is France the strongest football nation of the modern era?"
-    },
-    "pairs": {
-      "AR-BR": {
-        "AR": "Why does Brazil still think it's better at football than Argentina?",
-        "BR": "Has Argentina ever really been in Brazil's league?"
-      }
-    }
-  },
-  {
-    "id": "sport-olympics",
-    "category": "Sport",
-    "subject": "Is hosting the Olympics worth it?",
-    "generic": "Is hosting the Olympics an honour, or a very expensive mistake?",
-    "countries": {
-      "GB": "Was London 2012 worth every penny, or a party the country is still paying for?",
-      "FR": "Did the Paris Games make France proud, or just make Paris more expensive?",
-      "JP": "Was Tokyo right to hold an Olympics without crowds?",
-      "GR": "Should the Olympics go home to Greece for good?",
-      "BR": "Did Rio get anything lasting out of its Olympics?",
-      "US": "Does Los Angeles really need another Olympics?"
-    }
-  },
-  {
-    "id": "sport-pay",
-    "category": "Sport",
-    "subject": "Athletes' pay",
-    "generic": "Does any athlete deserve to earn more than a surgeon?",
-    "countries": {
-      "US": "Is a nine-figure sports contract fair reward, or proof that priorities are broken?",
-      "GB": "Should a Premier League player earn more in a week than a nurse earns in years?",
-      "SA": "Is spending fortunes on star players building a sport, or buying one?",
-      "IN": "Has big money made cricket better, or ruined it?"
-    }
-  },
-  {
-    "id": "sport-boring",
-    "category": "Sport",
-    "subject": "The most boring sport",
-    "generic": "Which popular sport is actually unbearable to watch?",
-    "countries": {
-      "US": "Is baseball a beautiful tradition, or three hours of standing around?",
-      "GB": "Can a sport that lasts five days and ends in a draw really be called exciting?",
-      "IN": "Why does half the world not understand that cricket is the best sport there is?",
-      "CA": "Is ice hockey the best sport on earth, or just the coldest?",
-      "FR": "Is the Tour de France great sport, or just nice scenery with bikes in it?"
-    }
-  },
-  {
-    "id": "pride-best-country",
-    "category": "National pride",
-    "subject": "The best country to live in",
-    "generic": "Why is your country a better place to live than your opponent's?",
-    "countries": {
-      "US": "Is America still the best country in the world, or just the loudest about it?",
-      "GB": "The British complain about Britain constantly. So why is it still a great place to live?",
-      "CA": "Is Canada really better than everywhere else, or just quieter about its problems?",
-      "AU": "Is Australia the luckiest country on earth, or just the furthest from everyone's problems?",
-      "DK": "Are Danes genuinely happier than everyone else, or just good at surveys?"
-    },
-    "pairs": {
-      "CA-US": {
-        "CA": "Why would anyone choose to live in the US when Canada is next door?",
-        "US": "If Canada is so great, why do so many Canadians move to the US?"
-      },
-      "AU-NZ": {
-        "AU": "Why does New Zealand act like the better one when so many Kiwis move to Australia?",
-        "NZ": "Isn't Australia just a hotter, more dangerous New Zealand?"
-      }
-    }
-  },
-  {
-    "id": "pride-patriotism",
-    "category": "National pride",
-    "subject": "Patriotism",
-    "generic": "Is being proud of the country you were born in noble, or a bit silly?",
-    "countries": {
-      "US": "Is flying a flag outside your house patriotic, or a bit much?",
-      "DE": "Should Germans feel freer to be proud of their country?",
-      "GB": "Why are the British so embarrassed about being patriotic?",
-      "FR": "Can you love France and still spend your life complaining about it?",
-      "IN": "Is national pride India's greatest strength, or does it get in the way?"
-    }
-  },
-  {
-    "id": "pride-stereotypes",
-    "category": "National pride",
-    "subject": "National stereotypes",
-    "generic": "Which stereotype about your country is completely true?",
-    "countries": {
-      "GB": "Tea, queues and moaning about the weather: unfair stereotype or accurate summary?",
-      "US": "Are Americans really as loud as everyone says?",
-      "FR": "Is the French reputation for being rude earned or invented by tourists?",
-      "DE": "Do Germans actually have a sense of humour?",
-      "IE": "Is the world's idea of Ireland charming, or insulting?",
-      "AU": "Is Australian \"laid back\" just another word for lazy?"
-    }
-  },
-  {
-    "id": "pride-inventions",
-    "category": "National pride",
-    "subject": "Who invented the modern world?",
-    "generic": "Which country has given the world the most?",
-    "countries": {
-      "GB": "Did Britain invent the modern world, or just get there first?",
-      "US": "Would the modern world exist without American inventions?",
-      "CN": "Paper, printing, gunpowder, the compass: does China get enough credit?",
-      "DE": "Cars, printing presses, aspirin: did Germany quietly build modern life?",
-      "GR": "Democracy, philosophy, theatre: does everyone else owe Greece?",
-      "IN": "Does the world give India enough credit for modern mathematics?",
-      "IT": "Is any country's contribution to the world bigger than Italy's?"
-    }
-  },
-  {
-    "id": "pride-monarchy",
-    "category": "National pride",
-    "subject": "Monarchy versus republic",
-    "generic": "Is a royal family a national treasure or a national embarrassment?",
-    "countries": {
-      "GB": "Why should anyone in Britain be born into a palace in this century?",
-      "US": "America got rid of its king. So why is it obsessed with other people's royals?",
-      "FR": "Did France get it right by abolishing its monarchy, or lose something?",
-      "AU": "Why does Australia still have a king who lives on the other side of the world?",
-      "CA": "Should Canada still have a king who lives across an ocean?",
-      "ES": "Does Spain need a king?",
-      "SE": "What is the point of a king with no power?",
-      "JP": "Is the world's oldest monarchy worth keeping exactly as it is?"
-    },
-    "pairs": {
-      "FR-GB": {
-        "FR": "Why do the British still bow to a family for being born?",
-        "GB": "Doesn't a French president in a palace look a lot like a king?"
-      }
-    }
-  },
-  {
-    "id": "lifestyle-work-life",
-    "category": "Lifestyle",
-    "subject": "Working to live or living to work",
-    "generic": "Is working long hours ambition, or a failure to have a life?",
-    "countries": {
-      "US": "Is two weeks off a year dedication, or madness?",
-      "FR": "Is the 35-hour week civilised, or just lazy?",
-      "JP": "Is loyalty to your company honourable if it costs you your evenings?",
-      "KR": "Did working so hard build Korea, or is it breaking it?",
-      "DE": "If Germans work fewer hours than most, why does anyone work more?",
-      "IN": "Is a 70-hour week how a country gets ahead, or how it burns out?"
-    },
-    "pairs": {
-      "FR-US": {
-        "FR": "Why do Americans live to work and call it freedom?",
-        "US": "How does France expect to compete while it's always on holiday?"
-      }
-    }
-  },
-  {
-    "id": "lifestyle-cars",
-    "category": "Lifestyle",
-    "subject": "Cars versus public transport",
-    "generic": "Should cars be banned from city centres?",
-    "countries": {
-      "US": "Is a car freedom, or are Americans just trapped without one?",
-      "NL": "Would every city be better if it copied the Dutch and cycled?",
-      "DE": "Is an autobahn without a speed limit freedom or madness?",
-      "GB": "Is it fair to push drivers off the road when the trains cost this much?",
-      "JP": "With trains this good, why would anyone in Tokyo own a car?"
-    }
-  },
-  {
-    "id": "lifestyle-living-with-parents",
-    "category": "Lifestyle",
-    "subject": "Living with your parents as an adult",
-    "generic": "Is living with your parents at 30 sensible or embarrassing?",
-    "countries": {
-      "IT": "Is living at home until 30 close family, or refusing to grow up?",
-      "US": "Why is moving out at 18 seen as success when it leaves so many people broke?",
-      "IN": "Is a big family under one roof the best way to live, or the least private?",
-      "SE": "Is moving out as a teenager independence, or loneliness?",
-      "GB": "With rents like these, should anyone be embarrassed to live with their parents?",
-      "ES": "Are young Spaniards staying home by choice, or because they have none?"
-    }
-  },
-  {
-    "id": "lifestyle-city-country",
-    "category": "Lifestyle",
-    "subject": "City life versus country life",
-    "generic": "Are people who live in big cities missing the point of life?",
-    "countries": {
-      "GB": "Is London worth the rent, or is everyone there pretending?",
-      "US": "Who really understands America: people in New York or people in small towns?",
-      "FR": "Is there any reason to live in Paris rather than anywhere else in France?",
-      "AU": "Why does a country this big squeeze nearly everyone into a few cities?",
-      "JP": "Is Tokyo the best city in the world, or the most exhausting?"
-    }
-  },
-  {
-    "id": "lifestyle-drinking",
-    "category": "Lifestyle",
-    "subject": "Drinking culture",
-    "generic": "Is a night out better with alcohol or without it?",
-    "countries": {
-      "GB": "Is the British pub a national treasure, or an excuse for a national problem?",
-      "IE": "Would Irish social life survive without the pub?",
-      "DE": "Is beer at lunch a cultural right or a bad idea?",
-      "US": "Old enough to vote and join the army at 18, but not to drink. Does that make any sense?",
-      "FR": "Is wine with dinner culture, or just drinking with better branding?",
-      "AU": "Can you have a proper Australian weekend without a drink?"
-    }
-  },
-  {
-    "id": "economics-healthcare",
-    "category": "Economics",
-    "subject": "Public versus private healthcare",
-    "generic": "Should healthcare be free for everyone, even people who don't look after themselves?",
-    "countries": {
-      "GB": "Is the NHS the best idea Britain ever had, or one it can no longer afford?",
-      "US": "Why should you pay for a stranger's healthcare?",
-      "CA": "Is free healthcare still worth it if you have to wait months for it?",
-      "FR": "Does France have the best healthcare in the world, or just the most expensive habit?",
-      "DE": "Is it fair that better-paid Germans can opt for private health insurance?",
-      "IN": "Should healthcare quality depend on what you can pay?"
-    },
-    "pairs": {
-      "GB-US": {
-        "GB": "Why would anyone choose the American healthcare system over the NHS?",
-        "US": "Why should Americans be expected to pay for everyone else's healthcare?"
-      },
-      "CA-US": {
-        "CA": "How do Americans defend a system where getting ill can bankrupt you?",
-        "US": "Why would anyone swap American healthcare for Canadian waiting lists?"
-      }
-    }
-  },
-  {
-    "id": "economics-billionaires",
-    "category": "Economics",
-    "subject": "Should billionaires exist?",
-    "generic": "Has anyone ever actually earned a billion?",
-    "countries": {
-      "US": "Are billionaires proof the American dream works, or proof that it's rigged?",
-      "SE": "How does a country famous for equality produce so many billionaires?",
-      "IN": "Are India's billionaires lifting the country up, or leaving it behind?",
-      "FR": "Should France tax its richest until they leave?",
-      "GB": "Should Britain welcome the super-rich, or send them the bill?"
-    }
-  },
-  {
-    "id": "economics-taxes",
-    "category": "Economics",
-    "subject": "High taxes versus low taxes",
-    "generic": "Would you pay much higher taxes for much better public services?",
-    "countries": {
-      "DK": "Are some of the world's highest taxes really worth paying?",
-      "SE": "Do high taxes make Swedes free, or just make them dependent?",
-      "US": "Why should the government get a bigger share of what you earned?",
-      "AE": "If a country can run without income tax, why does anyone else pay it?",
-      "GB": "Britain wants great services and low taxes. Which one should it give up?",
-      "IE": "Are low corporate taxes clever, or unfair on everyone else?"
-    }
-  },
-  {
-    "id": "economics-university",
-    "category": "Economics",
-    "subject": "Who should pay for university?",
-    "generic": "Should university be free, or should the people who benefit pay for it?",
-    "countries": {
-      "US": "If you chose the degree, why should anyone else pay off your debt?",
-      "GB": "Is a British degree still worth the debt?",
-      "DE": "Why should a German plumber pay for a lawyer's free degree?",
-      "AU": "Is paying later through your salary the fairest way to fund a degree?",
-      "NO": "Does free university make people value it less?"
-    },
-    "pairs": {
-      "DE-US": {
-        "DE": "Why do Americans accept decades of debt for something Germans get for free?",
-        "US": "If German universities are free, why do the world's best students still pick America?"
-      }
-    }
-  },
-  {
-    "id": "economics-four-day-week",
-    "category": "Economics",
-    "subject": "The four-day week",
-    "generic": "Should everyone get a four-day week on full pay?",
-    "countries": {
-      "US": "Would a four-day week make America happier, or just poorer?",
-      "GB": "Would anyone notice if Britain stopped working on Fridays?",
-      "IS": "Shorter weeks worked in Iceland. Could they work anywhere else?",
-      "JP": "Could Japan ever take a four-day week seriously?",
-      "GR": "Is a longer working week a fix for the economy, or a step backwards?"
-    }
-  },
-  {
-    "id": "politics-compulsory-voting",
-    "category": "Politics",
-    "subject": "Compulsory voting",
-    "generic": "Should people be fined for not voting?",
-    "countries": {
-      "AU": "Does forcing people to vote make Australia more democratic, or less free?",
-      "US": "If you didn't vote, have you lost the right to complain?",
-      "BR": "Should Brazilians have the right not to vote?",
-      "BE": "Has compulsory voting made Belgian politics any better?",
-      "GB": "Should Britain make everyone vote, whether they care or not?"
-    }
-  },
-  {
-    "id": "politics-free-speech",
-    "category": "Politics",
-    "subject": "Limits on free speech",
-    "generic": "Should you be allowed to say things that offend people?",
-    "countries": {
-      "US": "Is free speech without limits America's greatest strength or its biggest weakness?",
-      "GB": "Should anyone ever get a visit from the police over a post online?",
-      "DE": "Is Germany right to ban some speech outright?",
-      "FR": "Should mocking religion always be legal?",
-      "CA": "Do laws against hate speech protect people, or silence them?"
-    },
-    "pairs": {
-      "GB-US": {
-        "GB": "Does America confuse free speech with the right to be awful?",
-        "US": "How can Britain call itself free when a post can get you arrested?"
-      },
-      "DE-US": {
-        "DE": "Why does America protect speech that does obvious harm?",
-        "US": "Can a country that bans opinions really have free speech?"
-      }
-    }
-  },
-  {
-    "id": "politics-voting-age",
-    "category": "Politics",
-    "subject": "Who should be allowed to vote?",
-    "generic": "Should 16-year-olds vote? And should there be an upper age limit too?",
-    "countries": {
-      "GB": "Are 16-year-olds ready to pick a British government?",
-      "AT": "Austria lets 16-year-olds vote. Good idea or a gimmick?",
-      "US": "Why is there a minimum age for American politicians, but no maximum?",
-      "BR": "Is Brazil right to let 16-year-olds vote?",
-      "DE": "Should teenagers get a vote in the decisions they'll live with longest?"
-    }
-  },
-  {
-    "id": "politics-guns",
-    "category": "Politics",
-    "subject": "Gun ownership",
-    "generic": "Does owning a gun make you safer or put you in danger?",
-    "countries": {
-      "US": "Is the right to own a gun worth what it costs?",
-      "CH": "Plenty of Swiss homes have guns and little gun crime. What does everyone else get wrong?",
-      "AU": "Was Australia right to take away so many guns?",
-      "GB": "Is Britain safer without guns, or just more defenceless?",
-      "JP": "Is giving up guns entirely a fair price for safety?"
-    },
-    "pairs": {
-      "GB-US": {
-        "GB": "Why won't Americans give up guns when the rest of the world manages without?",
-        "US": "Why are the British happy to leave protecting themselves to someone else?"
-      },
-      "AU-US": {
-        "AU": "Australia changed its gun laws. Why can't America?",
-        "US": "Why did Australians let their government take their guns?"
-      }
-    }
-  },
-  {
-    "id": "politics-borders",
-    "category": "Politics",
-    "subject": "Open versus closed borders",
-    "generic": "Should people be free to live in any country they like?",
-    "countries": {
-      "US": "Can a nation built by immigrants tell new ones to stay away?",
-      "GB": "Did leaving the EU give Britain control of its borders, or just longer queues?",
-      "JP": "Should Japan let in many more people, or stay as it is?",
-      "DE": "Does Germany need more newcomers, or a pause?",
-      "CA": "Can a country welcome too many people too quickly?",
-      "PL": "Should every EU country have to take its share of migrants?",
-      "AU": "Is a strict border policy common sense, or cold-hearted?"
-    }
-  },
-  {
-    "id": "history-museums",
+    "id": "versus-ashamed",
     "category": "History",
-    "subject": "Returning museum treasures",
-    "generic": "Should museums give back everything that was taken from other countries?",
-    "countries": {
-      "GB": "If Britain returned everything, would there be anything left in the British Museum?",
-      "FR": "Should the Louvre have to return what was taken from other countries?",
-      "GR": "Why are the Parthenon sculptures still not in Athens?",
-      "EG": "Should Egypt demand every one of its treasures back?",
-      "NG": "Is returning a few Benin Bronzes enough?",
-      "IN": "Should the Koh-i-Noor come home to India?",
-      "US": "Should American museums return anything with a questionable past?"
-    },
+    "subject": "Whose past is worse",
+    "versus": "Does {you} have more to be ashamed of than {opponent}?"
+  },
+  {
+    "id": "versus-overrated",
+    "category": "National pride",
+    "subject": "The more overrated country",
+    "versus": "Is {you} more overrated than {opponent}?"
+  },
+  {
+    "id": "versus-run-better",
+    "category": "Politics",
+    "subject": "Who runs things better",
+    "versus": "Would {opponent} run {you} better?"
+  },
+  {
+    "id": "versus-downhill",
+    "category": "National pride",
+    "subject": "Who is in decline",
+    "versus": "Is {you} going downhill faster than {opponent}?"
+  },
+  {
+    "id": "versus-world-miss",
+    "category": "National pride",
+    "subject": "Who the world would miss",
+    "versus": "Would the world miss {opponent} more than {you}?"
+  },
+  {
+    "id": "beef-falklands-sovereignty",
+    "category": "Politics",
+    "subject": "Falklands / Malvinas",
     "pairs": {
-      "GB-GR": {
-        "GB": "Aren't the Parthenon sculptures safer and seen by more people in London?",
-        "GR": "Why won't Britain simply return what belongs in Athens?"
-      },
-      "EG-GB": {
-        "EG": "Why is the Rosetta Stone in London and not in Egypt?",
-        "GB": "Would anyone have deciphered the Rosetta Stone if it had stayed in Egypt?"
-      },
-      "GB-IN": {
-        "GB": "Should the Crown Jewels really be broken up over the Koh-i-Noor?",
-        "IN": "Why is the Koh-i-Noor still in the Tower of London?"
+      "AR-GB": {
+        "AR": "Are the Malvinas British?",
+        "GB": "Should Britain hand over the Falklands?"
       }
     }
   },
   {
-    "id": "history-judging-past",
-    "category": "History",
-    "subject": "Judging the past by today's standards",
-    "generic": "Should statues of flawed historical figures come down?",
-    "countries": {
-      "GB": "Winston Churchill: hero, or a hero with too much left out?",
-      "US": "Can you admire the Founding Fathers knowing many of them owned slaves?",
-      "FR": "Should France celebrate Napoleon or apologise for him?",
-      "ES": "Should Spain still celebrate Columbus?",
-      "BE": "Should every statue of Leopold II come down?",
-      "MN": "Is Genghis Khan a hero, whatever the rest of the world says?"
-    }
-  },
-  {
-    "id": "history-empires",
-    "category": "History",
-    "subject": "Do countries owe for their empires?",
-    "generic": "Should countries pay for what their ancestors did?",
-    "countries": {
-      "GB": "Should Britain today pay for the British Empire?",
-      "IN": "Does Britain owe India an apology, money, or nothing at all?",
-      "FR": "Does France owe its former colonies more than words?",
-      "JM": "What would Britain have to do to make things right with Jamaica?",
-      "PT": "Should Portugal be proud of the age of discovery, or sorry for it?",
-      "US": "Should America pay reparations for slavery?"
-    },
+    "id": "beef-northern-ireland",
+    "category": "Politics",
+    "subject": "Northern Ireland",
     "pairs": {
-      "GB-IN": {
-        "GB": "Why should Britons today pay for something they never did?",
-        "IN": "Why won't Britain pay for what it took from India?"
-      },
       "GB-IE": {
-        "GB": "Is it time for everyone to move on from the history between Britain and Ireland?",
-        "IE": "Do the British actually know what they did in Ireland?"
+        "GB": "Should Britain give up Northern Ireland?",
+        "IE": "Should Northern Ireland stay British?"
       }
     }
   },
   {
-    "id": "history-best-era",
+    "id": "beef-empire-debt",
     "category": "History",
-    "subject": "Were the old days better?",
-    "generic": "Is there any time in history better to live in than today?",
-    "countries": {
-      "US": "Were the 1950s really America's golden age, and for whom?",
-      "GB": "Are Britain's best days behind it?",
-      "IT": "Has Italy peaked twice, with Rome and the Renaissance, and never again?",
-      "GR": "Is it hard living in the shadow of Ancient Greece?",
-      "JP": "Was Japan at its best in the 1980s, or is it better off now?",
-      "EG": "Can any modern country match what Ancient Egypt built?"
+    "subject": "Britain, India and the empire",
+    "pairs": {
+      "GB-IN": {
+        "GB": "Should Britain pay India for the empire?",
+        "IN": "Should India get over the empire?"
+      }
     }
   },
   {
-    "id": "history-revolution",
+    "id": "beef-ww2-credit",
     "category": "History",
-    "subject": "Do revolutions work?",
-    "generic": "Does a revolution ever make life better, or just change who's in charge?",
-    "countries": {
-      "FR": "Was the French Revolution worth the bloodshed?",
-      "US": "Would America have been worse off staying British?",
-      "GB": "Has Britain done better by avoiding revolutions, or just put them off?",
-      "MX": "Did the Mexican Revolution deliver what it promised?",
-      "IE": "Could Ireland have won its independence without a fight?"
-    },
+    "subject": "America and World War Two",
     "pairs": {
       "GB-US": {
-        "GB": "Wasn't the American Revolution just a very dramatic tax dispute?",
-        "US": "Are the British still not over losing America?"
+        "GB": "Would Britain have lost World War Two without America?",
+        "US": "Did America turn up late to World War Two?"
       }
-    }
-  },
-  {
-    "id": "technology-ai-jobs",
-    "category": "Technology",
-    "subject": "AI and jobs",
-    "generic": "If AI can do your job, should you still have it?",
-    "countries": {
-      "US": "Is AI America's next great leap, or the end of the middle class?",
-      "IN": "Will AI make India's tech industry, or wipe it out?",
-      "DE": "Is Germany being careful about AI, or being left behind?",
-      "JP": "Would you rather be looked after by a robot than by nobody?",
-      "CN": "Should a country automate everything it can, whatever happens to the workers?",
-      "GB": "Should British workers be protected from AI, or told to adapt?"
-    }
-  },
-  {
-    "id": "technology-social-media-kids",
-    "category": "Technology",
-    "subject": "Banning social media for children",
-    "generic": "Should under-16s be banned from social media?",
-    "countries": {
-      "AU": "Is Australia's under-16 social media ban brave, or unworkable?",
-      "US": "Whose job is it to keep kids off social media: parents or the government?",
-      "GB": "Should Britain ban children from social media, or teach them to handle it?",
-      "FR": "Should phones be kept out of schools completely?",
-      "CN": "Is limiting how long children can play games good parenting by the state?"
-    }
-  },
-  {
-    "id": "technology-privacy",
-    "category": "Technology",
-    "subject": "Privacy versus security",
-    "generic": "If you have nothing to hide, why care who's watching?",
-    "countries": {
-      "GB": "Do all those CCTV cameras make Britain safer, or just watched?",
-      "US": "Who do you trust less with your data: the government or big tech?",
-      "DE": "Is Germany's obsession with privacy wise, or just inconvenient?",
-      "EE": "Would you trust the state with your whole life online, as Estonians do?",
-      "CN": "Is constant surveillance a fair price for safe streets?",
-      "SG": "Is a bit less privacy worth it for a city this safe?"
-    }
-  },
-  {
-    "id": "technology-regulation",
-    "category": "Technology",
-    "subject": "Regulating big tech",
-    "generic": "Do tech giants need stricter rules, or do rules just kill good ideas?",
-    "countries": {
-      "US": "Should America break up its tech giants, or be grateful for them?",
-      "FR": "Why does Europe write rules for technology instead of building it?",
-      "DE": "Is Europe protecting people from big tech, or scaring innovation away?",
-      "IE": "Is Ireland too friendly to big tech?",
-      "KR": "Is it a problem when a few giant companies run a country's economy?"
-    },
-    "pairs": {
-      "DE-US": {
-        "DE": "Why does America let tech companies do whatever they like?",
-        "US": "Is Europe's biggest tech export just paperwork?"
-      },
-      "FR-US": {
-        "FR": "Why should American tech giants ignore European rules in Europe?",
-        "US": "Does Europe fine American tech because it can't build its own?"
-      }
-    }
-  },
-  {
-    "id": "technology-space",
-    "category": "Technology",
-    "subject": "Spending on space",
-    "generic": "Why spend billions on space when there are so many problems on Earth?",
-    "countries": {
-      "US": "Is going back to the Moon inspiring, or a very expensive repeat?",
-      "IN": "Should India be landing on the Moon while people at home still need basics?",
-      "CN": "Will China own the future of space?",
-      "GB": "Does Britain need a space programme at all?",
-      "RU": "Do early space triumphs still count for anything today?",
-      "JP": "Is exploring space a better use of money than fixing problems at home?"
-    }
-  },
-  {
-    "id": "social-death-penalty",
-    "category": "Social issues",
-    "subject": "The death penalty",
-    "generic": "Is there any crime that deserves the death penalty?",
-    "countries": {
-      "US": "Can a civilised country still execute people?",
-      "JP": "Should Japan still have the death penalty?",
-      "GB": "Would you ever bring back hanging?",
-      "FR": "France gave up the guillotine. Was it right to abolish the death penalty for every crime?",
-      "SG": "Do the harshest punishments really keep people safe?",
-      "NO": "Are comfortable prisons justice, or an insult to victims?"
-    }
-  },
-  {
-    "id": "social-marriage",
-    "category": "Social issues",
-    "subject": "Is marriage outdated?",
-    "generic": "Is marriage still worth it, or just an expensive party?",
-    "countries": {
-      "IN": "Do families choose better partners than people choose for themselves?",
-      "US": "Why spend a fortune on a wedding when so many marriages end?",
-      "SE": "Why get married at all if living together works just as well?",
-      "FR": "Do couples who never marry have it figured out?",
-      "GB": "Is a big British wedding a celebration, or a debt with a cake?",
-      "PH": "Should divorce be a right everywhere?"
-    }
-  },
-  {
-    "id": "social-drugs",
-    "category": "Social issues",
-    "subject": "Legalising cannabis",
-    "generic": "If alcohol is legal, why isn't cannabis legal everywhere?",
-    "countries": {
-      "NL": "Is Dutch tolerance of cannabis wise, or a mess for everyone else?",
-      "CA": "Has legal cannabis been good for Canada?",
-      "US": "How can something be legal in one American state and a crime in the next?",
-      "DE": "Was Germany right to relax its cannabis laws?",
-      "PT": "Should having drugs be treated as a health problem, not a crime?",
-      "GB": "Should Britain legalise cannabis and tax it?",
-      "SG": "Is zero tolerance on drugs the only policy that works?"
-    }
-  },
-  {
-    "id": "social-children",
-    "category": "Social issues",
-    "subject": "Having fewer children",
-    "generic": "Is choosing not to have children selfish or responsible?",
-    "countries": {
-      "KR": "Can you blame young Koreans for not having children?",
-      "JP": "Is a shrinking Japan a disaster, or a chance for a calmer country?",
-      "IT": "Is Italy's love of family just talk if so few people are having children?",
-      "HU": "Should the government pay people to have children?",
-      "US": "Is it wrong to bring children into a world this uncertain?",
-      "NG": "Is a young, growing population a country's greatest advantage?",
-      "CN": "Can a government ever persuade people to have more children?"
-    }
-  },
-  {
-    "id": "social-generations",
-    "category": "Social issues",
-    "subject": "Young people versus older generations",
-    "generic": "Did older generations have it easier, or are young people just softer?",
-    "countries": {
-      "US": "Did boomers pull the ladder up behind them?",
-      "GB": "Is it avocado toast, or is it impossible to buy a house in Britain?",
-      "KR": "Do older people deserve automatic respect?",
-      "JP": "Should young people pay more so that older people can retire?",
-      "FR": "Is retiring in your early sixties a right, or a bill for the young?",
-      "AU": "Did older Australians get rich just by buying a house at the right time?"
     }
   }
 ]

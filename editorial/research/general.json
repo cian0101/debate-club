@@ -1,0 +1,1041 @@
+[
+  {
+    "id": "abortion",
+    "category": "Social issues",
+    "subject": "Abortion",
+    "question": "Should abortion be legal?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "god",
+    "category": "Culture",
+    "subject": "Religion",
+    "question": "Does God exist?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "religion-world",
+    "category": "Culture",
+    "subject": "Religion's effect on the world",
+    "question": "Is the world better off without religion?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "men-women-easier",
+    "category": "Social issues",
+    "subject": "Men and women",
+    "question": "Who has it easier: men or women?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "fight-for-country",
+    "category": "National pride",
+    "subject": "Fighting for your country",
+    "question": "Would you fight for your country?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "military-service",
+    "category": "Politics",
+    "subject": "Compulsory military service",
+    "question": "Should everyone do military service?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "prison",
+    "category": "Social issues",
+    "subject": "Prison",
+    "question": "Is prison for punishment or rehabilitation?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "smacking",
+    "category": "Social issues",
+    "subject": "Smacking children",
+    "question": "Is it ever OK to smack a child?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "stay-for-kids",
+    "category": "Social issues",
+    "subject": "Staying together for the kids",
+    "question": "Should unhappy parents stay together for the kids?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "cheating",
+    "category": "Lifestyle",
+    "subject": "Cheating on a partner",
+    "question": "Would you forgive a cheater?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "friends",
+    "category": "Lifestyle",
+    "subject": "Men and women as friends",
+    "question": "Can men and women be just friends?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "first-date",
+    "category": "Lifestyle",
+    "subject": "Paying on a first date",
+    "question": "Should the man pay on a first date?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "partner-phone",
+    "category": "Lifestyle",
+    "subject": "Privacy in relationships",
+    "question": "Is it OK to check your partner's phone?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "looks",
+    "category": "Lifestyle",
+    "subject": "Looks versus personality",
+    "question": "Do looks matter more than personality?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "opposite-politics",
+    "category": "Politics",
+    "subject": "Dating across politics",
+    "question": "Could you date someone with opposite politics?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "money-happiness",
+    "category": "Economics",
+    "subject": "Money and happiness",
+    "question": "Does money buy happiness?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "beggars",
+    "category": "Economics",
+    "subject": "Giving to beggars",
+    "question": "Should you give money to beggars?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "luck-work",
+    "category": "Economics",
+    "subject": "Luck versus hard work",
+    "question": "Is success mostly luck or hard work?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "zoos",
+    "category": "Culture",
+    "subject": "Zoos",
+    "question": "Are zoos cruel?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "cancel-culture",
+    "category": "Social issues",
+    "subject": "Cancel culture",
+    "question": "Has cancel culture gone too far?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "revenge",
+    "category": "Social issues",
+    "subject": "Revenge",
+    "question": "Is revenge ever justified?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "I like the first set."
+      }
+    ]
+  },
+  {
+    "id": "ai-art",
+    "category": "Technology",
+    "subject": "AI art",
+    "question": "Is AI art real art?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "The light questions are boring."
+      }
+    ]
+  },
+  {
+    "id": "messi-ronaldo",
+    "category": "Sport",
+    "subject": "Messi or Ronaldo",
+    "question": "Messi or Ronaldo?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "The light questions are boring."
+      }
+    ]
+  },
+  {
+    "id": "golf",
+    "category": "Sport",
+    "subject": "What counts as a sport",
+    "question": "Is golf a sport?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "The light questions are boring."
+      }
+    ]
+  },
+  {
+    "id": "cats-dogs",
+    "category": "Lifestyle",
+    "subject": "Cats or dogs",
+    "question": "Cats or dogs?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "rejected",
+    "reviews": [
+      {
+        "date": "2026-12-22",
+        "reviewer": "Cian",
+        "decision": "reject",
+        "reasons": "The light questions are boring."
+      }
+    ]
+  },
+  {
+    "id": "meaning-of-life",
+    "category": "Culture",
+    "subject": "The meaning of life",
+    "question": "What is the meaning of life?",
+    "tests": {
+      "instant": false,
+      "familiar": true,
+      "splits": false,
+      "fair": true,
+      "fresh": true,
+      "note": "No sides to pick."
+    },
+    "status": "rejected",
+    "reviews": []
+  },
+  {
+    "id": "trolley",
+    "category": "Social issues",
+    "subject": "Moral dilemmas",
+    "question": "Would you kill one stranger to save five?",
+    "tests": {
+      "instant": false,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": "A puzzle to think through, so people pause where they should react."
+    },
+    "status": "rejected",
+    "reviews": []
+  },
+  {
+    "id": "borders-general",
+    "category": "Politics",
+    "subject": "Immigration",
+    "question": "Does your country let in too many people?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": false,
+      "note": "Same argument as politics-borders in the bank."
+    },
+    "status": "rejected",
+    "reviews": []
+  },
+  {
+    "id": "death-penalty",
+    "category": "Social issues",
+    "subject": "The death penalty",
+    "question": "Should murderers be executed?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "no-kids",
+    "category": "Social issues",
+    "subject": "Not having children",
+    "question": "Is it selfish not to have kids?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "billionaires",
+    "category": "Economics",
+    "subject": "Billionaires",
+    "question": "Should billionaires exist?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "parents-at-30",
+    "category": "Lifestyle",
+    "subject": "Living with your parents",
+    "question": "Is it embarrassing to live with your parents at 30?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "tipping",
+    "category": "Culture",
+    "subject": "Tipping",
+    "question": "Is tipping a scam?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "meat",
+    "category": "Food",
+    "subject": "Eating meat",
+    "question": "Is eating meat wrong?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "healthcare",
+    "category": "Economics",
+    "subject": "Healthcare",
+    "question": "Should healthcare be free for everyone?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "tax-rich",
+    "category": "Economics",
+    "subject": "Taxing the rich",
+    "question": "Should the rich pay more tax?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "university",
+    "category": "Economics",
+    "subject": "Paying for university",
+    "question": "Should university be free?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "four-day-week",
+    "category": "Economics",
+    "subject": "The four-day week",
+    "question": "Are people who want a four-day week just lazy?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "forced-voting",
+    "category": "Politics",
+    "subject": "Compulsory voting",
+    "question": "Should people be forced to vote?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "free-speech",
+    "category": "Politics",
+    "subject": "Free speech",
+    "question": "Should offensive speech be illegal?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "vote-at-16",
+    "category": "Politics",
+    "subject": "The voting age",
+    "question": "Should 16-year-olds be allowed to vote?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "guns",
+    "category": "Politics",
+    "subject": "Guns",
+    "question": "Should ordinary people be allowed guns?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "open-borders",
+    "category": "Politics",
+    "subject": "Borders",
+    "question": "Should borders be open to everyone?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "reparations",
+    "category": "History",
+    "subject": "Paying for the past",
+    "question": "Should countries pay for slavery and empire?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "statues",
+    "category": "History",
+    "subject": "Statues",
+    "question": "Should statues of slave owners come down?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "better-past",
+    "category": "History",
+    "subject": "The good old days",
+    "question": "Was life better 50 years ago?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "social-media-kids",
+    "category": "Technology",
+    "subject": "Children and social media",
+    "question": "Should under-16s be banned from social media?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "ai-jobs",
+    "category": "Technology",
+    "subject": "AI and jobs",
+    "question": "Should AI be allowed to take people's jobs?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "cannabis",
+    "category": "Social issues",
+    "subject": "Cannabis",
+    "question": "Should cannabis be legal?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "marriage",
+    "category": "Social issues",
+    "subject": "Marriage",
+    "question": "Is marriage pointless?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "generations",
+    "category": "Social issues",
+    "subject": "Old versus young",
+    "question": "Did older generations ruin it for the young?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "patriotism",
+    "category": "National pride",
+    "subject": "Patriotism",
+    "question": "Is patriotism stupid?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "royals",
+    "category": "Politics",
+    "subject": "Royal families",
+    "question": "Should royal families be abolished?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  },
+  {
+    "id": "footballers",
+    "category": "Sport",
+    "subject": "Footballers' pay",
+    "question": "Are footballers paid too much?",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "in_review",
+    "reviews": []
+  }
+]
