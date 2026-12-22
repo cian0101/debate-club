@@ -1,0 +1,558 @@
+{
+  "pair": "AR-GB",
+  "issues": [
+    {
+      "id": "falklands-sovereignty",
+      "category": "Politics",
+      "subject": "Falklands / Malvinas",
+      "bankTopic": null,
+      "disagreement": "Both countries claim the islands. Britain has governed them since 1833 and says the islanders' wishes decide the matter. Argentina says they were taken from it, and that the islanders' wishes cannot decide who owns them.",
+      "whyItMatters": {
+        "AR": "The claim is written into the constitution, and polls show broad support for it.",
+        "GB": "Britain fought a war over the islands in 1982, and presents keeping them as defending people who chose to be British."
+      },
+      "perspectives": {
+        "AR": {
+          "argument": "Britain took the islands in 1833, removed the Argentine authorities, and populated them with its own people. Asking those people who should own the islands rewards the taking.",
+          "dissent": "Around 10% told a national poll the claim should not be pursued. In September 2026 most people doubted President Milei's motives for raising it, even though they supported the claim."
+        },
+        "GB": {
+          "argument": "The people who live there have been asked, and almost all of them want to stay British. Nobody should be handed to another country against their will.",
+          "dissent": "In September 2026, 9% of Britons said the islands should belong to Argentina and 22% did not know. In 2013 only 40% called British sovereignty the fairest outcome."
+        }
+      },
+      "tension": "Britain defends self-determination for a remote territory it acquired as an empire. Argentina condemns colonialism, but would govern people who have voted overwhelmingly against it.",
+      "relevanceToday": "Very much alive. In September 2026 President Milei renewed the claim and targeted companies involved in the Sea Lion oil field. In November an international tribunal rejected Argentina's request for emergency measures.",
+      "claims": [
+        {
+          "id": "referendum",
+          "text": "In the 2013 referendum, 1,513 of 1,517 voters chose to remain a UK Overseas Territory, on a turnout of about 90%.",
+          "status": "settled",
+          "sources": [
+            "commons"
+          ]
+        },
+        {
+          "id": "no-talks",
+          "text": "The UK says it will not negotiate sovereignty without the islanders' support.",
+          "status": "settled",
+          "sources": [
+            "commons"
+          ]
+        },
+        {
+          "id": "since-1833",
+          "text": "Britain has administered the islands since 1833, apart from the 1982 occupation.",
+          "status": "settled",
+          "sources": [
+            "commons",
+            "abc"
+          ]
+        },
+        {
+          "id": "war-1982",
+          "text": "Argentina invaded in 1982 and the two countries went to war.",
+          "status": "settled",
+          "sources": [
+            "abc",
+            "mercopress-poll"
+          ]
+        },
+        {
+          "id": "taken-by-force",
+          "text": "Britain illegally occupied the islands in 1833 and expelled the Argentine authorities.",
+          "status": "contested",
+          "heldBy": "Argentina",
+          "sources": [
+            "cancilleria"
+          ]
+        },
+        {
+          "id": "self-determination-no",
+          "text": "Self-determination does not apply, because the population was implanted by the occupying power.",
+          "status": "contested",
+          "heldBy": "Argentina",
+          "sources": [
+            "commons",
+            "cancilleria"
+          ]
+        },
+        {
+          "id": "self-determination-yes",
+          "text": "The islanders have a right to self-determination under the UN Charter.",
+          "status": "contested",
+          "heldBy": "United Kingdom",
+          "sources": [
+            "commons"
+          ]
+        },
+        {
+          "id": "support-ar",
+          "text": "82.9% of Argentines called keeping the claim very or fairly important in a September 2026 poll.",
+          "status": "settled",
+          "sources": [
+            "ambito"
+          ]
+        },
+        {
+          "id": "support-gb",
+          "text": "68% of Britons said the islands should belong to the UK and 9% to Argentina (YouGov, 4,833 adults, 4 September 2026).",
+          "status": "settled",
+          "sources": [
+            "yougov-2026"
+          ]
+        },
+        {
+          "id": "who-decides",
+          "text": "In 2013, 74% of Britons but 9% of Argentines said the islanders themselves should decide.",
+          "status": "settled",
+          "sources": [
+            "yougov-2013"
+          ]
+        },
+        {
+          "id": "tribunal",
+          "text": "On 28 November 2026 the Law of the Sea tribunal rejected Argentina's request for provisional measures by 18 votes to 3.",
+          "status": "settled",
+          "sources": [
+            "commons"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "commons",
+          "publisher": "House of Commons Library",
+          "title": "UK-Argentina tensions on the Falklands Islands and oil 2026",
+          "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-12216/",
+          "origin": "GB",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "yougov-2026",
+          "publisher": "YouGov",
+          "title": "To which country do you think the Falkland Islands should belong?",
+          "url": "https://yougov.com/en-gb/daily-results/20260904-ebe2b-1",
+          "origin": "GB",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "yougov-2013",
+          "publisher": "YouGov",
+          "title": "Who should rule the Falklands?",
+          "url": "https://yougov.com/en-gb/articles/5501-who-should-rule-falklands",
+          "origin": "GB",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "ambito",
+          "publisher": "Ámbito",
+          "title": "Malvinas: amplio respaldo al reclamo, pero dudas sobre las motivaciones de Javier Milei",
+          "url": "https://www.ambito.com/malvinas-amplio-respaldo-al-reclamo-pero-dudas-las-motivaciones-javier-milei-n6326164",
+          "origin": "AR",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "cancilleria",
+          "publisher": "Argentine Foreign Ministry",
+          "title": "La Cuestión de las Islas Malvinas",
+          "url": "https://cancilleria.gob.ar/es/politica-exterior/cuestion-malvinas/la-cuestion-de-las-islas-malvinas",
+          "origin": "AR",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "aresco",
+          "publisher": "Argentine Foreign Ministry, reporting an Aresco poll",
+          "title": "Más del 80 por ciento de la población argentina respalda el reclamo de soberanía sobre Malvinas",
+          "url": "https://cancilleria.gob.ar/es/mas-del-80-por-ciento-de-la-poblacion-argentina-respalda-el-reclamo-de-soberania-sobre-malvinas",
+          "origin": "AR",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "perfil",
+          "publisher": "Perfil",
+          "title": "Encuesta sobre Malvinas: la mayoría cree que el cambio de postura de Milei es por conveniencia política",
+          "url": "https://www.perfil.com/noticias/amp/politica/encuesta-sobre-malvinas-la-mayoria-cree-que-el-cambio-de-postura-de-milei-es-por-conveniencia-politica.phtml",
+          "origin": "AR",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "abc",
+          "publisher": "ABC News",
+          "title": "What to know about UK-controlled Falkland Islands after Argentina's president stakes claim",
+          "url": "https://abcnews.com/International/wireStory/uk-controlled-falkland-islands-after-argentinas-president-stakes-136202613",
+          "origin": "INT",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "mercopress-poll",
+          "publisher": "MercoPress",
+          "title": "Joint poll shows Falklands/Malvinas issue is important for Argentines, but only relevant for Brits",
+          "url": "https://en.mercopress.com/2012/04/12/joint-poll-shows-falklands-malvinas-issue-is-important-for-argentines-but-only-relevant-for-brits",
+          "origin": "INT",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "sensitivity": "A war within living memory, with veterans and bereaved families on both sides. Prompts must not mention casualties or treat the war as a scoreline.",
+      "prompts": [
+        {
+          "id": "A",
+          "text": {
+            "AR": "Should Britain hand over the Malvinas?",
+            "GB": "Should Britain hand over the Falklands?"
+          },
+          "claims": [
+            "since-1833"
+          ]
+        },
+        {
+          "id": "B",
+          "text": {
+            "AR": "Who owns the Malvinas: Argentina or Britain?",
+            "GB": "Who owns the Falklands: Britain or Argentina?"
+          },
+          "claims": []
+        }
+      ],
+      "status": "in_review",
+      "rejection": null,
+      "reviews": [],
+      "volatility": "live",
+      "lastVerified": "2026-12-22",
+      "verifyBy": "2027-03-22",
+      "methodologyVersion": "0.2",
+      "tests": {
+        "instant": true,
+        "familiar": true,
+        "splits": true,
+        "fair": true,
+        "fresh": true,
+        "note": "In September 2026, 78% of Britons gave a definite view and 90% of Argentines knew of the President's address on it."
+      }
+    },
+    {
+      "id": "hand-of-god",
+      "category": "Sport",
+      "subject": "Maradona's Hand of God",
+      "bankTopic": null,
+      "disagreement": "In the 1986 World Cup quarter-final Maradona punched the ball into England's net and the goal stood. Many English fans call it cheating that was never put right. Many Argentines celebrate it.",
+      "whyItMatters": {
+        "AR": "It is tied to national pride, to Maradona himself, and to the feeling of answering back four years after the 1982 war.",
+        "GB": "It is English football's most famous injustice, and goalkeeper Peter Shilton has never forgiven it."
+      },
+      "perspectives": {
+        "AR": {
+          "argument": "It was street cunning against a powerful opponent, and minutes later he beat half the team to score perhaps the best goal ever. England lost to the better player.",
+          "dissent": "Argentine writers openly call it a trick or a foul, even while celebrating it."
+        },
+        "GB": {
+          "argument": "It was deliberate cheating, he admitted it, and it helped decide a World Cup.",
+          "dissent": "Many accept that the second goal was genius and that Argentina deserved to win. The UK also includes Scottish, Welsh and Northern Irish players, who may not support England at all."
+        }
+      },
+      "tension": "Argentina celebrates as cunning what it would call robbery if it happened to them: it still calls its 1966 defeat by England the theft of the century. England remembers the hand far more readily than the masterpiece that followed.",
+      "relevanceToday": "A permanent reference point. Argentina beat England 2-1 in the semi-final of the 2026 World Cup, which brought it all back.",
+      "claims": [
+        {
+          "id": "handball",
+          "text": "Maradona punched the ball past Shilton and the referee allowed the goal, on 22 June 1986. Argentina won 2-1.",
+          "status": "settled",
+          "sources": [
+            "espn-rivalry"
+          ]
+        },
+        {
+          "id": "admitted",
+          "text": "In 2019 Maradona said he knew it was his hand, and compared it to symbolic revenge against the English.",
+          "status": "settled",
+          "sources": [
+            "espn-rivalry"
+          ]
+        },
+        {
+          "id": "second-goal",
+          "text": "Four minutes later he scored a solo goal widely ranked among the best ever.",
+          "status": "settled",
+          "sources": [
+            "espn-rivalry",
+            "espn-uk"
+          ]
+        },
+        {
+          "id": "robbery-1966",
+          "text": "Argentina calls its 1966 defeat by England the theft of the century.",
+          "status": "settled",
+          "sources": [
+            "espn-rivalry"
+          ]
+        },
+        {
+          "id": "semi-2026",
+          "text": "Argentina beat England 2-1 in the World Cup semi-final on 15 July 2026.",
+          "status": "settled",
+          "sources": [
+            "reuters-banner"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "espn-rivalry",
+          "publisher": "ESPN",
+          "title": "Why England vs. Argentina is World Cup's best, angriest, most chaotic rivalry",
+          "url": "https://global.espn.com/football/story/_/id/49353029/england-argentina-world-cup-rivalry-antonio-rattin-diego-maradona-hand-god-michael-owen-david-beckham",
+          "origin": "INT",
+          "read": "page",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "elgrafico",
+          "publisher": "El Gráfico",
+          "title": "Maradona, Malvinas y la rabia de Shilton por la trampa",
+          "url": "https://www.elgrafico.com.ar/articulo/1102/87634/maradona-malvinas-y-la-rabia-de-shilton-por-la-trampa",
+          "origin": "AR",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "perfil-86",
+          "publisher": "Perfil",
+          "title": "México 86: el simbolismo de los dos goles de Maradona ante Inglaterra",
+          "url": "https://www.perfil.com/noticias/deportes/mexico-86-el-simbolismo-de-los-dos-goles-de-maradona-ante-inglaterra-a35.phtml",
+          "origin": "AR",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "espn-uk",
+          "publisher": "ESPN UK",
+          "title": "World Cup Classic Matches: Argentina 2-1 England (1986 quarterfinal)",
+          "url": "https://www.espn.co.uk/football/blog/name/93/post/1845156/headline",
+          "origin": "GB",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "reuters-banner",
+          "publisher": "Reuters, via Yahoo News UK",
+          "title": "Argentine players brandish political Falklands flag after England match",
+          "url": "https://uk.news.yahoo.com/soccer-argentine-players-brandish-political-215752914.html",
+          "origin": "GB",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "sensitivity": "Often linked to the 1982 war. The prompts leave the war out; players may raise it themselves.",
+      "prompts": [
+        {
+          "id": "A",
+          "text": {
+            "AR": "Hand of God: genius or cheating?",
+            "GB": "Hand of God: genius or cheating?"
+          },
+          "claims": [
+            "handball"
+          ]
+        },
+        {
+          "id": "B",
+          "text": {
+            "AR": "Was Maradona a cheat?",
+            "GB": "Was Maradona a cheat?"
+          },
+          "claims": [
+            "handball",
+            "admitted"
+          ]
+        }
+      ],
+      "status": "in_review",
+      "rejection": null,
+      "reviews": [],
+      "volatility": "settled",
+      "lastVerified": "2026-12-22",
+      "verifyBy": "2028-12-22",
+      "methodologyVersion": "0.2",
+      "tests": {
+        "instant": true,
+        "familiar": true,
+        "splits": true,
+        "fair": true,
+        "fresh": true,
+        "note": "Famous in both countries, judged from coverage and not a poll. UK players outside England may side with Argentina, which is fine."
+      }
+    },
+    {
+      "id": "malvinas-banner-football",
+      "category": "Sport",
+      "subject": "Politics on the football pitch",
+      "bankTopic": null,
+      "disagreement": "After beating England in the 2026 World Cup semi-final, Argentina's players held up a banner reading \"Las Malvinas son Argentinas\". Was that patriotism, or politics that has no place in a football match?",
+      "whyItMatters": {
+        "AR": "The slogan is a statement of national identity, often seen and sung at matches.",
+        "GB": "It turned a painful defeat into a political statement."
+      },
+      "perspectives": {
+        "AR": {
+          "argument": "Players represent their country, and this is the one thing the whole country agrees on.",
+          "dissent": "Not researched further, because the issue was rejected."
+        },
+        "GB": {
+          "argument": "The rules forbid political statements, and a beaten opponent should not be used for one.",
+          "dissent": "Not researched further, because the issue was rejected."
+        }
+      },
+      "tension": "Football celebrates national pride, but punishes its players for expressing it.",
+      "relevanceToday": "Recent and widely reported in July 2026.",
+      "claims": [
+        {
+          "id": "banner-2026",
+          "text": "Argentina players held up the banner after beating England 2-1 on 15 July 2026.",
+          "status": "settled",
+          "sources": [
+            "reuters-banner",
+            "iwf"
+          ]
+        },
+        {
+          "id": "fine-2014",
+          "text": "FIFA fined the Argentine FA for the same banner in 2014.",
+          "status": "settled",
+          "sources": [
+            "si"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "reuters-banner",
+          "publisher": "Reuters, via Yahoo News UK",
+          "title": "Argentine players brandish political Falklands flag after England match",
+          "url": "https://uk.news.yahoo.com/soccer-argentine-players-brandish-political-215752914.html",
+          "origin": "GB",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "iwf",
+          "publisher": "Inside World Football",
+          "title": "Argentina celebrate England win with a Malvinas banner and sing song",
+          "url": "https://www.insideworldfootball.com/2026/07/16/argentina-banner-las-malvinas-falkland-islands-world-cup-2026/",
+          "origin": "INT",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        },
+        {
+          "id": "si",
+          "publisher": "Associated Press, via Sports Illustrated",
+          "title": "FIFA fines Argentina for protest banner",
+          "url": "https://www.si.com/soccer/2014/07/25/ap-soc-fifa-argentina-sanctions",
+          "origin": "INT",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "sensitivity": "Connected to the 1982 war.",
+      "prompts": [],
+      "status": "rejected",
+      "rejection": {
+        "code": "duplicate",
+        "reason": "Leads straight to the same argument as falklands-sovereignty, which is stronger. It could be reconsidered as a general topic about politics in sport."
+      },
+      "reviews": [],
+      "volatility": "slow",
+      "lastVerified": "2026-12-22",
+      "verifyBy": "2027-12-22",
+      "methodologyVersion": "0.2",
+      "tests": {
+        "instant": true,
+        "familiar": true,
+        "splits": true,
+        "fair": true,
+        "fresh": false,
+        "note": "Turns into the Falklands argument within two messages."
+      }
+    },
+    {
+      "id": "antarctic-claims",
+      "category": "Politics",
+      "subject": "Overlapping claims in Antarctica",
+      "bankTopic": null,
+      "disagreement": "Britain and Argentina claim overlapping parts of Antarctica. The Antarctic Treaty leaves the claims unresolved.",
+      "whyItMatters": {
+        "AR": "It is presented as part of the same national territory as the islands.",
+        "GB": "It matters to scientists and diplomats, but is barely discussed in public."
+      },
+      "perspectives": {
+        "AR": {
+          "argument": "The territory is a continuation of Argentina's own.",
+          "dissent": "Not researched further, because the issue was rejected."
+        },
+        "GB": {
+          "argument": "Britain claimed it first, in 1908.",
+          "dissent": "Not researched further, because the issue was rejected."
+        }
+      },
+      "tension": "Two countries claim land that neither can govern and most of the world does not recognise.",
+      "relevanceToday": "Dormant while the treaty is in force.",
+      "claims": [
+        {
+          "id": "overlap",
+          "text": "The claims of Argentina, Chile and the United Kingdom overlap.",
+          "status": "settled",
+          "sources": [
+            "aad"
+          ]
+        },
+        {
+          "id": "treaty",
+          "text": "The treaty freezes existing claims and allows no new ones while it is in force.",
+          "status": "settled",
+          "sources": [
+            "aad"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "aad",
+          "publisher": "Australian Antarctic Program",
+          "title": "Antarctic territorial claims",
+          "url": "https://www.antarctica.gov.au/law-and-treaty/history/antarctic-territorial-claims",
+          "origin": "INT",
+          "read": "snippet",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "sensitivity": null,
+      "prompts": [],
+      "status": "rejected",
+      "rejection": {
+        "code": "unfamiliar",
+        "reason": "A real dispute, but British players would need it explained before they could argue about it."
+      },
+      "reviews": [],
+      "volatility": "slow",
+      "lastVerified": "2026-12-22",
+      "verifyBy": "2027-12-22",
+      "methodologyVersion": "0.2",
+      "tests": {
+        "instant": false,
+        "familiar": false,
+        "splits": false,
+        "fair": true,
+        "fresh": true,
+        "note": "Few people know the claims exist."
+      }
+    }
+  ]
+}

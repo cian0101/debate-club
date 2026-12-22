@@ -14,5 +14,5 @@
     "types": ["node"],
     "paths": { "@shared": ["../shared/types/index.ts"] }
   },
-  "include": ["src", "../shared", "../tests"]
+  "include": ["src", "../shared", "../tests", "../editorial"]
 }

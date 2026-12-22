@@ -16,7 +16,8 @@
     "start": "npm run start -w server",
     "typecheck": "tsc -p client && tsc -p server",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "editorial": "tsx editorial/report.ts"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
