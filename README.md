@@ -39,7 +39,19 @@ Each tab is a separate stranger, so two windows of the same browser work.
 
 Everything has a sensible default. To change something, copy `.env.example` to `.env`; each setting is explained there.
 
-If you deploy behind a reverse proxy, set `TRUST_PROXY_HOPS`, or every visitor will appear to come from the proxy.
+## Putting it online
+
+`render.yaml` describes the whole setup for [Render](https://render.com): an always-on instance and a small disk for abuse reports.
+
+1. In the Render dashboard, choose **New**, then **Blueprint**, and pick this repository.
+2. Enter a contact email when asked. It is shown publicly on the rules page.
+3. Approve the plan and wait for the first deploy.
+
+Pushing to `main` does not deploy by itself, because a restart ends every debate and resets the day's votes. When you are ready, press **Manual Deploy**. Just after midnight UTC loses the least.
+
+To read reports, open the service's **Shell** and run `cat /var/data/reports.jsonl`. Delete them once dealt with.
+
+On another host, set `CLIENT_IP_HEADER` or `TRUST_PROXY_HOPS`, or every visitor will appear to come from the proxy.
 
 ## How it is organised
 
@@ -82,7 +94,7 @@ A debate between opposite votes opens on the daily question. One between people 
 
 ## Privacy
 
-- IP addresses are used once, to look up a country, and are never stored or logged by the app.
+- IP addresses are used to look up a country and to limit floods. They are never written down: only a scrambled version is kept, in memory, for about ten minutes after someone leaves.
 - A session lasts as long as its tab. Nothing recognises a returning visitor.
 - Votes are kept as totals. An opponent sees how you voted; nobody else can.
 - Your detected country is shown to opponents only if you represent a different one, and you can hide it. They are not told if you do.
@@ -94,8 +106,8 @@ A debate between opposite votes opens on the daily question. One between people 
 - Everything is in memory. Restarting the server ends all debates and resets the day's votes, and only one server instance can run. Choose a host that does not put the app to sleep.
 - Opening another tab allows another vote, or arguing with yourself. Results are for fun, not for measuring opinion.
 - Blocks last as long as the visit. Someone who opens a new tab counts as a new person.
-- Rate limits are per session, not per IP address. Add limits at the proxy before a public launch.
-- There is no automatic filtering of abusive messages. Moderation is report and block only.
+- The message filter catches obvious English slurs and links. Everything else relies on report and block.
+- The over-18s notice is a notice. It does not check anyone's age.
 - Country is approximate, and a VPN changes it.
 
 ## Credits

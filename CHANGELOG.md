@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 - 2026-12-22
+
+- Ready to host: `render.yaml`, and country detection that works behind the host's proxy.
+- Limits on how many connections one address can hold and open.
+- Slurs and links are blocked in messages.
+- Rules and privacy page, and an over-18s notice beside the debate button.
+- Search engines are asked to stay away until `ALLOW_INDEXING` is set.
+
 ## 1.3.0 - 2026-12-22
 
 There was no 1.2.0: the redesign planned for it is part of this release.

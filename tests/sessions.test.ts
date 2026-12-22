@@ -26,9 +26,20 @@ describe('country detection', () => {
   });
 
   it('ignores X-Forwarded-For unless a proxy is trusted', () => {
-    expect(clientIp(request('::ffff:5.6.7.8', '1.1.1.1'), 0)).toBe('5.6.7.8');
-    expect(clientIp(request('10.0.0.1', '1.1.1.1, 5.6.7.8'), 1)).toBe('5.6.7.8');
-    expect(clientIp(request('10.0.0.1'), 1)).toBe('10.0.0.1');
+    const hops = (trustProxyHops: number) => ({ clientIpHeader: null, trustProxyHops });
+    expect(clientIp(request('::ffff:5.6.7.8', '1.1.1.1'), hops(0))).toBe('5.6.7.8');
+    expect(clientIp(request('10.0.0.1', '1.1.1.1, 5.6.7.8'), hops(1))).toBe('5.6.7.8');
+    expect(clientIp(request('10.0.0.1'), hops(1))).toBe('10.0.0.1');
+  });
+
+  it("uses the host's own header when there is one, and ignores nonsense in it", () => {
+    const config = { clientIpHeader: 'cf-connecting-ip', trustProxyHops: 0 };
+    const req = request('10.0.0.1', '1.1.1.1');
+    expect(clientIp(req, config)).toBe('10.0.0.1');
+    req.headers['cf-connecting-ip'] = '5.6.7.8';
+    expect(clientIp(req, config)).toBe('5.6.7.8');
+    req.headers['cf-connecting-ip'] = 'nonsense';
+    expect(clientIp(req, config)).toBe('10.0.0.1');
   });
 });
 

@@ -13,9 +13,9 @@ Provisional. Nothing here is a commitment.
 
 ## Before a public launch
 
-- Rate limiting per IP address, at the proxy.
-- A routine for reviewing abuse reports, and automatic filtering of the worst messages.
-- An age policy, terms and a privacy notice.
+- Online Safety Act: an illegal content risk assessment and a children's access assessment, using Ofcom's guidance.
+- A routine for reading abuse reports.
+- Set `ALLOW_INDEXING=true`.
 
 ## Where later features attach
 

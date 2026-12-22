@@ -17,6 +17,8 @@ const config: Config = {
   production: false,
   port: 0,
   trustProxyHops: 0,
+  clientIpHeader: 'x-test-ip',
+  allowIndexing: false,
   allowCountryOverride: true,
   sameCountryWaitMs: 300,
   rematchWaitMs: 200,
@@ -138,6 +140,23 @@ describe('connecting', () => {
     await connect('GB', ready.token);
     await a.next('session:replaced');
     expect(app.sessions.onlineCount).toBe(1);
+  });
+});
+
+describe('connection limit', () => {
+  it('refuses a flood from one address, and leaves others alone', async () => {
+    const open = (ip: string) =>
+      new Promise<boolean>((resolve) => {
+        const socket = io(url, {
+          transports: ['websocket'], forceNew: true, reconnection: false, extraHeaders: { 'x-test-ip': ip },
+        });
+        clients.push(new Client(socket));
+        socket.on('connect', () => resolve(true));
+        socket.on('connect_error', () => resolve(false));
+      });
+    const flood = await Promise.all(Array.from({ length: 30 }, () => open('8.8.8.8')));
+    expect(flood.filter(Boolean)).toHaveLength(25);
+    expect(await open('1.1.1.1')).toBe(true);
   });
 });
 
@@ -331,6 +350,14 @@ describe('conversation', () => {
     (a.socket as any).emit('debate:resign');
     (a.socket as any).emit('topic:request', 1, 2, 3);
     expect((await a.say(id, 'still here')).ok).toBe(true);
+  });
+
+  it('blocks slurs and links without ending the debate', async () => {
+    const { a, b, id } = await debate();
+    expect((await a.say(id, 'look at www.example.com')).error).toMatch(/Links/);
+    expect((await a.say(id, 'kys')).ok).toBe(false);
+    expect((await a.say(id, 'that is bollocks')).ok).toBe(true);
+    expect((await b.next('debate:message')).message.text).toBe('that is bollocks');
   });
 
   it('rate limits floods', async () => {
