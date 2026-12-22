@@ -5,6 +5,8 @@
 - New look: the flags are the only colour, and the question is set like a tabloid headline.
 - The opponent's side turns through flags on the landing page, and spins while searching.
 - On wide screens the question sits beside the conversation instead of above it.
+- Phone layout built for thumbs: the main button is always on screen, and the header and question shrink to make room for the chat when the keyboard opens.
+- `npm run dev:phone` opens the development app to phones on the same Wi-Fi.
 
 ## 1.1.0 - 2026-12-22
 

@@ -61,9 +61,13 @@ export function Messages({
           following.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX;
           if (following.current) setUnread(false);
         }}
+        // Tapping the conversation puts the keyboard away, as in any messaging app.
+        onPointerUp={(e) => {
+          if (e.pointerType === 'touch') (document.activeElement as HTMLElement | null)?.blur();
+        }}
         className="relative h-full overflow-y-auto overscroll-contain"
       >
-        <div className="flex min-h-full flex-col justify-end gap-2 px-3 pt-4 pb-1 lg:px-6">
+        <div className="flex min-h-full flex-col justify-end gap-2 px-3 pt-4 pb-1 lg:px-6 short:pt-2">
           <div role="log" aria-label="Conversation" className="flex flex-col gap-1.5">
             {messages.length === 0 && (
               <p className="py-6 text-center text-muted">The floor is open. Make your case.</p>
@@ -85,7 +89,7 @@ export function Messages({
               />
             ))}
           </div>
-          <p className="h-5 text-sm text-muted" aria-live="polite">
+          <p className="h-6 text-sm text-muted" aria-live="polite">
             {opponentTyping && `${opponentName} is typing…`}
           </p>
         </div>
@@ -115,10 +119,10 @@ function Message({
   const mine = author === 'you';
   return (
     <div className={`flex gap-2 ${mine ? 'flex-row-reverse' : ''} ${flag ? 'mt-2 first:mt-0' : ''}`}>
-      <span className="w-7 shrink-0 pt-2">
+      <span className={`w-7 shrink-0 pt-2 ${mine ? 'max-sm:hidden' : ''}`}>
         {flag && <Flag code={flag} className="aspect-[4/3] w-7 text-sm ring-1 ring-black/20" />}
       </span>
-      <div className={`flex max-w-[80%] min-w-0 flex-col ${mine ? 'items-end' : 'items-start'}`}>
+      <div className={`flex max-w-[84%] min-w-0 sm:max-w-[80%] flex-col ${mine ? 'items-end' : 'items-start'}`}>
         <p
           className={`rounded-sm px-3.5 py-2 leading-normal wrap-anywhere whitespace-pre-wrap ${
             mine ? 'bg-black text-white' : 'bg-white'

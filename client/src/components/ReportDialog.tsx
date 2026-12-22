@@ -34,10 +34,10 @@ export function ReportDialog({ debateOver, onReport, onBlock, onClose }: Props) 
       onCancel={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-labelledby="report-title"
-      className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-sm p-0 backdrop:bg-black/70"
+      className="m-auto w-[min(26rem,100vw)] max-w-none rounded-sm max-sm:mb-0 max-sm:w-full p-0 backdrop:bg-black/70"
     >
       <form
-        className="flex flex-col gap-4 p-5"
+        className="flex flex-col gap-4 p-5 max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))]"
         onSubmit={(e) => {
           e.preventDefault();
           if (reason) onReport(reason);
@@ -53,24 +53,24 @@ export function ReportDialog({ debateOver, onReport, onBlock, onClose }: Props) 
         <fieldset className="flex flex-col">
           <legend className="sr-only">What happened?</legend>
           {Object.entries(REASONS).map(([value, label]) => (
-            <label key={value} className="flex min-h-11 cursor-pointer items-center gap-3">
+            <label key={value} className="flex min-h-12 cursor-pointer items-center gap-3">
               <input
                 type="radio"
                 name="reason"
                 value={value}
                 checked={reason === value}
                 onChange={() => setReason(value as ReportReason)}
-                className="size-4 accent-black"
+                className="size-5 accent-black"
               />
               {label}
             </label>
           ))}
         </fieldset>
         <div className="flex flex-col gap-2">
-          <Button look="primary" type="submit" disabled={!reason}>
+          <Button look="primary" type="submit" disabled={!reason} className="min-h-12">
             Report{andLeave}
           </Button>
-          <Button onClick={onBlock}>Block{andLeave}</Button>
+          <Button onClick={onBlock} className="min-h-12">Block{andLeave}</Button>
           <Button look="quiet" onClick={onClose}>
             Cancel
           </Button>

@@ -25,7 +25,7 @@ export function Lobby({ state, actions }: { state: State; actions: Actions }) {
       </header>
 
       <main className="flex flex-1 flex-col">
-        <div className="grid h-[34vh] min-h-52 grid-cols-2 grid-rows-[minmax(0,1fr)_auto] gap-x-1 bg-black lg:h-[46vh]">
+        <div className="grid min-h-40 flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)_auto] gap-x-1 bg-black lg:h-[46vh] lg:flex-none">
           <Side
             role="Opponent"
             name={searching ? 'Searching…' : 'Could be anyone'}
@@ -38,17 +38,17 @@ export function Lobby({ state, actions }: { state: State; actions: Actions }) {
           />
         </div>
 
-        <div className="flex flex-1 flex-col justify-center gap-x-16 gap-y-6 px-4 py-8 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="flex flex-col gap-x-16 gap-y-4 px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-y-6 sm:py-8 lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <h1
             role={searching ? 'status' : undefined}
-            className="headline text-6xl text-balance sm:text-8xl lg:max-w-[17ch] lg:text-[clamp(4.5rem,8.4vw,10rem)]"
+            className="headline text-[clamp(3rem,min(17.5vw,9.5dvh),6rem)] text-balance lg:max-w-[17ch] lg:text-[clamp(4.5rem,8.4vw,10rem)]"
           >
             {searching ? 'Finding someone who disagrees' : 'The world disagrees with you.'}
           </h1>
-          <div className="flex max-w-sm flex-col items-start gap-5 lg:shrink-0">
-            <p className="text-lg leading-normal text-pretty">
+          <div className="flex flex-col items-start gap-4 sm:max-w-sm sm:gap-5 lg:shrink-0">
+            <p className="leading-normal text-pretty sm:text-lg">
               {!searching
-                ? 'Get matched with a stranger from another country and argue about one question, live. No account, no names. Just your flag.'
+                ? 'Argue with a stranger from another country about one question, live. No account, no names.'
                 : connected
                   ? 'Looking for another country first. The debate starts as soon as we find someone.'
                   : 'Connection lost. We will put you back in the queue as soon as it returns.'}
@@ -59,7 +59,7 @@ export function Lobby({ state, actions }: { state: State; actions: Actions }) {
               </p>
             )}
             {searching ? (
-              <Button onClick={actions.cancelSearch} large>
+              <Button onClick={actions.cancelSearch} large className="max-sm:w-full">
                 Cancel
               </Button>
             ) : (

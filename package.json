@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n server,client -c green,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:phone": "concurrently -k -n server,client -c green,magenta \"npm run dev -w server\" \"npm run dev -w client -- --host\"",
     "build": "npm run typecheck && npm run build -w client && npm run build -w server",
     "start": "npm run start -w server",
     "typecheck": "tsc -p client && tsc -p server",

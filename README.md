@@ -29,6 +29,7 @@ In development each tab is a separate participant, so two windows of the same br
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Server and client with live reload |
+| `npm run dev:phone` | The same, but also open to phones on your Wi-Fi. Use the Network address it prints |
 | `npm test` | All automated tests |
 | `npm run typecheck` | Type-checks client, server and tests |
 | `npm run build` | Type-checks, then builds both for production |
