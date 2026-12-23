@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1 - 2026-12-23
+
+- Networks that block WebSockets now fall back to ordinary requests, instead of never connecting.
+
 ## 1.7.0 - 2026-12-23
 
 First live beta. No new features.

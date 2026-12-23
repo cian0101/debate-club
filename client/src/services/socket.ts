@@ -8,6 +8,8 @@ const country = new URLSearchParams(window.location.search).get('country') ?? un
 export const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io({
   autoConnect: false,
   transports: ['websocket', 'polling'],
+  // Without this, a network that blocks WebSockets never gets as far as the second one.
+  tryAllTransports: true,
   reconnectionDelay: 500,
   reconnectionDelayMax: 3000,
   // A function, so that every reconnection sends the latest token.
