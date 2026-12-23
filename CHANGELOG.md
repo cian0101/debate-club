@@ -8,6 +8,7 @@ First live beta. No new features.
 - The limit on connections from one address now counts ones that never finish connecting.
 - Other websites can no longer use the server, and a socket that floods it is cut off.
 - A ceiling of 2,000 connections, and a limit on how many reports one visitor can save.
+- Country names no longer clip at the top of a debate on narrow phones.
 - Shuts down within three seconds when a new version replaces it.
 
 ## 1.6.0 - 2026-12-22

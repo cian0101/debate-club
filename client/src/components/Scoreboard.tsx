@@ -11,10 +11,10 @@ interface Props {
 /** Opponent left, you right: the same sides as the messages. */
 export function Scoreboard({ you, opponent, opponentNote }: Props) {
   const side = 'flex h-full min-w-0 flex-1 items-center gap-2.5 sm:gap-4 lg:gap-6';
-  const flag = 'h-full text-4xl';
+  const flag = 'h-full text-4xl max-[24rem]:text-2xl';
   const name =
-    'headline line-clamp-2 pb-[0.12em] text-xl text-balance sm:text-4xl lg:text-5xl short:line-clamp-1 short:text-lg';
-  const role = 'text-xs text-neutral-300 sm:text-sm';
+    'headline line-clamp-2 pb-[0.12em] text-xl text-balance sm:text-4xl lg:text-5xl short:line-clamp-1 short:text-lg short:max-[24rem]:text-base';
+  const role = 'text-xs whitespace-nowrap text-neutral-300 sm:text-sm';
 
   return (
     <div className="flex h-16 shrink-0 items-center gap-3 bg-black text-white sm:h-24 lg:h-28 short:h-9">
