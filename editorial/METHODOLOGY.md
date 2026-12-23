@@ -114,8 +114,11 @@ Record each decision with its reason. When the same reason comes up three times,
 
 - **0.5 to 0.6:** School debate topics are easy to answer and easy to walk away from. Put the reader in it: "would you" beats "should people", and a specific choice beats a general principle.
 
+- **0.6 to 0.7:** For the daily question, short and blunt wins: six words or fewer, no scenario. Long ones belong later in a debate.
+
 ### History
 
+- **0.7** (2026-12-23): Fourth review recorded. The daily question is short.
 - **0.6** (2026-12-23): Third review recorded. Ask about the reader, not the topic.
 - **0.5** (2026-12-22): Second review recorded. Fame is not enough; the two sides must disagree.
 - **0.4** (2026-12-22): Added the angle, and split country questions into Versus and Beef.

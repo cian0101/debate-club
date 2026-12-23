@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 - 2026-12-23
+
+- 12 new questions, all six words or fewer, spread through the daily schedule from 25 December. 85 questions in all.
+
 ## 1.8.1 - 2026-12-23
 
 - The bluntest approved questions are now the daily ones first. Long ones and mild ones are further back.

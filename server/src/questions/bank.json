@@ -448,6 +448,90 @@
     "generic": "Should your parents leave you their house?"
   },
   {
+    "id": "general-country-racist",
+    "category": "National identity",
+    "subject": "Racism in your country",
+    "level": "society",
+    "generic": "Is your country racist?"
+  },
+  {
+    "id": "general-religion-lie",
+    "category": "Religion",
+    "subject": "Is religion a lie?",
+    "level": "deep",
+    "generic": "Is religion a lie?"
+  },
+  {
+    "id": "general-porn-cheating",
+    "category": "Relationships",
+    "subject": "Porn and cheating",
+    "level": "personal",
+    "generic": "Is porn cheating?"
+  },
+  {
+    "id": "general-immigration-control",
+    "category": "Immigration",
+    "subject": "Immigration",
+    "level": "society",
+    "generic": "Is immigration out of control?"
+  },
+  {
+    "id": "general-all-drugs",
+    "category": "Law",
+    "subject": "Legalising all drugs",
+    "level": "society",
+    "generic": "Should all drugs be legal?"
+  },
+  {
+    "id": "general-torture",
+    "category": "Morality",
+    "subject": "Torture",
+    "level": "deep",
+    "generic": "Is torture ever OK?"
+  },
+  {
+    "id": "general-feminism",
+    "category": "Social issues",
+    "subject": "Feminism",
+    "level": "society",
+    "generic": "Is feminism still needed?"
+  },
+  {
+    "id": "general-prostitution",
+    "category": "Law",
+    "subject": "Prostitution",
+    "level": "deep",
+    "generic": "Should prostitution be legal?"
+  },
+  {
+    "id": "general-kill-for-family",
+    "category": "Family",
+    "subject": "Killing for your family",
+    "level": "deep",
+    "generic": "Would you kill for your family?"
+  },
+  {
+    "id": "general-climate-exaggerated",
+    "category": "Environment",
+    "subject": "Climate change",
+    "level": "society",
+    "generic": "Is climate change exaggerated?"
+  },
+  {
+    "id": "general-monogamy",
+    "category": "Relationships",
+    "subject": "Monogamy",
+    "level": "personal",
+    "generic": "Is monogamy unnatural?"
+  },
+  {
+    "id": "general-landlords",
+    "category": "Money",
+    "subject": "Landlords",
+    "level": "society",
+    "generic": "Should landlords exist?"
+  },
+  {
     "id": "versus-ashamed",
     "category": "History",
     "subject": "Whose past is worse",
