@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.2 - 2026-12-23
+
+- After 6 seconds, anyone waiting is matched, even with the same vote. It used to take 20 seconds and a button press from both sides. Opposite votes still come first.
+- Says so when you are the only one online.
+
 ## 1.7.1 - 2026-12-23
 
 - Networks that block WebSockets now fall back to ordinary requests, instead of never connecting.
