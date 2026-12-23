@@ -25,7 +25,7 @@ describe('schedule', () => {
     const first = Date.parse(schedule.start) / DAY;
     for (let i = 0; i < schedule.topics.length; i++) {
       const question = topicFor(first + i).generic!;
-      expect(question).toMatch(/^(Is|Are|Does|Do|Should|Would|Can|Could|Has|Did|Will) /);
+      expect(question).toMatch(/^(If .+, would|Is|Are|Does|Do|Should|Would|Can|Could|Has|Did|Will) /);
       expect(question).not.toMatch(/ or /);
     }
     expect(topicFor(first + schedule.topics.length)).toBe(topicFor(first));

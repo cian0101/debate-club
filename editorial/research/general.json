@@ -1273,5 +1273,485 @@
         "reasons": "Agreed with the recommendation to drop the weakest three."
       }
     ]
+  },
+  {
+    "id": "stranger-ten-million",
+    "category": "Morality",
+    "subject": "A life for £10 million",
+    "question": "Would you let a stranger die for £10 million if nobody ever found out?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "dog-or-stranger",
+    "category": "Morality",
+    "subject": "Your dog against a stranger",
+    "question": "Would you save your dog over a stranger?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "partner-weight",
+    "category": "Relationships",
+    "subject": "A partner who gains weight",
+    "question": "Would you leave your partner if they got really fat?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "hate-country-leave",
+    "category": "National identity",
+    "subject": "Hating your own country",
+    "question": "Should people who hate their country leave it?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "turn-in-child",
+    "category": "Family",
+    "subject": "Your child and murder",
+    "question": "Would you turn in your own child for murder?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "cheating-friend",
+    "category": "Relationships",
+    "subject": "A friend being cheated on",
+    "question": "Would you tell your best friend their partner is cheating?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "care-home",
+    "category": "Family",
+    "subject": "Care homes",
+    "question": "Would you put your mum in a care home?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "cut-off-parents",
+    "category": "Family",
+    "subject": "Cutting off your parents",
+    "question": "Is it OK to cut off your parents?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "friend-million",
+    "category": "Relationships",
+    "subject": "Your best friend for £1 million",
+    "question": "Would you take £1 million to never see your best friend again?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "leave-for-double",
+    "category": "National identity",
+    "subject": "Leaving for money",
+    "question": "Would you leave your country forever for double the pay?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "found-money",
+    "category": "Money",
+    "subject": "Finding £500",
+    "question": "If you found £500 in the street, would you keep it?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "partner-past",
+    "category": "Relationships",
+    "subject": "Your partner's past",
+    "question": "Does it matter how many people your partner has slept with?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "country-better",
+    "category": "National identity",
+    "subject": "Is your country better?",
+    "question": "Is your country better than most?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "report-brother",
+    "category": "Family",
+    "subject": "Benefit fraud in the family",
+    "question": "Would you report your own brother for benefit fraud?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "ex-friends",
+    "category": "Relationships",
+    "subject": "Friends with an ex",
+    "question": "Is staying friends with your ex disrespectful?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "speak-language",
+    "category": "Immigration",
+    "subject": "Speaking the language",
+    "question": "Should you have to speak the language to live somewhere?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "earns-nothing",
+    "category": "Relationships",
+    "subject": "Dating someone with no income",
+    "question": "Would you date someone who earns nothing?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "owe-parents",
+    "category": "Family",
+    "subject": "What you owe your parents",
+    "question": "Do you owe your parents anything?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "struggling-100k",
+    "category": "Money",
+    "subject": "Struggling on £100k",
+    "question": "Is anyone earning £100k who says they're struggling lying?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
+  },
+  {
+    "id": "parents-house",
+    "category": "Family",
+    "subject": "Inheriting the house",
+    "question": "Should your parents leave you their house?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 20."
+      }
+    ]
   }
 ]

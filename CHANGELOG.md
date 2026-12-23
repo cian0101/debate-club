@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0 - 2026-12-23
+
+- 20 new questions that ask what you would do, not what you think of a topic. They are the daily question from 24 December, ahead of the older ones. 73 questions in all.
+
 ## 1.7.2 - 2026-12-23
 
 - After 6 seconds, anyone waiting is matched, even with the same vote. It used to take 20 seconds and a button press from both sides. Opposite votes still come first.
