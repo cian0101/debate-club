@@ -112,8 +112,11 @@ Record each decision with its reason. When the same reason comes up three times,
 
 - **0.4 to 0.5:** Only the savage Versus questions were approved. Better food, better country and the other friendly ones were rejected. Research also showed that a famous issue can still fail: Canadians and Americans both overwhelmingly say no to a 51st state, so asking that starts nothing. Check polls for real disagreement between the two sides, not just fame.
 
+- **0.5 to 0.6:** School debate topics are easy to answer and easy to walk away from. Put the reader in it: "would you" beats "should people", and a specific choice beats a general principle.
+
 ### History
 
+- **0.6** (2026-12-23): Third review recorded. Ask about the reader, not the topic.
 - **0.5** (2026-12-22): Second review recorded. Fame is not enough; the two sides must disagree.
 - **0.4** (2026-12-22): Added the angle, and split country questions into Versus and Beef.
 - **0.3** (2026-12-22): First review recorded. Something must be at stake.

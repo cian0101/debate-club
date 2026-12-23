@@ -308,6 +308,146 @@
     "generic": "Should royal families be abolished?"
   },
   {
+    "id": "general-stranger-ten-million",
+    "category": "Morality",
+    "subject": "A life for £10 million",
+    "level": "deep",
+    "generic": "Would you let a stranger die for £10 million if nobody ever found out?"
+  },
+  {
+    "id": "general-dog-or-stranger",
+    "category": "Morality",
+    "subject": "Your dog against a stranger",
+    "level": "personal",
+    "generic": "Would you save your dog over a stranger?"
+  },
+  {
+    "id": "general-partner-weight",
+    "category": "Relationships",
+    "subject": "A partner who gains weight",
+    "level": "personal",
+    "generic": "Would you leave your partner if they got really fat?"
+  },
+  {
+    "id": "general-hate-country-leave",
+    "category": "National identity",
+    "subject": "Hating your own country",
+    "level": "society",
+    "generic": "Should people who hate their country leave it?"
+  },
+  {
+    "id": "general-turn-in-child",
+    "category": "Family",
+    "subject": "Your child and murder",
+    "level": "deep",
+    "generic": "Would you turn in your own child for murder?"
+  },
+  {
+    "id": "general-cheating-friend",
+    "category": "Relationships",
+    "subject": "A friend being cheated on",
+    "level": "personal",
+    "generic": "Would you tell your best friend their partner is cheating?"
+  },
+  {
+    "id": "general-care-home",
+    "category": "Family",
+    "subject": "Care homes",
+    "level": "deep",
+    "generic": "Would you put your mum in a care home?"
+  },
+  {
+    "id": "general-cut-off-parents",
+    "category": "Family",
+    "subject": "Cutting off your parents",
+    "level": "deep",
+    "generic": "Is it OK to cut off your parents?"
+  },
+  {
+    "id": "general-friend-million",
+    "category": "Relationships",
+    "subject": "Your best friend for £1 million",
+    "level": "personal",
+    "generic": "Would you take £1 million to never see your best friend again?"
+  },
+  {
+    "id": "general-leave-for-double",
+    "category": "National identity",
+    "subject": "Leaving for money",
+    "level": "personal",
+    "generic": "Would you leave your country forever for double the pay?"
+  },
+  {
+    "id": "general-found-money",
+    "category": "Money",
+    "subject": "Finding £500",
+    "level": "personal",
+    "generic": "If you found £500 in the street, would you keep it?"
+  },
+  {
+    "id": "general-partner-past",
+    "category": "Relationships",
+    "subject": "Your partner's past",
+    "level": "personal",
+    "generic": "Does it matter how many people your partner has slept with?"
+  },
+  {
+    "id": "general-country-better",
+    "category": "National identity",
+    "subject": "Is your country better?",
+    "level": "society",
+    "generic": "Is your country better than most?"
+  },
+  {
+    "id": "general-report-brother",
+    "category": "Family",
+    "subject": "Benefit fraud in the family",
+    "level": "deep",
+    "generic": "Would you report your own brother for benefit fraud?"
+  },
+  {
+    "id": "general-ex-friends",
+    "category": "Relationships",
+    "subject": "Friends with an ex",
+    "level": "personal",
+    "generic": "Is staying friends with your ex disrespectful?"
+  },
+  {
+    "id": "general-speak-language",
+    "category": "Immigration",
+    "subject": "Speaking the language",
+    "level": "society",
+    "generic": "Should you have to speak the language to live somewhere?"
+  },
+  {
+    "id": "general-earns-nothing",
+    "category": "Relationships",
+    "subject": "Dating someone with no income",
+    "level": "personal",
+    "generic": "Would you date someone who earns nothing?"
+  },
+  {
+    "id": "general-owe-parents",
+    "category": "Family",
+    "subject": "What you owe your parents",
+    "level": "deep",
+    "generic": "Do you owe your parents anything?"
+  },
+  {
+    "id": "general-struggling-100k",
+    "category": "Money",
+    "subject": "Struggling on £100k",
+    "level": "society",
+    "generic": "Is anyone earning £100k who says they're struggling lying?"
+  },
+  {
+    "id": "general-parents-house",
+    "category": "Family",
+    "subject": "Inheriting the house",
+    "level": "society",
+    "generic": "Should your parents leave you their house?"
+  },
+  {
     "id": "versus-ashamed",
     "category": "History",
     "subject": "Whose past is worse",
