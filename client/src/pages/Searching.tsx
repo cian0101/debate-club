@@ -1,22 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Button } from '../components/Button';
 import { FaceOff } from '../components/FaceOff';
 import { Header } from '../components/Header';
 import { myIdentity, type State } from '../hooks/state';
 import type { Actions } from '../hooks/useDebateClub';
 
-/** One vote can be far more popular than the other, so nobody is left waiting without a choice. */
-const OFFER_ANYONE_AFTER_MS = 20_000;
+/** People rarely wait long, so an opponent who agrees soon beats no opponent at all. */
+const ACCEPT_ANYONE_AFTER_MS = 6_000;
 
 export function Searching({ state, actions }: { state: State; actions: Actions }) {
-  const { connection, daily, anyone } = state;
-  const [waitedLong, setWaitedLong] = useState(false);
+  const { connection, daily, anyone, online } = state;
+  const { findOpponent } = actions;
   const other = daily?.myVote === 'yes' ? 'No' : 'Yes';
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setWaitedLong(true), OFFER_ANYONE_AFTER_MS);
+    if (anyone) return;
+    const timer = window.setTimeout(() => void findOpponent(true), ACCEPT_ANYONE_AFTER_MS);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [anyone, findOpponent]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -39,15 +40,10 @@ export function Searching({ state, actions }: { state: State; actions: Actions }
             <p className="leading-normal text-pretty sm:text-lg">
               {connection !== 'online'
                 ? 'Connection lost. We will put you back in the queue as soon as it returns.'
-                : waitedLong && !anyone
-                  ? `Nobody who said ${other} is free right now. Keep waiting, or argue about something else with anyone here.`
+                : online === 1
+                  ? "You're the only one here right now. Keep this page open, or send the link to someone you disagree with."
                   : 'The debate starts as soon as we find them. Keep this page open.'}
             </p>
-            {waitedLong && !anyone && (
-              <Button look="primary" large onClick={() => actions.findOpponent(true)} disabled={connection !== 'online'}>
-                Argue with anyone
-              </Button>
-            )}
             <Button onClick={actions.cancelSearch} large>
               Cancel
             </Button>
