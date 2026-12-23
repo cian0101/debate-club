@@ -29,6 +29,7 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
     res.setHeader('Content-Security-Policy', CSP);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
+    if (config.production) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
     if (!config.allowIndexing) res.setHeader('X-Robots-Tag', 'noindex');
     next();
   });
@@ -51,6 +52,7 @@ export function createApp(config: Config, report: ReportSink = fileReportSink(co
     // Quicker than the defaults, so that a dead connection is noticed within about 18 seconds.
     pingInterval: 10_000,
     pingTimeout: 8_000,
+    connectTimeout: 10_000,
   });
 
   const sessions = new SessionStore(config.sessionTtlMs);

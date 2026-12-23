@@ -9,7 +9,6 @@ export default defineConfig(({ mode }) => {
   const port = loadEnv(mode, root, 'PORT').PORT || '3001';
   // Written into rules.html. A public site has to say how to reach whoever runs it.
   const contact = process.env.VITE_CONTACT_EMAIL || loadEnv(mode, root).VITE_CONTACT_EMAIL;
-  if (!contact && process.env.RENDER) throw new Error('Set VITE_CONTACT_EMAIL before deploying.');
   process.env.VITE_CONTACT_EMAIL = contact || 'no contact address set yet';
   return {
     plugins: [react(), tailwindcss()],

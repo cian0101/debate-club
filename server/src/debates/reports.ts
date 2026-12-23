@@ -20,5 +20,7 @@ export function fileReportSink(file: string): ReportSink {
   return async (report) => {
     await mkdir(path.dirname(file), { recursive: true });
     await appendFile(file, JSON.stringify(report) + '\n', 'utf8');
+    // Only that one exists, so that the host's log shows there is something to read.
+    console.log(`Report saved: ${report.reason}`);
   };
 }

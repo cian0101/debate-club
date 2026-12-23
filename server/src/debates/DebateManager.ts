@@ -268,6 +268,9 @@ export class DebateManager {
     // Leave first. Getting away from abuse must not depend on the report being saved.
     this.block(session, debateId);
     if (debate.reportedBy.has(session.id)) return { ok: true };
+    if (!session.reportLimit.take()) {
+      return fail('You are out of the debate and they are blocked. That is a lot of reports, so this one was not saved.');
+    }
     debate.reportedBy.add(session.id);
     try {
       await this.options.report({

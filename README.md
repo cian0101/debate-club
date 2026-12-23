@@ -31,7 +31,7 @@ Each tab is a separate stranger, so two windows of the same browser work.
 | `npm run dev` | Server and client with live reload |
 | `npm run dev:phone` | The same, but also open to phones on your Wi-Fi. Use the Network address it prints |
 | `npm test` | All automated tests |
-| `npm run stats` | Which questions start arguments, best first |
+| `npm run stats` | Which questions start arguments, best first. Reads your own computer's totals, not the live site's |
 | `npm run typecheck` | Type-checks client, server and tests |
 | `npm run build` | Type-checks, then builds both for production |
 | `npm start` | Serves the built app at http://localhost:3001 |
@@ -42,15 +42,18 @@ Everything has a sensible default. To change something, copy `.env.example` to `
 
 ## Putting it online
 
-`render.yaml` describes the whole setup for [Render](https://render.com): an always-on instance and a small disk for abuse reports.
+The `Dockerfile` is the whole setup. On [Railway](https://railway.com):
 
-1. In the Render dashboard, choose **New**, then **Blueprint**, and pick this repository.
-2. Enter a contact email when asked. It is shown publicly on the rules page.
-3. Approve the plan and wait for the first deploy.
+1. New project from this GitHub repository.
+2. Add the variable `VITE_CONTACT_EMAIL`. It is shown publicly on the rules page, and the build stops without it.
+3. Attach a volume mounted at `/data`, for abuse reports. Railway tells the server where it is.
+4. Generate a public domain.
 
-Pushing to `main` does not deploy by itself, because a restart ends every debate and resets the day's votes. When you are ready, press **Manual Deploy**. Just after midnight UTC loses the least.
+Keep it to **one replica in one region**, with Serverless off: everything lives in memory. Turn automatic deploys off once it is live, because every deploy ends the running debates and resets the day's votes. Just after midnight UTC loses the least.
 
-To read reports, open the service's **Shell** and run `cat /var/data/reports.jsonl`. Delete them once dealt with. `npm run stats` in the same place shows how the questions are doing.
+The visitor's address comes from Railway's own `X-Real-IP` header. Do not put Cloudflare's proxy or another CDN in front, or everyone will appear to share one address. Use "DNS only".
+
+`Report saved` in the deploy log means there is a report to read. With the [Railway CLI](https://docs.railway.com/cli), `railway volume browse /` opens the volume; `reports.jsonl` holds one report per line. Delete them once dealt with.
 
 On another host, set `CLIENT_IP_HEADER` or `TRUST_PROXY_HOPS`, or every visitor will appear to come from the proxy.
 
@@ -100,7 +103,7 @@ A debate between opposite votes opens on the daily question. One between people 
 - Votes are kept as totals. An opponent sees how you voted; nobody else can.
 - Your detected country is shown to opponents only if you represent a different one, and you can hide it. They are not told if you do.
 - Conversations are held in memory and deleted two minutes after a debate ends.
-- The exception is a report: the last 30 messages of that debate are appended to `data/reports.jsonl`. Read that file to review reports, and delete entries once they are dealt with.
+- The exception is a report: the last 30 messages of that debate are appended to `reports.jsonl`. Read that file to review reports, and delete entries once they are dealt with.
 
 ## Known limitations
 

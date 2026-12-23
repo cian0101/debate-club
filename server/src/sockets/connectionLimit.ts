@@ -32,13 +32,16 @@ export class ConnectionLimit {
   private readonly key = randomBytes(32);
   private readonly seen = new Map<string, { open: number; bucket: TokenBucket; last: number }>();
 
+  /** Whether another connection would be refused, without counting this as one. */
+  isFull(ip: string): boolean {
+    const entry = this.seen.get(this.idFor(ip) ?? '');
+    return entry !== undefined && entry.open >= MAX_OPEN;
+  }
+
   /** Returns a function to call when the connection closes, or null if it should be refused. */
   open(ip: string, now = Date.now()): (() => void) | null {
-    // A private address means a developer, or a proxy that did not say who it was speaking for.
-    // Limiting that would lock everyone out together.
-    if (!isIP(ip) || internal.check(ip, isIPv6(ip) ? 'ipv6' : 'ipv4')) return () => {};
-
-    const id = createHmac('sha256', this.key).update(network(ip)).digest('base64');
+    const id = this.idFor(ip);
+    if (id === null) return () => {};
     let entry = this.seen.get(id);
     if (!entry) this.seen.set(id, (entry = { open: 0, bucket: new TokenBucket(MAX_BURST, PER_SECOND), last: now }));
     entry.last = now;
@@ -50,6 +53,13 @@ export class ConnectionLimit {
       closed = true;
       entry.open -= 1;
     };
+  }
+
+  private idFor(ip: string): string | null {
+    // A private address means a developer, or a proxy that did not say who it was speaking for.
+    // Limiting that would lock everyone out together.
+    if (!isIP(ip) || internal.check(ip, isIPv6(ip) ? 'ipv6' : 'ipv4')) return null;
+    return createHmac('sha256', this.key).update(network(ip)).digest('base64');
   }
 
   /** Forgets addresses with nothing open that have been quiet for ten minutes. */

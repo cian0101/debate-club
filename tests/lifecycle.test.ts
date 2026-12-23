@@ -1,5 +1,6 @@
 import type { AddressInfo } from 'node:net';
 import { io, type Socket } from 'socket.io-client';
+import { WebSocket as RawSocket } from 'ws';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   MAX_MESSAGE_LENGTH,
@@ -11,6 +12,7 @@ import {
 import { createApp } from '../server/src/app.ts';
 import type { Config } from '../server/src/config.ts';
 import type { Report } from '../server/src/debates/reports.ts';
+import { isOwnPage } from '../server/src/sockets/registerSockets.ts';
 import { questionFor, TOPICS } from '../server/src/questions/QuestionEngine.ts';
 
 const config: Config = {
@@ -18,6 +20,7 @@ const config: Config = {
   port: 0,
   trustProxyHops: 0,
   clientIpHeader: 'x-test-ip',
+  maxConnections: 100,
   allowIndexing: false,
   allowCountryOverride: true,
   sameCountryWaitMs: 300,
@@ -159,6 +162,53 @@ describe('connection limit', () => {
     const flood = await Promise.all(Array.from({ length: 30 }, () => open('8.8.8.8')));
     expect(flood.filter(Boolean)).toHaveLength(25);
     expect(await open('1.1.1.1')).toBe(true);
+  });
+});
+
+describe('hostile connections', () => {
+  /** A bare WebSocket that gets through the front door but never introduces itself. */
+  const knock = (headers: Record<string, string> = {}) =>
+    new Promise<RawSocket | null>((resolve) => {
+      const raw = new RawSocket(`${url.replace('http', 'ws')}/socket.io/?EIO=4&transport=websocket`, { headers });
+      raw.on('open', () => resolve(raw));
+      raw.on('error', () => resolve(null));
+    });
+
+  it('counts connections that never say hello', async () => {
+    const raws = await Promise.all(Array.from({ length: 40 }, () => knock({ 'x-test-ip': '8.8.8.8' })));
+    await wait(100);
+    expect(raws.filter((r) => r?.readyState === RawSocket.OPEN)).toHaveLength(25);
+    raws.forEach((r) => r?.terminate());
+    await wait(100);
+    const again = await knock({ 'x-test-ip': '8.8.8.8' });
+    expect(again).not.toBeNull();
+    again?.terminate();
+  });
+
+  it('stops accepting anyone when full', async () => {
+    await app.close();
+    await boot({ maxConnections: 2 });
+    const raws = [await knock(), await knock(), await knock()];
+    expect(raws.map(Boolean)).toEqual([true, true, false]);
+    raws.forEach((r) => r?.terminate());
+  });
+
+  it('turns away other websites, in production only', async () => {
+    const isOwn = (production: boolean, headers: Record<string, string>) =>
+      isOwnPage({ headers } as any, { ...config, production });
+    expect(isOwn(true, { host: 'a.com', origin: 'https://a.com' })).toBe(true);
+    expect(isOwn(true, { host: 'inner:8080', 'x-forwarded-host': 'a.com', origin: 'https://a.com' })).toBe(true);
+    expect(isOwn(true, { host: 'a.com' })).toBe(true);
+    expect(isOwn(true, { host: 'a.com', origin: 'https://evil.com' })).toBe(false);
+    expect(isOwn(true, { host: 'a.com', origin: 'null' })).toBe(false);
+    expect(isOwn(false, { host: 'a.com', origin: 'https://evil.com' })).toBe(true);
+  });
+
+  it('cuts off a socket that floods, including with events that skip the limiter', async () => {
+    const [a] = await connect('GB');
+    for (let i = 0; i < 300; i++) a.socket.emit('debate:resign', { debateId: crypto.randomUUID() }, () => {});
+    await wait(200);
+    expect(a.socket.connected).toBe(false);
   });
 });
 
