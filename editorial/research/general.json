@@ -1753,5 +1753,293 @@
         "reasons": "Chose all 20."
       }
     ]
+  },
+  {
+    "id": "country-racist",
+    "category": "National identity",
+    "subject": "Racism in your country",
+    "question": "Is your country racist?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "religion-lie",
+    "category": "Religion",
+    "subject": "Is religion a lie?",
+    "question": "Is religion a lie?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "porn-cheating",
+    "category": "Relationships",
+    "subject": "Porn and cheating",
+    "question": "Is porn cheating?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "immigration-control",
+    "category": "Immigration",
+    "subject": "Immigration",
+    "question": "Is immigration out of control?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "all-drugs",
+    "category": "Law",
+    "subject": "Legalising all drugs",
+    "question": "Should all drugs be legal?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "torture",
+    "category": "Morality",
+    "subject": "Torture",
+    "question": "Is torture ever OK?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "feminism",
+    "category": "Social issues",
+    "subject": "Feminism",
+    "question": "Is feminism still needed?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "prostitution",
+    "category": "Law",
+    "subject": "Prostitution",
+    "question": "Should prostitution be legal?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "kill-for-family",
+    "category": "Family",
+    "subject": "Killing for your family",
+    "question": "Would you kill for your family?",
+    "level": "deep",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "climate-exaggerated",
+    "category": "Environment",
+    "subject": "Climate change",
+    "question": "Is climate change exaggerated?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "monogamy",
+    "category": "Relationships",
+    "subject": "Monogamy",
+    "question": "Is monogamy unnatural?",
+    "level": "personal",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
+  },
+  {
+    "id": "landlords",
+    "category": "Money",
+    "subject": "Landlords",
+    "question": "Should landlords exist?",
+    "level": "society",
+    "tests": {
+      "instant": true,
+      "familiar": true,
+      "splits": true,
+      "fair": true,
+      "fresh": true,
+      "note": ""
+    },
+    "status": "approved",
+    "reviews": [
+      {
+        "date": "2026-12-23",
+        "reviewer": "Cian",
+        "decision": "approve",
+        "reasons": "Chose all 12."
+      }
+    ]
   }
 ]
