@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1 - 2026-12-23
+
+- The bluntest approved questions are now the daily ones first. Long ones and mild ones are further back.
+
 ## 1.8.0 - 2026-12-23
 
 - 20 new questions that ask what you would do, not what you think of a topic. They are the daily question from 24 December, ahead of the older ones. 73 questions in all.
