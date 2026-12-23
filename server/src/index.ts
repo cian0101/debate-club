@@ -19,6 +19,8 @@ app.httpServer.listen(config.port, () => {
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => {
+    // Never let one stuck connection hold up a new version.
+    setTimeout(() => process.exit(0), 3_000).unref();
     void app.close().finally(() => process.exit(0));
   });
 }

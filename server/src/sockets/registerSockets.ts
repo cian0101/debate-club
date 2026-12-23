@@ -1,3 +1,5 @@
+import type { EventEmitter } from 'node:events';
+import type { IncomingMessage } from 'node:http';
 import type { Server, Socket } from 'socket.io';
 import type { ClientToServerEvents, ServerToClientEvents } from '@shared';
 import type { Config } from '../config.ts';
@@ -8,6 +10,7 @@ import { clientIp, countryFromIp, parseCountry } from '../sessions/country.ts';
 import type { Session, SessionStore } from '../sessions/SessionStore.ts';
 import { ConnectionLimit } from './connectionLimit.ts';
 import { messageProblem } from './messageFilter.ts';
+import { TokenBucket } from './rateLimit.ts';
 import { parse } from './validate.ts';
 
 export type AppServer = Server<ClientToServerEvents, ServerToClientEvents>;
@@ -22,20 +25,43 @@ interface Dependencies {
   debates: DebateManager;
 }
 
+type RawConnection = EventEmitter & { request: IncomingMessage; close(discard: boolean): void };
+
+/** Browsers always say which page is asking. Other websites may not use this server. */
+export function isOwnPage({ headers }: IncomingMessage, { production }: Config): boolean {
+  if (!production || !headers.origin) return true;
+  const host = URL.canParse(headers.origin) ? new URL(headers.origin).host : null;
+  return host !== null && (host === headers.host || host === headers['x-forwarded-host']);
+}
+
 const TOO_FAST = { ok: false, error: 'Too many requests. Try again in a moment.' } as const;
 const INVALID = { ok: false, error: 'That request was not valid.' } as const;
 
 export function registerSockets({ io, config, sessions, poll, matchmaker, debates }: Dependencies): void {
   const limit = new ConnectionLimit();
   setInterval(() => limit.sweep(), 60_000).unref();
-  io.use((socket, next) => {
-    const close = limit.open(clientIp(socket.request, config));
-    if (!close) return next(new Error('Too many connections from your network. Try again shortly.'));
-    socket.once('disconnect', close);
-    next();
+  // Checked before anything is set up, so that a refusal costs next to nothing.
+  io.engine.opts.allowRequest = (req, callback) => {
+    const allowed =
+      io.engine.clientsCount < config.maxConnections &&
+      isOwnPage(req, config) &&
+      !limit.isFull(clientIp(req, config));
+    callback(allowed ? null : 'refused', allowed);
+  };
+  // Counted from the raw connection, so that one which never says hello counts too.
+  io.engine.on('connection', (raw: RawConnection) => {
+    const close = limit.open(clientIp(raw.request, config));
+    if (close) raw.once('close', close);
+    else raw.close(true);
   });
 
   io.on('connection', (socket) => {
+    // Far beyond what the app can send. Includes the events that skip the limiter below.
+    const flood = new TokenBucket(100, 40);
+    socket.use((_event, next) => {
+      if (flood.take()) next();
+      else socket.disconnect(true);
+    });
     const session = identify(socket);
     attach(session, socket);
     listen(session, socket);

@@ -26,6 +26,7 @@ export interface Session {
   missedEnd: EndReason | null;
   readonly eventLimit: TokenBucket;
   readonly messageLimit: TokenBucket;
+  readonly reportLimit: TokenBucket;
 }
 
 /** Everything a stranger is allowed to know about someone. */
@@ -69,6 +70,7 @@ export class SessionStore {
       missedEnd: null,
       eventLimit: new TokenBucket(30, 10),
       messageLimit: new TokenBucket(6, 1),
+      reportLimit: new TokenBucket(5, 1 / 60),
     };
     this.byToken.set(session.token, session);
     this.byId.set(session.id, session);
